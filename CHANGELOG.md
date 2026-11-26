@@ -14,3 +14,5 @@ First version: the shared core and the first skill.
   - Pilot check: cash, runway and the three conditions for a free or symbolic pilot.
   - Two documents: the founder's report and the customer's value equation.
 - Build, guide coverage and mutation tools, and a test suite.
+
+Fixed before the version was used: the entry script compared its own folder with Python's search path without resolving links, so a file planted beside the script could shadow the standard library when the skill was reached through a link. On macOS every temporary folder is such a path. CI on macOS caught it.

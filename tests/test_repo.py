@@ -272,8 +272,8 @@ class DocumentationTest(unittest.TestCase):
 
     def test_what_the_readme_says_ci_runs_is_what_ci_runs(self):
         workflow = read_text(os.path.join(ROOT, ".github", "workflows", "ci.yml"))
-        self.assertIn("os: [ubuntu-latest, macos-latest]", workflow)
-        self.assertIn('python: ["3.9", "3.13"]', workflow)
+        jobs = re.findall(r'- \{os: ([a-z]+)-[a-z0-9.]+, python: "([0-9.]+)"\}', workflow)
+        self.assertEqual(sorted(jobs), [("macos", "3.13"), ("macos", "3.9"), ("ubuntu", "3.13"), ("ubuntu", "3.9")])
         self.assertIn("on Linux and on macOS, with Python 3.9 and with Python 3.13", read_text(os.path.join(ROOT, "README.md")))
         for step in ("tools/build.py --check", "tools/guide.py --check", "unittest discover -s tests -t tests",
                      "pincer.py doctor", "tools/mutate.py"):

@@ -8,7 +8,7 @@ The engine of every skill here is Python, standard library only.
 - It does not read environment variables.
 - It writes a file only when a command is given `--write` (the venture file) or `--out` (a packet, a report, a page), and only at the path given.
 - It writes nothing into the skill folder, and no bytecode.
-- A file planted beside the entry script does not shadow the standard library, and planted bytecode is not loaded.
+- A file planted beside the entry script does not shadow the standard library, and planted bytecode is not loaded. This holds when the skill folder is reached through a link too.
 
 These are tested, not only stated: see `tests/test_cli.py`. `doctor` reads the source that is about to run and reports the modules it imports.
 

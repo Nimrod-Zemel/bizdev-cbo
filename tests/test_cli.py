@@ -359,11 +359,32 @@ class IsolationTest(Workspace):
             with open(os.path.join(skill, "scripts", name), "w", encoding="utf-8") as handle:
                 handle.write("raise SystemExit(99)\n")
         for flags in (("-I", "-B"), ("-B",), ()):
-            code, payload, _ = out("doctor", script=script, flags=flags)
-            self.assertEqual((code, payload["status"]), (0, "ok"), flags)
+            code, stdout, stderr = run("doctor", script=script, flags=flags)
+            self.assertEqual((code, stderr), (0, ""), flags)
+            self.assertEqual(json.loads(stdout)["status"], "ok", flags)
         code, payload, _ = out("corridor", "--state", self.state(), script=script, cwd=os.path.join(skill, "scripts"),
                                flags=())
         self.assertEqual((code, payload["sign"]), (0, "positive"))
+
+    def test_the_same_holds_when_the_skill_is_reached_through_a_link(self):
+        """Python records the script's folder with links resolved. The first version compared it unresolved."""
+        skill, _ = self.copy()
+        link = self.path("linked-skill")
+        try:
+            os.symlink(skill, link, target_is_directory=True)
+        except (OSError, NotImplementedError):
+            self.skipTest("this system does not allow links")
+        for name in ("json.py", "decimal.py", "argparse.py", "re.py", "string.py", "ast.py"):
+            with open(os.path.join(skill, "scripts", name), "w", encoding="utf-8") as handle:
+                handle.write("raise SystemExit(99)\n")
+        script = os.path.join(link, "scripts", "pincer.py")
+        for flags in (("-I", "-B"), ("-B",), ()):
+            code, stdout, stderr = run("doctor", script=script, flags=flags)
+            self.assertEqual((code, stderr), (0, ""), flags)
+            self.assertEqual(json.loads(stdout)["status"], "ok", flags)
+        code, stdout, _ = run("corridor", "--state", self.state(), script=script, cwd=os.path.join(link, "scripts"),
+                              flags=())
+        self.assertEqual((code, json.loads(stdout)["sign"]), (0, "positive"))
 
     def test_planted_bytecode_is_not_loaded(self):
         skill, script = self.copy()

@@ -11,11 +11,20 @@ import sys
 sys.dont_write_bytecode = True
 
 
+def _same_folder(one, other):
+    """True when two paths are the same folder, through links and on a file system that ignores case."""
+    try:
+        return os.path.samefile(one, other)
+    except OSError:
+        return os.path.normcase(os.path.realpath(one)) == os.path.normcase(os.path.realpath(other))
+
+
 def _load_engine():
     here = os.path.dirname(os.path.abspath(__file__))
     # A file planted beside this script must never shadow the standard library,
-    # and a planted .pyc must never run in place of the source.
-    sys.path[:] = [entry for entry in sys.path if os.path.abspath(entry or os.getcwd()) != here]
+    # and a planted .pyc must never run in place of the source. Python records
+    # this folder with its links resolved, so the comparison resolves them too.
+    sys.path[:] = [entry for entry in sys.path if not _same_folder(entry or os.getcwd(), here)]
     sys.pycache_prefix = os.path.join(here, ".no-bytecode-cache")
     import importlib.util
 
