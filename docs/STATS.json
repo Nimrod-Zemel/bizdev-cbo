@@ -1,0 +1,15 @@
+{
+  "commands": 23,
+  "cost_groups": 16,
+  "hardware_cost_groups": 10,
+  "hardware_questions": 13,
+  "mandatory_questions": 16,
+  "questions": 50,
+  "skill_md_lines": 165,
+  "skills": [
+    "pricing-pincer"
+  ],
+  "strings": 172,
+  "tests": 247,
+  "value_kinds": 4
+}

@@ -1,0 +1,17 @@
+{
+  "name": "bizdev-cbo",
+  "owner": {
+    "name": "Nimrod Zemel"
+  },
+  "metadata": {
+    "description": "Business development skills for early-stage founders.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "bizdev-cbo",
+      "source": "./bizdev-cbo",
+      "description": "Business development skills for early-stage founders. First skill: pricing-pincer."
+    }
+  ]
+}

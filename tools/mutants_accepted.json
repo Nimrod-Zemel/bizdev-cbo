@@ -1,0 +1,5 @@
+{
+  "calc.py::pilot_check::cash_cost > revenue -> GtE": "When cash cost equals revenue both branches give zero.",
+  "calc.py::evidence_view::price > highest -> GtE": "A price equal to the highest leaves the highest unchanged.",
+  "money.py::quantize::1 -> 2": "Only the exponent of the number handed to quantize is used, and it is the same."
+}

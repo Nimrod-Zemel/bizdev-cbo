@@ -1,0 +1,16 @@
+# Changelog
+
+## 0.1.0 (2026-11-26)
+
+First version: the shared core and the first skill.
+
+- `core/bizdev_core`: exact decimal arithmetic, the venture file, the interview engine, findings with Hebrew and English text, and a check of whether a number was stated by the founder.
+- `pricing-pincer`: the pricing skill on the Pincer method.
+  - Cost picture and floor, for software, services and hardware (sale, lease, service).
+  - Customer value and ceiling, on all value and on proven value.
+  - Corridor, with a stop and a return to diagnosis when it is negative.
+  - For each price the founder weighs: what stays with the customer and with the venture. No price is proposed.
+  - Three roles through files: cost and value blind to each other, evidence sees both. A gate checks every hand-off.
+  - Pilot check: cash, runway and the three conditions for a free or symbolic pilot.
+  - Two documents: the founder's report and the customer's value equation.
+- Build, guide coverage and mutation tools, and a test suite.

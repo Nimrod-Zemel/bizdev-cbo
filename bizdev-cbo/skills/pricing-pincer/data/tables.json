@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "business_models": {
+    "software": {"he": "תוכנה", "en": "Software", "unit": "customer", "period": "month", "track": "software"},
+    "service": {"he": "שירות", "en": "Service", "unit": "customer", "period": "month", "track": "software"},
+    "hardware_sale": {"he": "מכירת חומרה", "en": "Hardware sale", "unit": "unit", "period": "once", "track": "hardware"},
+    "hardware_lease": {"he": "השכרת חומרה", "en": "Hardware lease", "unit": "unit", "period": "month", "track": "hardware"},
+    "hardware_service": {"he": "חומרה כשירות", "en": "Hardware as a service", "unit": "unit", "period": "month", "track": "hardware"}
+  },
+  "cost_groups": {
+    "usage": {
+      "he": "שימוש במוצר", "en": "Product usage", "tracks": ["software", "hardware"], "gross_margin": true, "origin": "guide:3",
+      "prompt_he": "תשתית ו-Compute, עלויות AI (Inference, טוקנים), תמיכה ו-Customer Success",
+      "prompt_en": "Infrastructure and compute, AI costs (inference, tokens), support and customer success"
+    },
+    "onboarding": {
+      "he": "פיתוח והתאמות", "en": "Onboarding and customization", "tracks": ["software", "hardware"], "gross_margin": true, "origin": "guide:3",
+      "prompt_he": "אונבורדינג, הטמעה והתאמות מוצר ללקוח. חלק יחסי בלבד, לא כל הפיתוח על הלקוח הראשון",
+      "prompt_en": "Onboarding, implementation and product adjustments for the customer. A fair share only, not all development on the first customer"
+    },
+    "acquisition": {
+      "he": "רכישת לקוח", "en": "Customer acquisition", "tracks": ["software", "hardware"], "gross_margin": false, "origin": "guide:3",
+      "prompt_he": "כל עלויות השיווק והמכירה לרכישת הלקוח",
+      "prompt_en": "Every sales and marketing cost of winning the customer"
+    },
+    "founder_time": {
+      "he": "זמן מייסדים", "en": "Founder time", "tracks": ["software", "hardware"], "gross_margin": false, "origin": "guide:3",
+      "prompt_he": "שעות המייסדים במכירה ובליווי הלקוח. גם להן יש מחיר",
+      "prompt_en": "Founder hours spent selling to and supporting the customer. They have a price too"
+    },
+    "maintenance": {
+      "he": "תחזוקה שוטפת", "en": "Ongoing maintenance", "tracks": ["software", "hardware"], "gross_margin": true, "origin": "decision:2026-11-26",
+      "prompt_he": "מה עולה להחזיק את הלקוח פעיל אחרי ההטמעה",
+      "prompt_en": "What it costs to keep the customer running after go-live"
+    },
+    "bom": {
+      "he": "רכיבים (BOM)", "en": "Bill of materials", "tracks": ["hardware"], "gross_margin": true, "origin": "decision:2026-11-26",
+      "prompt_he": "עלות הרכיבים ליחידה, בכמות הייצור שבה המחיר הזה נכון",
+      "prompt_en": "Component cost per unit, at the production volume where that price holds"
+    },
+    "installation": {
+      "he": "התקנה", "en": "Installation", "tracks": ["hardware"], "gross_margin": true, "origin": "decision:2026-11-26",
+      "prompt_he": "התקנה אצל הלקוח: שעות, נסיעות וציוד",
+      "prompt_en": "Installation at the customer site: hours, travel and equipment"
+    },
+    "nre": {
+      "he": "עלויות חד-פעמיות", "en": "One-time program costs", "tracks": ["hardware"], "gross_margin": false, "origin": "decision:2026-11-26",
+      "prompt_he": "פיתוח הנדסי, תבניות וכלי ייצור, ותקינה כמו CE או FCC, מחולקות על מספר היחידות הצפוי",
+      "prompt_en": "Engineering, moulds and tooling, and certification such as CE or FCC, spread over the expected number of units"
+    },
+    "manufacturing": {
+      "he": "ייצור", "en": "Manufacturing", "tracks": ["hardware"], "gross_margin": true, "origin": "decision:2026-11-26",
+      "prompt_he": "הרכבה, בדיקות איכות, פחת, והפער בין מחיר הרכיבים בכמות קטנה למחיר בכמות גדולה",
+      "prompt_en": "Assembly, quality testing, scrap, and the gap between component prices at low and high volume"
+    },
+    "logistics": {
+      "he": "לוגיסטיקה", "en": "Logistics", "tracks": ["hardware"], "gross_margin": true, "origin": "decision:2026-11-26",
+      "prompt_he": "אריזה, משלוח, מכס וביטוח",
+      "prompt_en": "Packaging, shipping, customs and insurance"
+    },
+    "inventory": {
+      "he": "מלאי והון חוזר", "en": "Inventory and working capital", "tracks": ["hardware"], "gross_margin": false, "origin": "decision:2026-11-26",
+      "prompt_he": "כסף שתקוע במלאי, כמות הזמנה מינימלית וזמני אספקה",
+      "prompt_en": "Cash tied up in stock, minimum order quantities and lead times"
+    },
+    "warranty": {
+      "he": "אחריות", "en": "Warranty", "tracks": ["hardware"], "gross_margin": true, "origin": "decision:2026-11-26",
+      "prompt_he": "שיעור תקלות, החזרות, חלפים וטכנאי שטח",
+      "prompt_en": "Failure rate, returns, spare parts and field technicians"
+    },
+    "unit_recurring": {
+      "he": "שוטף ליחידה", "en": "Recurring per unit", "tracks": ["hardware"], "gross_margin": true, "origin": "decision:2026-11-26",
+      "prompt_he": "קישוריות, ענן, כיול ומתכלים",
+      "prompt_en": "Connectivity, cloud, calibration and consumables"
+    },
+    "demo_units": {
+      "he": "יחידות דמו ופיילוט", "en": "Demo and pilot units", "tracks": ["hardware"], "gross_margin": false, "origin": "decision:2026-11-26",
+      "prompt_he": "יחידות שלא חוזרות, או חוזרות משומשות",
+      "prompt_en": "Units that do not come back, or come back used"
+    },
+    "end_of_life": {
+      "he": "סוף חיים", "en": "End of life", "tracks": ["hardware"], "gross_margin": true, "deferred": true, "origin": "decision:2026-11-26",
+      "prompt_he": "החלפה, פירוק ומיחזור",
+      "prompt_en": "Replacement, dismantling and recycling"
+    },
+    "other": {
+      "he": "אחר", "en": "Other", "tracks": ["software", "hardware"], "gross_margin": false, "origin": "engine",
+      "prompt_he": "עלות שלא שייכת לאף קבוצה",
+      "prompt_en": "A cost that fits no other group"
+    }
+  },
+  "value_kinds": {
+    "direct_saving": {
+      "he": "חיסכון ישיר", "en": "Direct savings", "counted": true, "origin": "guide:4",
+      "prompt_he": "שעות עבודה כפול עלות מעביד, גיוסים שנמנעים, רישיונות שמתייתרים",
+      "prompt_en": "Work hours times employer cost, hires avoided, licences made redundant"
+    },
+    "revenue_impact": {
+      "he": "השפעה על הכנסות", "en": "Revenue impact", "counted": true, "origin": "guide:4",
+      "prompt_he": "הכנסה חדשה, וגם שימור הכנסה קיימת ונתח שוק",
+      "prompt_en": "New revenue, and also protection of existing revenue and market share"
+    },
+    "risk_reduction": {
+      "he": "הפחתת סיכון", "en": "Risk reduction", "counted": true, "origin": "guide:4",
+      "prompt_he": "הסתברות כפול נזק: רגולציה, Downtime, טעויות אנוש",
+      "prompt_en": "Probability times damage: regulation, downtime, human error"
+    },
+    "strategic": {
+      "he": "ערך אסטרטגי", "en": "Strategic value", "counted": false, "origin": "guide:4",
+      "prompt_he": "מהירות, דאטה, יתרון תחרותי. טיעון תומך בלבד, לא בסיס למשוואה",
+      "prompt_en": "Speed, data, competitive edge. A supporting argument only, not part of the equation"
+    }
+  },
+  "source_types": {
+    "measured": {"he": "נמדד בהוכחת ערך", "en": "Measured in a proof of value", "proven": true},
+    "customer_number": {"he": "מספר של הלקוח עצמו", "en": "The customer's own number", "proven": true},
+    "third_party": {"he": "מקור חיצוני", "en": "Third-party source", "proven": false},
+    "founder_estimate": {"he": "הערכה של המיזם", "en": "The venture's estimate", "proven": false}
+  },
+  "evidence_types": {
+    "paid_pilot": {"he": "פיילוט בתשלום", "en": "Paid pilot", "binding": true},
+    "signed_offer": {"he": "הצעה חתומה", "en": "Signed offer", "binding": true},
+    "loi": {"he": "מכתב כוונות", "en": "Letter of intent", "binding": false},
+    "pov_result": {"he": "תוצאת הוכחת ערך", "en": "Proof of value result", "binding": false},
+    "wtp_conversation": {"he": "שיחת מחיר מתועדת", "en": "Documented price conversation", "binding": false},
+    "reference_customer": {"he": "לקוח רפרנס", "en": "Reference customer", "binding": false},
+    "case_study": {"he": "קייס סטאדי", "en": "Case study", "binding": false},
+    "customer_data": {"he": "נתונים שהלקוח מסר", "en": "Data supplied by the customer", "binding": false},
+    "verbal_interest": {"he": "עניין בעל-פה", "en": "Verbal interest", "binding": false}
+  },
+  "pilot_returns": {
+    "logo": {"he": "לוגו", "en": "Logo"},
+    "knowledge": {"he": "ידע", "en": "Knowledge"},
+    "data": {"he": "דאטה", "en": "Data"},
+    "reference": {"he": "רפרנס", "en": "Reference"},
+    "case_study": {"he": "קייס סטאדי", "en": "Case study"},
+    "commitment": {"he": "מחויבות להמשך", "en": "Commitment to continue"},
+    "partner_intro": {"he": "חיבור לשותפים עסקיים", "en": "Introductions to business partners"}
+  },
+  "position_factors": {
+    "origin": "guide:5",
+    "higher": [
+      {"id": "differentiation", "he": "בידול", "en": "Differentiation"},
+      {"id": "urgency", "he": "דחיפות", "en": "Urgency"},
+      {"id": "champion", "he": "אלוף חזק", "en": "A strong champion"},
+      {"id": "proof", "he": "הוכחות", "en": "Proof"},
+      {"id": "sensitivity", "he": "לקוח שרגיש לכל שקל של חיסכון", "en": "A customer who is sensitive to every unit of saving"}
+    ],
+    "lower": [
+      {"id": "no_references", "he": "אין רפרנסים", "en": "No references"},
+      {"id": "cheap_alternatives", "he": "יש אלטרנטיבות זולות", "en": "Cheap alternatives exist"}
+    ]
+  },
+  "metrics": [
+    {"id": "per_seat", "name": "Per Seat", "when_he": "הערך צמוד למשתמש בודד", "when_en": "Value is tied to the individual user", "risk_he": "AI שמייעל עבודה מקטין Seats לאורך זמן", "risk_en": "AI that makes work more efficient reduces seats over time"},
+    {"id": "usage", "name": "Usage-Based", "when_he": "הערך צמוד לנפח: עיבודים, קריאות API, טרנזקציות", "when_en": "Value is tied to volume: processing, API calls, transactions", "risk_he": "חוסר חיזוי מרתיע רכש; מחייב מדרגות או Caps", "risk_en": "Unpredictability deters procurement; it needs tiers or caps"},
+    {"id": "platform_usage", "name": "Platform Fee + Usage", "when_he": "בסיס קבוע + רכיב משתנה. ההיברידי הנפוץ במיזמי AI", "when_en": "A fixed base plus a variable part. The common hybrid in AI ventures", "risk_he": "מורכב יותר להסבר", "risk_en": "Harder to explain"},
+    {"id": "outcome", "name": "Outcome-Based", "when_he": "תשלום על תוצאה: פר Lead, פר חיסכון מאומת", "when_en": "Payment for an outcome: per lead, per verified saving", "risk_he": "דורש ייחוס נקי; מסוכן בלי שליטה מלאה בתוצאה", "risk_en": "Needs clean attribution; risky without full control of the outcome"}
+  ],
+  "margin_benchmarks": [
+    {"id": "b2b_saas", "category_he": "B2B SaaS קלאסי", "category_en": "Classic B2B SaaS", "margin_he": "75%-85%", "margin_en": "75%-85%", "model_he": "Per Seat או Platform Fee", "model_en": "Per seat or platform fee", "note_he": "הסטנדרט שמשקיעים מכירים", "note_en": "The standard investors know"},
+    {"id": "ai_native", "category_he": "AI-Native / LLM", "category_en": "AI-native / LLM", "margin_he": "50%-65% בהתחלה, נתיב ל-70% ומעלה", "margin_en": "50%-65% at first, with a path to 70% and above", "model_he": "היברידי: בסיס + Usage", "model_en": "Hybrid: base plus usage", "note_he": "להציג תוכנית שיפור שוליים", "note_en": "Show a margin improvement plan"},
+    {"id": "marketplace", "category_he": "Marketplace / Fintech", "category_en": "Marketplace / fintech", "margin_he": "Take Rate של 5%-30%", "margin_en": "A take rate of 5%-30%", "model_he": "עמלה פר טרנזקציה", "model_en": "A fee per transaction", "note_he": "גדל עם עומק השירות", "note_en": "Grows with the depth of the service"},
+    {"id": "human_in_loop", "category_he": "AI עם Human in the Loop", "category_en": "AI with a human in the loop", "margin_he": "40%-60%", "margin_en": "40%-60%", "model_he": "Retainer + Success Fee", "model_en": "Retainer plus success fee", "note_he": "להפריד רכיב מוצר מרכיב שירות", "note_en": "Separate the product part from the service part"}
+  ],
+  "diagnosis": [
+    {"id": "icp", "he": "האם זה באמת ה-ICP הנכון?", "en": "Is this really the right ICP?"},
+    {"id": "fit", "he": "האם יש התאמה בין המוצר לשוק?", "en": "Is there product-market fit?"},
+    {"id": "scope", "he": "האם נמכר פיצ'ר, כשה-ICP מצפה למערכת רחבה והוליסטית יותר?", "en": "Was a feature sold where the ICP expects a broader, more holistic system?"}
+  ],
+  "discovery": [
+    {"id": "expected", "he": "אם נפתור את מה שתיארת, באיזה סדר גודל היית מצפה לשלם על דבר כזה?", "en": "If we solve what you described, roughly what would you expect to pay for something like this?", "purpose_he": "פותח WTP מוקדם", "purpose_en": "Opens willingness to pay early", "feeds": "expected"},
+    {"id": "too_expensive", "he": "באיזה מחיר זה יקר עד כדי כך שלא הייתם שוקלים?", "en": "At what price is this so expensive that you would not consider it?", "purpose_he": "הגבול העליון", "purpose_en": "The upper boundary", "feeds": "too_expensive"},
+    {"id": "too_cheap", "he": "באיזה מחיר זה זול עד כדי חשד באיכות?", "en": "At what price is this so cheap that you would doubt the quality?", "purpose_he": "הגבול התחתון", "purpose_en": "The lower boundary", "feeds": "too_cheap"},
+    {"id": "alternative_cost", "he": "מה אתם משלמים היום כדי לפתור את זה, כולל זמן אנשים?", "en": "What do you pay today to solve this, including people's time?", "purpose_he": "מכמת את האלטרנטיבה", "purpose_en": "Quantifies the alternative", "feeds": "alternative"},
+    {"id": "approval", "he": "איך מאושרת אצלכם הוצאה בסדר גודל כזה, ומי בחדר?", "en": "How does an expense of this size get approved here, and who is in the room?", "purpose_he": "מנגנון הרכש, ה-B מה-BANT", "purpose_en": "The purchasing mechanism, the B in BANT", "feeds": "approval"},
+    {"id": "after_pilot", "he": "אם נעמוד ביעדי הפיילוט, מה מבנה ההמשך ההגיוני בעיניכם?", "en": "If we meet the pilot targets, what follow-on structure makes sense to you?", "purpose_he": "מעגן מעבר מסחרי, ירוק 2 ברמזור", "purpose_en": "Anchors the commercial transition, green 2 in the traffic light", "feeds": "transition"}
+  ],
+  "postmortem": [
+    {"id": "anchor", "he": "איזה עוגן הצגתי ומה הייתה התגובה הראשונה?", "en": "Which anchor did I present and what was the first reaction?"},
+    {"id": "learned", "he": "מה למדתי על נכונות לשלם? (מספרים, לא תחושות)", "en": "What did I learn about willingness to pay? (numbers, not feelings)"},
+    {"id": "resonated", "he": "אילו רכיבי ערך הדהדו ואילו לא?", "en": "Which value components resonated and which did not?"},
+    {"id": "discount", "he": "איזו הנחה התבקשה ומה קיבלתי בתמורה?", "en": "Which discount was requested and what did I get in return?"},
+    {"id": "confidence", "he": "ציון ביטחון (1-5): מה הסיכוי שהמחיר יחזיק בחוזה חתום?", "en": "Confidence score (1-5): how likely is the price to hold in a signed contract?"}
+  ],
+  "investor_questions": [
+    {"id": "why_price", "he": "למה זה המחיר?", "en": "Why is this the price?", "answered_by": "corridor"},
+    {"id": "proof", "he": "מה ההוכחה שמישהו ישלם את זה?", "en": "What is the proof that someone will pay this?", "answered_by": "evidence"},
+    {"id": "margins", "he": "מה מבנה השוליים ולאן הוא הולך?", "en": "What is the margin structure and where is it heading?", "answered_by": "roi"},
+    {"id": "discounts", "he": "מה משמעת ההנחות?", "en": "What is the discount discipline?", "answered_by": "discounts"},
+    {"id": "raise", "he": "מה קורה כשתעלו מחיר?", "en": "What happens when you raise the price?", "answered_by": "evidence"}
+  ]
+}

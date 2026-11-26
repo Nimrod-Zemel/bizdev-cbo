@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.tmp
+.DS_Store
+.no-bytecode-cache/
+
+# A founder's own files never belong in this repository.
+/venture.json
+/handoff/
+/report*.md

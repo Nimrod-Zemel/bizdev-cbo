@@ -1,0 +1,13 @@
+{
+  "name": "bizdev-cbo",
+  "version": "0.1.0",
+  "description": "Business development skills for early-stage founders, built on Dan Launchpad's guides. First skill: pricing-pincer, a pricing coach that computes the floor and the ceiling in code and leaves the price to the founder.",
+  "author": {
+    "name": "Nimrod Zemel",
+    "url": "https://github.com/Nimrod-Zemel"
+  },
+  "homepage": "https://github.com/Nimrod-Zemel/bizdev-cbo",
+  "repository": "https://github.com/Nimrod-Zemel/bizdev-cbo",
+  "license": "Apache-2.0",
+  "keywords": ["business-development", "pricing", "founders", "pre-seed", "go-to-market"]
+}

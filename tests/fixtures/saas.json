@@ -1,0 +1,38 @@
+{
+  "schema": "bizdev-cbo/venture@1",
+  "venture": {"name": "Claimly", "business_model": "software", "currency": "USD", "stage": "pre-seed"},
+  "pricing": {
+    "basis": {"engagement_months": 24},
+    "cost": {
+      "components": [
+        {"id": "c1", "group": "usage", "label": "Cloud and inference", "amount": 180, "per": "customer", "timing": "monthly", "source": "AWS invoice", "as_of": "2026-11-20"},
+        {"id": "c2", "group": "onboarding", "label": "Implementation", "amount": 4800, "per": "customer", "timing": "once", "source": "founder estimate", "as_of": "2026-11-20"},
+        {"id": "c3", "group": "acquisition", "label": "Travel and events", "amount": 3600, "per": "customer", "timing": "once", "source": "expense report", "as_of": "2026-11-20"},
+        {"id": "c4", "group": "founder_time", "label": "Founder selling hours", "amount": 6000, "per": "customer", "timing": "once", "source": "60 hours at 100", "as_of": "2026-11-20"},
+        {"id": "c5", "group": "maintenance", "label": "Monthly upkeep", "amount": 20, "per": "customer", "timing": "monthly", "source": "founder estimate", "as_of": "2026-11-20"}
+      ],
+      "target_margin": {"value": 0.6, "source": "comparable AI ventures"}
+    },
+    "value": {
+      "alternative": "Manual triage by two analysts",
+      "components": [
+        {"id": "v1", "kind": "direct_saving", "label": "Analyst hours saved", "amount_annual": 90000, "source_type": "customer_number", "source": "VP Operations", "as_of": "2026-11-18"},
+        {"id": "v2", "kind": "revenue_impact", "label": "Faster claim cycle", "amount_annual": 30000, "source_type": "founder_estimate", "source": "internal model", "as_of": "2026-11-18"},
+        {"id": "v3", "kind": "risk_reduction", "label": "Regulatory fine avoided", "probability": 0.1, "damage_annual": 240000, "source_type": "third_party", "source": "regulator report", "as_of": "2026-11-18"},
+        {"id": "v4", "kind": "strategic", "label": "Data advantage", "source_type": "founder_estimate", "source": "pitch", "as_of": "2026-11-18"}
+      ]
+    },
+    "candidates": [
+      {"id": "p1", "label": "current", "price": 1500},
+      {"id": "p2", "label": "target", "price": 3000}
+    ],
+    "wtp": [
+      {"who": "VP Operations", "date": "2026-11-10", "expected": 2500, "too_expensive": 6000, "too_cheap": 800},
+      {"who": "COO", "date": "2026-11-14", "expected": 2000, "too_expensive": 5000}
+    ],
+    "evidence": [
+      {"id": "e1", "type": "paid_pilot", "price": 1500, "supports": ["v1"], "detail": "Six-month paid pilot", "date": "2026-10-02"},
+      {"id": "e2", "type": "verbal_interest", "supports": ["v2"], "detail": "COO liked the cycle-time story", "date": "2026-11-14"}
+    ]
+  }
+}

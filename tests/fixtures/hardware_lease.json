@@ -1,0 +1,37 @@
+{
+  "schema": "bizdev-cbo/venture@1",
+  "venture": {"name": "SenseGrid", "business_model": "hardware_lease", "currency": "USD", "stage": "pre-seed"},
+  "pricing": {
+    "basis": {"units_per_customer": 4, "lifetime_months": 48, "lifetime_source": "lab stress test, 2026-09", "engagement_months": 24},
+    "cost": {
+      "components": [
+        {"id": "h1", "group": "bom", "label": "Sensor components", "amount": 1200, "per": "unit", "timing": "once", "source": "supplier quote at 500 units", "as_of": "2026-11-01"},
+        {"id": "h2", "group": "manufacturing", "label": "Assembly and QA", "amount": 240, "per": "unit", "timing": "once", "source": "contract manufacturer", "as_of": "2026-11-01"},
+        {"id": "h3", "group": "logistics", "label": "Shipping and customs", "amount": 96, "per": "unit", "timing": "once", "source": "forwarder quote", "as_of": "2026-11-01"},
+        {"id": "h4", "group": "installation", "label": "Site installation", "amount": 800, "per": "customer", "timing": "once", "source": "two technician days", "as_of": "2026-11-01"},
+        {"id": "h5", "group": "nre", "label": "Tooling and CE certification", "amount": 96000, "per": "program", "timing": "once", "spread_count": 500, "spread_per": "unit", "source": "engineering budget", "as_of": "2026-11-01"},
+        {"id": "h6", "group": "unit_recurring", "label": "Connectivity and cloud", "amount": 6, "per": "unit", "timing": "monthly", "source": "carrier plan", "as_of": "2026-11-01"},
+        {"id": "h7", "group": "warranty", "label": "Spares and field repair", "amount": 3, "per": "unit", "timing": "monthly", "source": "3 percent yearly failure", "as_of": "2026-11-01"},
+        {"id": "h8", "group": "maintenance", "label": "Calibration visits", "amount": 40, "per": "customer", "timing": "monthly", "source": "founder estimate", "as_of": "2026-11-01"},
+        {"id": "h9", "group": "usage", "label": "Analytics compute", "amount": 8, "per": "unit", "timing": "monthly", "source": "cloud bill", "as_of": "2026-11-01"},
+        {"id": "h10", "group": "acquisition", "label": "Trade show and travel", "amount": 4800, "per": "customer", "timing": "once", "source": "expense report", "as_of": "2026-11-01"},
+        {"id": "h11", "group": "founder_time", "label": "Founder hours", "amount": 2400, "per": "customer", "timing": "once", "source": "24 hours at 100", "as_of": "2026-11-01"},
+        {"id": "h12", "group": "onboarding", "label": "Integration work", "amount": 960, "per": "customer", "timing": "once", "source": "founder estimate", "as_of": "2026-11-01"},
+        {"id": "h13", "group": "end_of_life", "label": "Recycling", "amount": 48, "per": "unit", "timing": "once", "source": "recycler quote", "as_of": "2026-11-01"}
+      ],
+      "not_applicable": {"inventory": "built to order", "demo_units": "pilot units are leased"},
+      "target_margin": {"value": 0.5, "source": "hardware as a service peers"}
+    },
+    "value": {
+      "alternative": "Manual inspection rounds",
+      "components": [
+        {"id": "v1", "kind": "direct_saving", "label": "Inspection labour", "amount_annual": 36000, "source_type": "customer_number", "source": "plant manager", "as_of": "2026-11-05"},
+        {"id": "v2", "kind": "risk_reduction", "label": "Unplanned downtime", "probability": 0.2, "damage_annual": 30000, "source_type": "third_party", "source": "industry study", "as_of": "2026-11-05"}
+      ]
+    },
+    "candidates": [
+      {"id": "p1", "label": "entry", "price": 400},
+      {"id": "p2", "label": "target", "price": 600}
+    ]
+  }
+}

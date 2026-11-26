@@ -1,0 +1,30 @@
+{
+  "schema": "bizdev-cbo/venture@1",
+  "venture": {"name": "Thinly", "business_model": "software", "currency": "USD", "stage": "pre-seed"},
+  "pricing": {
+    "basis": {"engagement_months": 24},
+    "cost": {
+      "components": [
+        {"id": "c1", "group": "usage", "label": "Cloud and inference", "amount": 180, "per": "customer", "timing": "monthly", "source": "AWS invoice", "as_of": "2026-11-20"},
+        {"id": "c2", "group": "onboarding", "label": "Implementation", "amount": 4800, "per": "customer", "timing": "once", "source": "founder estimate", "as_of": "2026-11-20"},
+        {"id": "c3", "group": "acquisition", "label": "Travel and events", "amount": 3600, "per": "customer", "timing": "once", "source": "expense report", "as_of": "2026-11-20"},
+        {"id": "c4", "group": "founder_time", "label": "Founder selling hours", "amount": 6000, "per": "customer", "timing": "once", "source": "60 hours at 100", "as_of": "2026-11-20"},
+        {"id": "c5", "group": "maintenance", "label": "Monthly upkeep", "amount": 20, "per": "customer", "timing": "monthly", "source": "founder estimate", "as_of": "2026-11-20"}
+      ],
+      "target_margin": {"value": 0.6, "source": "comparable AI ventures"}
+    },
+    "value": {
+      "alternative": "Manual triage by two analysts",
+      "components": [
+        {"id": "v1", "kind": "direct_saving", "label": "Small saving", "amount_annual": 18000, "source_type": "customer_number", "source": "ops lead", "as_of": "2026-11-18"}
+      ]
+    },
+    "candidates": [
+      {"id": "p1", "label": "current", "price": 1500},
+      {"id": "p2", "label": "target", "price": 3000}
+    ],
+    "wtp": [],
+    "evidence": [
+    ]
+  }
+}
