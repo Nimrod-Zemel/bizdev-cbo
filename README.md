@@ -56,7 +56,7 @@ In Claude Code:
 /plugin install bizdev-cbo@bizdev-cbo
 ```
 
-The repository is private, so this needs access to it. The skill folder `bizdev-cbo/skills/pricing-pincer` also works on its own, on any host that takes a skill folder.
+The skill folder `bizdev-cbo/skills/pricing-pincer` also works on its own, on any host that takes a skill folder.
 
 Then ask in your own words, for example: "איך לתמחר את הפיילוט?" or "Is 1,500 a month too low?"
 

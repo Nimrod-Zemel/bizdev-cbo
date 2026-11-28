@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+Documentation only, 28 November 2026. No code changed.
+
+- Nine skills. Direct sales is a skill of its own, beside the sales call and coalition selling.
+- The owner states that all consents to publish the guides are in place. The repository is public.
+- Hebrew documents use one term for the advisory board, the one the owner writes.
+- Credit to Dr. Eyal Benjamin for the funnel model.
+- The roadmap follows the new build order. No skill waits for content any more.
+
 ## 0.1.0 (2026-11-26)
 
 First version: the shared core and the first skill.

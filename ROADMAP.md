@@ -4,15 +4,16 @@ What is planned, in the order it is planned. Nothing here is built yet.
 
 ## Next skills
 
-The order follows the specification, section "תוכנית בנייה". The split into skills is a proposal that awaits the author's ruling.
+The order follows the specification, section "תוכנית בנייה". The split into nine skills is a proposal that awaits the author's ruling.
 
-1. **Sales call and proof of value.** BANT by customer type, the call structure, the proof of value and the traffic-light check of its agreement. Guidance and flags only, no legal drafting.
-2. **Coalition selling.** The coalition map, the figures and their stance, the mutual action plan.
-3. **Indirect go-to-market.** Partner types and the agreement clauses by tier.
-4. **ICP and market friction.** The ICP as a living document, where the first conversations come from, and how fast.
-5. **Funnel and pipeline.** Waits for its content and for consent to use it.
-6. **Advisory board.**
-7. **The orchestrating agent**, once at least two skills exist for it to route between.
+1. **The core, extended.** Leads and deals, a conversation log, and a log of actions and effort that every skill writes to.
+2. **Sales call and proof of value.** Lead research, BANT by customer type, the call structure, and the signs for a fast no, shown as questions and never as rules. Running the proof of value, the traffic-light check of its agreement, and a brief for the venture's lawyer. Guidance and flags only, no legal drafting.
+3. **Direct sales, and ICP and market friction.** The stages of the direct process and its list of what to do and what to avoid. The ICP as a living document, where the first conversations come from, and how fast. Both wait for the author to approve the outside additions.
+4. **Coalition selling.** The coalition map, the figures and their stance, the mutual action plan.
+5. **Indirect go-to-market.** Partner types and the agreement clauses by tier.
+6. **Funnel and pipeline.** Counts, drop-off, the channel behind every closed deal, and the effort report. It no longer waits for content.
+7. **Advisory board.**
+8. **The orchestrating agent**, in full, with the stage between the first customers and growth. A first version can come once two skills exist for it to route between.
 
 Every skill reads and writes the same venture file, so a number is defined once.
 

@@ -4,7 +4,7 @@ The guides a skill is built from, kept as the author wrote them.
 
 **These files are not open source.** Copyright Nimrod Zemel and Dan Launchpad. All rights reserved. The Apache-2.0 licence of this repository covers the code and does not cover anything in this folder.
 
-Before this repository is made public, either Dan Launchpad agrees to publish a guide, or the guide is removed from here.
+The owner states that all consents to publish these guides are in place and that he owns their content (28 November 2026).
 
 ## What is in a guide folder
 

@@ -28,10 +28,12 @@ The version is written in four places, and a test checks that they agree:
 
 Check before the first push of a clone: `git log -1 --format=fuller`. A pushed commit cannot be edited.
 
-## Before the repository becomes public
+## The repository is public
 
-1. Dan Launchpad agrees to publish the method, the question lists and the guide, or the guide folder is removed.
-2. The rights-holder line in `LICENSE` is confirmed.
-3. The lines in `ACKNOWLEDGEMENTS.md` are reviewed.
-4. One full run with a model, and founders who read a report.
-5. No venture file, hand-off or report of a real venture is in the history.
+What was required before that, and where each item stands:
+
+1. Consent to publish the method, the question lists and the guide: the owner states that all consents are in place and that he owns the content (28 November 2026).
+2. The rights-holder line in `LICENSE` reads "Nimrod Zemel".
+3. The lines in `ACKNOWLEDGEMENTS.md` are still to be reviewed by the owner.
+4. One full run with a model, and founders who read a report: not done yet.
+5. No venture file, hand-off or report of a real venture may enter the history. The example ventures under `tests/` are invented.

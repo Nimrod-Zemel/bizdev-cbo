@@ -382,7 +382,7 @@ class LicenceTest(unittest.TestCase):
     def test_acknowledgements_name_only_what_can_be_checked(self):
         text = read_text(os.path.join(ROOT, "ACKNOWLEDGEMENTS.md"))
         self.assertEqual(re.findall(r"https?://\S+?(?=[)\s])", text), ["https://github.com/lool-ventures/founder-skills"])
-        self.assertEqual(len([line for line in text.split("\n") if line.startswith("- ")]), 2)
+        self.assertEqual(len([line for line in text.split("\n") if line.startswith("- ")]), 3)
 
 
 if __name__ == "__main__":
