@@ -1,0 +1,67 @@
+{
+  "skill": "proof-of-value",
+  "origin": "The author's Notion page \"Traffic-Light Pilot-Agreement Guidelines\", V4 of 11 May 2025, read on 30 November 2026. The page holds a Hebrew and an English version.",
+  "reading_copy": "pilot-traffic-light.he.md",
+  "copies": {
+    "en": "pilot-traffic-light.en.md"
+  },
+  "sections": [
+    {
+      "heading": "איך להשתמש בטבלה",
+      "status": "engine",
+      "where": [
+        "table:tiers",
+        "command:tiers",
+        "file:references/method.md"
+      ]
+    },
+    {
+      "heading": "🟥 אדום – העוגנים הקריטיים בכל הסכם",
+      "status": "engine",
+      "where": [
+        "table:clauses",
+        "command:clauses",
+        "command:cover",
+        "command:check",
+        "string:finding.must_open",
+        "command:brief"
+      ],
+      "note": "The skill calls this tier must, so it is not confused with the traffic light of a deal in coalition selling."
+    },
+    {
+      "heading": "🟨 צהוב – רצוי מאוד (Nice-to-Have)",
+      "status": "engine",
+      "where": [
+        "table:clauses",
+        "command:check",
+        "string:finding.wanted_open",
+        "command:brief"
+      ]
+    },
+    {
+      "heading": "🟩 ירוק – Jackpot אם הצלחתם להשיג",
+      "status": "engine",
+      "where": [
+        "table:clauses",
+        "command:check",
+        "string:finding.jackpot_won",
+        "command:brief"
+      ]
+    }
+  ],
+  "verbatim": [
+    {
+      "table": "clauses",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "clauses",
+      "fields": [
+        "en"
+      ],
+      "copy": "en"
+    }
+  ]
+}

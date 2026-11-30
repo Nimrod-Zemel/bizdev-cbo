@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "bases": [
+    {"id": "fact", "he": "עובדה", "en": "Fact"},
+    {"id": "hypothesis", "he": "השערה", "en": "Hypothesis"}
+  ],
+  "modes": [
+    {"id": "zoom", "he": "זום", "en": "Zoom"},
+    {"id": "f2f", "he": "פנים אל פנים", "en": "Face to face"}
+  ],
+  "sheet_parts": [
+    {"id": "people", "short": true, "he": "האנשים", "en": "The people",
+     "holds_he": "מי בחדר, מה התפקיד שלו ומה חשוב לו", "holds_en": "Who is in the room, what their role is and what matters to them",
+     "feeds_he": "מפת הקואליציה", "feeds_en": "The coalition map"},
+    {"id": "company", "short": false, "he": "החברה", "en": "The company",
+     "holds_he": "מה היא עושה, מה גודלה ומה קרה בה לאחרונה", "holds_en": "What it does, how large it is and what happened in it lately",
+     "feeds_he": "פרופיל הלקוח", "feeds_en": "The customer profile"},
+    {"id": "today", "short": true, "he": "המצב היום", "en": "The situation today",
+     "holds_he": "איך הם פותרים את הבעיה עכשיו, ובמה", "holds_en": "How they solve the problem now, and with what",
+     "feeds_he": "הערך ללקוח בתמחור, כאלטרנטיבה הטובה הבאה", "feeds_en": "The customer's value in pricing, as the next best alternative"},
+    {"id": "market", "short": false, "he": "המתחרים והשוק", "en": "The competitors and the market",
+     "holds_he": "מי עוד פונה אליהם, ומה קורה בתחום", "holds_en": "Who else approaches them, and what is happening in the field",
+     "feeds_he": "הצעת הערך", "feeds_en": "The value proposition"},
+    {"id": "pain_value", "short": true, "he": "השערת כאב וערך", "en": "The pain and value hypothesis",
+     "holds_he": "איפה כואב להם, ומה המוצר משנה", "holds_en": "Where it hurts them, and what the product changes",
+     "feeds_he": "שאלות הגילוי", "feeds_en": "The discovery questions"},
+    {"id": "objections", "short": false, "he": "התנגדויות צפויות", "en": "Expected objections",
+     "holds_he": "לפי המחלקות שבארגון: משפטית, פיתוח ו-IT, משתמשי קצה, HR ומנהלי ביניים", "holds_en": "By the departments in the organization: legal, R&D and IT, end users, HR and middle managers",
+     "feeds_he": "ההכנה לשיחה", "feeds_en": "The call preparation"},
+    {"id": "open", "short": true, "he": "שאלות פתוחות", "en": "Open questions",
+     "holds_he": "מה לא ידוע, ואת מי לשאול", "holds_en": "What is not known, and whom to ask",
+     "feeds_he": "בנק השאלות", "feeds_en": "The question bank"}
+  ],
+  "structure": [
+    {"id": "open", "he": "פתיחה וקונטקסט", "en": "Opening and context",
+     "minutes_he": "דקות: 2 עד 5", "minutes_en": "2 to 5 minutes",
+     "what_he": "תודה, סבב הצגת המשתתפים, מטרת הפגישה (לבחון התאמה), והעברת הכדור לצד השני: \"אשמח לשמוע עליכם קודם\".",
+     "what_en": "Thanks, a round of introductions, the goal of the meeting (to check for a fit), and passing the ball to the other side: \"I would love to hear about you first\"."},
+    {"id": "discovery", "he": "שלב הגילוי", "en": "Discovery",
+     "minutes_he": "דקות: כ-15", "minutes_en": "About 15 minutes",
+     "what_he": "כאן נכנסות שאלות ה-BANT. הלקוח מדבר 80% מהזמן. אתם רושמים הכול.",
+     "what_en": "This is where the BANT questions come in. The customer talks 80% of the time. You write everything down."},
+    {"id": "pitch", "he": "הצגת פתרון", "en": "Solution pitch",
+     "minutes_he": "דקות: כ-10", "minutes_en": "About 10 minutes",
+     "what_he": "מציגים בצורה ממוקדת את הפיצ'רים שפותרים את הכאבים שהלקוח העלה כרגע. לא רצים על כל המצגת.",
+     "what_en": "Show, in a focused way, the features that solve the pains the customer has just raised. Do not run through the whole deck."},
+    {"id": "next", "he": "צעדים הבאים", "en": "Next steps",
+     "minutes_he": "דקות: 3 עד 5", "minutes_en": "3 to 5 minutes",
+     "what_he": "סיכום הבנה וקביעת עוגן להמשך: פגישה נוספת, הוכחת ערך או שליחת חומרים.",
+     "what_en": "A summary of what was understood, and an anchor for what comes next: another meeting, a Proof of Value, or sending materials."}
+  ],
+  "frame": [
+    {"id": "budget", "letter": "B", "he": "תקציב", "en": "Budget",
+     "enterprise_he": "האם יש תקציב רכש מאושר?",
+     "enterprise_en": "Is there an approved procurement budget?",
+     "sme_he": "האם הכאב מספיק גדול כדי שתקצו משאבים (זמן עובדים, תשומת לב ניהולית, דאטה) לפיילוט? כסף יגיע אחר כך.",
+     "sme_en": "Is the pain big enough for you to allocate resources (people's time, management attention, data) to a pilot? Money comes later."},
+    {"id": "authority", "letter": "A", "he": "סמכות", "en": "Authority",
+     "enterprise_he": "תוכל לעזור לי להבין מי בארגון בסמכותו לאשר התקשרות בסדר גודל הנ\"ל? האם יש וועדה/תהליך פנימי שמורכב ממספר גורמים/בעלי עניין?",
+     "enterprise_en": "Can you help me understand who in the organization has the authority to approve an engagement of this size? Is there a committee or an internal process made up of several parties or stakeholders?",
+     "sme_he": "האם אני מבין נכון, בארגון שלכם ההחלטה מתקבלת אצל המנכ\"ל? הבעלים?",
+     "sme_en": "Do I understand correctly that in your organization the decision is made by the CEO? The owner?"},
+    {"id": "need", "letter": "N", "he": "צורך", "en": "Need",
+     "enterprise_he": "איזו מחלקה/חטיבה בארגון כואבת את הבעיה/צורך? מי קהל המשתמשים והאם הוא בהלימה בעלי עניין/תקציב/חטיבה בארגון?",
+     "enterprise_en": "Which department or division in the organization feels the problem or the need? Who are the users, and do they line up with the stakeholders, the budget and the division?",
+     "sme_he": "יש צורך למוצר/פתרון? איפה אתם חווים אותו?",
+     "sme_en": "Is there a need for the product or the solution? Where do you experience it?"},
+    {"id": "timeline", "letter": "T", "he": "לוח זמנים", "en": "Timeline",
+     "enterprise_he": "מה הם קבועי הזמן והשלבים בתהליך הרכש? האם יש דחיפות/התנגשות קאלנדרית של מעבר בין תקציב פעילות שנתי",
+     "enterprise_en": "What are the time constants and the stages of the procurement process? Is there urgency, or a calendar clash around the move from one annual budget to the next?",
+     "sme_he": "למה דווקא עכשיו? מה הטריגר (משבר, רגולציה, מתחרה, יעד רבעוני, מגמה) שגורם להם לחפש פתרון כרגע?",
+     "sme_en": "Why now? What is the trigger (a crisis, regulation, a competitor, a quarterly target, a trend) that makes them look for a solution at this moment?"}
+  ],
+  "questions": {
+    "need": [
+      {"id": "N1", "he": "תיארת אתגר מעניין. מה קורה אם לא פותרים את הבעיה הזו בחצי השנה הקרובה?",
+       "en": "You described an interesting challenge. What happens if this problem is not solved in the next six months?"},
+      {"id": "N2", "he": "כדי להבין טוב יותר, איך אתם מבצעים את התהליך היום? מה ניסיתם בעבר שלא עבד?",
+       "en": "To understand better, how do you handle this process today? What have you tried in the past that did not work?"},
+      {"id": "N3", "he": "תוכל לכמת לי את הבעיה? כמה שעות עבודה/כסף זה עולה לכם?",
+       "en": "Can you quantify the problem for me? How many work hours, or how much money, does it cost you?"}
+    ],
+    "authority": [
+      {"id": "A1", "he": "זה נשמע שאתה מוביל את התחום בארגון. מי עוד יושפע מהטמעת פתרון כזה?",
+       "en": "It sounds like you lead this area in the organization. Who else would be affected by rolling out a solution like this?"},
+      {"id": "A2", "he": "בארגונים דומים, לרוב גם מנהל הכספים/IT מעורבים. איך המבנה עובד אצלכם?",
+       "en": "In similar organizations, finance or IT is usually involved too. How does the structure work for you?"},
+      {"id": "A3", "he": "מה תהיה הגדרת ה'הצלחה' עבורך אישית בסוף התהליך?",
+       "en": "What would 'success' mean for you personally at the end of the process?"}
+    ],
+    "budget": [
+      {"id": "B1", "he": "איך פתרונות טכנולוגיים חדשים מאושרים אצלכם בדרך כלל? (תקציב חדשנות? מחלקתי? IT?)",
+       "en": "How do new technology solutions usually get approved at your company? (An innovation budget? A departmental one? IT?)"},
+      {"id": "B2", "he": "בהנחה שיש התאמה, האם יש לכם איש צוות שיוכל להקדיש שעתיים בשבוע לטובת הרצת הפיילוט?",
+       "en": "Assuming there is a fit, do you have a team member who could give two hours a week to running the pilot?"},
+      {"id": "B3", "he": "על אילו פתרונות אחרים אתם מוציאים כסף היום כדי לפתור את הבעיה?",
+       "en": "Which other solutions do you spend money on today to solve the problem?"}
+    ],
+    "timeline": [
+      {"id": "T1", "he": "מהם היעדים המרכזיים של הצוות לרבעון הקרוב ואיך הפתרון הזה מתחבר אליהם?",
+       "en": "What are the team's main goals for the coming quarter, and how does this solution connect to them?"},
+      {"id": "T2", "he": "האם יש אירוע קרוב (כנס, השקה, ביקורת) שהופך את הטיפול בזה לדחוף?",
+       "en": "Is there an upcoming event (a conference, a launch, an audit) that makes dealing with this urgent?"}
+    ]
+  },
+  "parties": [
+    {"id": "legal", "he": "המחלקה המשפטית (Legal)", "en": "The legal department",
+     "objection_he": "סיכוני אבטחת מידע, פרטיות (GDPR/HIPAA), קניין רוחני.",
+     "objection_en": "Information security risks, privacy (GDPR/HIPAA), intellectual property.",
+     "response_he": "הגיעו מוכנים מראש עם מסמכי אבטחת מידע, תקנים רלוונטיים ותשובות ברורות על אחסון הדאטה.",
+     "response_en": "Come prepared in advance with information security documents, the relevant standards and clear answers on where the data is stored."},
+    {"id": "rnd_it", "he": "מחקר ופיתוח / הנדסה (R&D/IT)", "en": "R&D and engineering (R&D/IT)",
+     "objection_he": "תסמונת ה-NIH (Not Invented Here). \"אנחנו יכולים לפתח את זה לבד, טוב יותר ומאובטח יותר\".",
+     "objection_en": "The NIH syndrome (Not Invented Here): \"we can build this ourselves, better and more securely\".",
+     "response_he": "הדגשת ה-Time to Market, עלויות TCO (Total Cost of Ownership) כגון: תחזוקה, עדכון שירות וכיוצ\"ב שלרוב לא נלקחות בחשבון בפיתוח פנים-ארגוני, ומיקוד הצוות שלהם בליבת העסקים של הארגון במקום בפיצ'רים צדדיים.",
+     "response_en": "Stress the time to market, the total cost of ownership (maintenance, service updates and the like, which in-house development usually leaves out), and keeping their team on the core of the business and not on side features."},
+    {"id": "users", "he": "משתמשי הקצה (End Users)", "en": "The end users",
+     "objection_he": "\"הזיזו לי את הגבינה\". פחד משינוי תהליכי עבודה, עקומת למידה.",
+     "objection_en": "\"Who moved my cheese\": fear of a change in the way they work, and of the learning curve.",
+     "response_he": "הקשבה והכלה, זיהוי מקדים של התנגדויות ומתן מענה ביצירת קשר אישי יותר בדגש על הקלה בעומס העבודה ולא על \"מהפכות\". ממשק משתמש (UI/UX) פשוטים.",
+     "response_en": "Listen and contain, spot objections early and answer them through a more personal contact, stressing a lighter workload and not \"revolutions\". A simple user interface."},
+    {"id": "hr", "he": "משאבי אנוש (HR) ומנהלי ביניים", "en": "Human resources (HR) and middle managers",
+     "objection_he": "פחד מהחלפת עובדים ב-AI/אוטומציה (\"הרובוטים יקחו לי את העבודה\" או \"אני לא רוצה לנהל בוטים\").",
+     "objection_en": "Fear of employees being replaced by AI or automation (\"the robots will take my job\" or \"I do not want to manage bots\").",
+     "response_he": "מסרים שיווקיים על מערכת \"תומכת קבלת החלטות\" ו/או פתרון שהוא \"Copilot\" שמעצים את העובד, מוריד ממנו עבודה שחורה ומאפשר לו להתמקד במשימות איכותיות והגדלת הספק/פריון.",
+     "response_en": "Messages about a \"decision support\" system, or a \"copilot\" that empowers the employee, takes the grunt work off them and lets them focus on quality tasks and on more output and productivity."}
+  ],
+  "backup": [
+    {"id": "ceo", "he": "מנכ\"ל", "en": "The CEO",
+     "when_he": "כשהצד השני מביא בכיר לשולחן, כדי להתאים בכירות, ובשלבי הסגירה, כדי לתת תחושת ביטחון ארגונית.",
+     "when_en": "When the other side brings a senior person to the table, to match seniority, and at closing, to give a sense of organizational confidence."},
+    {"id": "cto", "he": "סמנכ\"ל הטכנולוגיות, CTO", "en": "The CTO",
+     "when_he": "כדי לנטרל התנגדויות טכניות מצד הפיתוח וה-IT של הלקוח, בשיח של מהנדסים, להוכחת היתכנות עמוקה, ולשיח על אבטחת מידע.",
+     "when_en": "To neutralize technical objections from the customer's R&D and IT, engineer to engineer, for a deep proof of feasibility, and for the conversation on information security."},
+    {"id": "advisors", "he": "בורד היועצים, נציג התוכנית או משקיעים", "en": "The Advisory Board, a program representative or investors",
+     "when_he": "כשצריך תעודת יושר (Social Proof), כשיש קשר אישי או היכרות מוקדמת שיכולה לפתוח דלת או לשחרר חסם, ובשלבי הסגירה.",
+     "when_en": "When social proof is needed, when a personal tie or an earlier acquaintance can open a door or remove a barrier, and at closing."}
+  ],
+  "signals": [
+    {"id": "vitamin", "letter": "need", "he": "הכאב הוא \"ויטמין\" ולא \"משכך כאבים\"", "en": "The pain is a \"vitamin\" and not a \"painkiller\"",
+     "ask_he": "מה קורה אצל הלקוח אם הוא לא פותר את זה בחצי השנה הקרובה?", "ask_en": "What happens at the customer if they do not solve this in the next six months?"},
+    {"id": "no_number", "letter": "need", "he": "הלקוח לא יודע לכמת את הכאב", "en": "The customer cannot put a number on the pain",
+     "ask_he": "איזה מספר הלקוח עצמו נתן: שעות, כסף או סיכון?", "ask_en": "Which number did the customer give: hours, money or risk?"},
+    {"id": "no_decider", "letter": "authority", "he": "מי שמולך לא מחליט, ולא מכניס את מי שכן", "en": "The person in front of you does not decide, and does not bring in the one who does",
+     "ask_he": "מי עוד צריך להגיד כן, ומתי פוגשים אותו?", "ask_en": "Who else has to say yes, and when do you meet them?"},
+    {"id": "no_trigger", "letter": "timeline", "he": "הנושא נמוך בסדר העדיפויות, ואין טריגר", "en": "The matter is low on the list of priorities, and there is no trigger",
+     "ask_he": "למה דווקא עכשיו, ומה היעד של הלקוח לרבעון?", "ask_en": "Why now, and what is the customer's goal for the quarter?"},
+    {"id": "no_resources", "letter": "budget", "he": "אין משאבים להוכחת הערך: איש צוות, דאטה או זמן", "en": "There are no resources for the Proof of Value: a team member, data or time",
+     "ask_he": "מי אצל הלקוח מקדיש לזה שעתיים בשבוע?", "ask_en": "Who at the customer gives this two hours a week?"}
+  ],
+  "postmortem": [
+    {"id": "need", "he": "מה היה הכאב העיקרי שזיהיתי (N)?", "en": "What was the main Pain I identified (N)?"},
+    {"id": "authority", "he": "מי האלוף שדיברתי איתו, ומי עוד מעורב (A)?", "en": "Who is the Champion I spoke with, and who else is involved (A)?"},
+    {"id": "budget", "he": "אילו משאבים יידרשו להוכחת הערך (B)?", "en": "What resources will the pilot require (B)?"},
+    {"id": "timeline", "he": "מה הדחיפות, ומה הצעד הבא (T)?", "en": "What is the urgency, and what is the Next Step (T)?"},
+    {"id": "confidence", "he": "ציון ביטחון מ-1 עד 5: מה הסיכוי שהליד יבשיל להוכחת ערך?", "en": "Confidence score (1-5): How likely is this lead to mature into a pilot?"}
+  ],
+  "reminders": [
+    {"id": "flow", "he": "השיחה צריכה לזרום: לא משתמשים ב-BANT כרשימת מכולת.", "en": "The conversation should flow: BANT is not a grocery list."},
+    {"id": "listen", "he": "הלקוח מדבר רוב הזמן, ואתם רושמים.", "en": "The customer talks most of the time, and you take notes."},
+    {"id": "focus", "he": "מציגים רק את מה שפותר את הכאב שעלה בשיחה, ולא רצים על כל המצגת.", "en": "Show only what solves the pain that came up in the call, and do not run through the whole deck."},
+    {"id": "anchor", "he": "קובעים עוגן להמשך לפני שהשיחה נגמרת.", "en": "Set an anchor for what comes next before the call ends."},
+    {"id": "goal", "he": "המטרה היא סינון מהיר או הסכמה מבוססת, Fast No או Qualified Yes, ולא רק לסגור עסקה.", "en": "The goal is a fast no or a qualified yes, not only closing a deal."}
+  ],
+  "rules": {
+    "note": [
+      {"code": "fact_without_source", "severity": "ask", "params": {"text": "text"},
+       "when": [{"path": "basis", "op": "eq", "value": "fact"}, {"path": "source", "op": "missing"}]}
+    ],
+    "setup": [
+      {"code": "setup_no_people", "severity": "ask", "when": [{"path": "theirs", "op": "missing"}]},
+      {"code": "setup_no_mode", "severity": "ask", "when": [{"path": "mode", "op": "missing"}]},
+      {"code": "setup_no_language", "severity": "ask", "when": [{"path": "language", "op": "missing"}]}
+    ],
+    "debrief": [
+      {"code": "need_not_covered", "severity": "ask", "when": [{"path": "need", "op": "missing"}]},
+      {"code": "authority_not_covered", "severity": "ask", "when": [{"path": "authority", "op": "missing"}]},
+      {"code": "budget_not_covered", "severity": "ask", "when": [{"path": "budget", "op": "missing"}]},
+      {"code": "timeline_not_covered", "severity": "ask", "when": [{"path": "timeline", "op": "missing"}]},
+      {"code": "no_next_step", "severity": "ask", "when": [{"path": "has_next", "op": "eq", "value": false}]},
+      {"code": "nothing_given", "severity": "ask", "when": [{"path": "gave", "op": "missing"}]},
+      {"code": "estimate_and_deeds", "severity": "note", "params": {"confidence": "confidence", "gave": "gave_names"},
+       "when": [{"path": "confidence", "op": "exists"}, {"path": "gave", "op": "exists"}]}
+    ],
+    "backup": [
+      {"code": "bring_cto", "severity": "note", "when": [{"path": "objections", "op": "has", "value": "rnd_it"}]},
+      {"code": "bring_cto_security", "severity": "note", "when": [{"path": "objections", "op": "has", "value": "legal"}]},
+      {"code": "bring_ceo", "severity": "note", "when": [{"path": "senior", "op": "eq", "value": true}]},
+      {"code": "bring_closing", "severity": "note", "when": [{"path": "stage", "op": "eq", "value": "pov"}]}
+    ]
+  },
+  "records": {
+    "note": {"shape": "list", "path": "calls.sheets.{lead}", "prefix": "S", "stdin": "text", "fields": {
+      "part": {"choice": "sheet_parts", "required": true},
+      "basis": {"choice": "bases", "required": true},
+      "source": {},
+      "text": {"required": true}
+    }},
+    "setup": {"shape": "single", "path": "calls.setups.{lead}", "fields": {
+      "date": {"date": true},
+      "mode": {"choice": "modes"},
+      "language": {},
+      "theirs": {"list": true},
+      "ours": {"list": true},
+      "goal": {}
+    }}
+  },
+  "forms": {
+    "debrief": {"shape": "list", "path": "calls.debriefs", "prefix": "D", "stdin": "summary", "fields": {
+      "date": {"date": true, "required": true},
+      "with": {"required": true},
+      "need": {},
+      "authority": {},
+      "budget": {},
+      "timeline": {},
+      "confidence": {"scale": [1, 5]},
+      "gave": {"choices": "currencies"},
+      "signals": {"choices": "signals"},
+      "objections": {"choices": "parties"},
+      "senior": {"flag": true},
+      "next": {},
+      "due": {"date": true},
+      "minutes": {"number": true},
+      "summary": {}
+    }}
+  }
+}

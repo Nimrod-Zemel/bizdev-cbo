@@ -11,6 +11,13 @@ The ground for the skills that follow pricing-pincer, 30 November 2026.
 - Mutation testing checks every file against the tests that are about it, and runs on several copies at once.
 - The guide checker reads a guide that came from a page or a PDF, and a guide that feeds more than one skill.
 
+Two skills, 30 November 2026.
+
+- `sales-call`: a lead sheet built from research, every line a fact with a source or a hypothesis. The BANT questions by customer type, the structure of the call, a post-mortem by the four letters, what the customer actually gave, and the signs for a fast no as questions. It never scores a lead and never drops one.
+- `proof-of-value`: the fourteen clauses of the traffic-light guide in three tiers, the flags on how a Proof of Value is run, and a business brief for the venture's lawyer that holds no contract wording.
+- A lead can be marked as beyond what this version covers: a government body, a defense customer or an organization of more than 5,000 employees. Every skill notes it and goes on.
+- Reading copies of the sales guide, the BANT page and the traffic-light guide, each with a coverage map.
+
 Documentation, 28 November 2026.
 
 - Nine skills. Direct sales is a skill of its own, beside the sales call and coalition selling.

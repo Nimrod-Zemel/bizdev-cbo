@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "tiers": [
+    {"id": "must", "he": "חובה", "en": "Must",
+     "guide_he": "אדום: העוגנים הקריטיים בכל הסכם", "guide_en": "Red: the critical anchors in every agreement",
+     "use_he": "עוברים סעיף אחרי סעיף ומוודאים שכל אלה מופיעים בהסכם.", "use_en": "Go line by line and make sure every one of these is in the agreement."},
+    {"id": "wanted", "he": "רצוי", "en": "Wanted",
+     "guide_he": "צהוב: רצוי מאוד", "guide_en": "Yellow: strongly recommended",
+     "use_he": "מעמיקים בהם: הם מעלים את סיכויי ההצלחה, והם גמישים במשא ומתן.", "use_en": "Go deep on these: they raise the chance of success, and they are flexible in negotiation."},
+    {"id": "jackpot", "he": "ג'קפוט", "en": "Jackpot",
+     "guide_he": "ירוק: ג'קפוט אם הצלחתם להשיג", "guide_en": "Green: a jackpot if you secure them",
+     "use_he": "מכוונים אליהם במשא ומתן: גם אחד או שניים שווים הרבה.", "use_en": "Aim for these in negotiation: even one or two are worth a lot."}
+  ],
+  "clauses": [
+    {"id": "scope", "tier": "must", "he": "Scope of Work + לוחות זמנים", "en": "Scope of Work + timeline",
+     "why_he": "מונע התארכות של הוכחת הערך וחריגה מההיקף שסוכם מראש.", "why_en": "Prevents the Proof of Value from dragging on or growing beyond the agreed scope."},
+    {"id": "data", "tier": "must", "he": "גישה ועבודה עם דאטה", "en": "Access to and use of data",
+     "why_he": "מגדיר בדיוק לאיזה מידע הוכחת הערך נגישה, מי הבעלים שלו, איפה הוא נשמר, ומה נדרש לפי GDPR.", "why_en": "Defines exactly which data the Proof of Value can touch, who owns it, where it is stored, and what GDPR requires."},
+    {"id": "nda", "tier": "must", "he": "סודיות הדדית (Mutual NDA)", "en": "Mutual NDA / confidentiality",
+     "why_he": "מגינה על סודות מסחריים, קוד ותוכניות מוצר של שני הצדדים.", "why_en": "Protects trade secrets, code and product plans on both sides."},
+    {"id": "ip", "tier": "must", "he": "רישיון לשימוש בתובנות ובקוד (Feedback / IP)", "en": "License to use feedback and code (IP)",
+     "why_he": "מבהיר מראש שהזכויות בתוצרים, ברעיונות ובתובנות שנולדו במהלך הוכחת הערך הן של המיזם. ללקוח אפשר לתת רישיון שימוש לפי הצורך.", "why_en": "Makes clear in advance that the rights in the outputs, ideas and insights born during the Proof of Value are the venture's. The customer may receive a license to use them as needed."},
+    {"id": "exit", "tier": "must", "he": "Exit termination \\ Success criteria (KPI)", "en": "Exit / termination & success criteria (KPI)",
+     "why_he": "מגדיר מדדי הצלחה לסיום מוצלח, או עצירה מהירה כשלא עומדים ביעדים.", "why_en": "Sets measurable goals for a successful finish, or a quick stop when the targets are not met."},
+    {"id": "step", "tier": "wanted", "he": "הגדרת צעד עסקי לאחר עמידה ב-KPI \\ Success criteria", "en": "Business step after hitting the KPI / success criteria",
+     "why_he": "צעד עסקי שמוגדר מראש לרגע שבו עומדים במדדי ההצלחה, למשל קבלת דאטה סט נוסף. זה לא מעבר אוטומטי לעסקה מסחרית, אלא צעד ביניים שמקדם אליה.", "why_en": "A business step defined in advance for the moment the success measures are met, for example receiving another dataset. It is not an automatic move to a commercial deal, but an interim step that leads toward one."},
+    {"id": "logo", "tier": "wanted", "he": "שימוש בלוגו הלקוח לאחר הצלחה", "en": "Right to use the customer’s logo after success",
+     "why_he": "מוסיף אמינות מול משקיעים ומול לקוחות נוספים.", "why_en": "Adds credibility with investors and with further customers."},
+    {"id": "sla", "tier": "wanted", "he": "הגדרת רמת שירות ותמיכה (SLA)", "en": "Service level & support (SLA)",
+     "why_he": "מצמצמת את הסיכון לכישלון בגלל באגים וחוסר זמינות.", "why_en": "Reduces the risk of failure because of bugs and downtime."},
+    {"id": "pricelist", "tier": "wanted", "he": "מחירון רשמי עם הנחת לקוח ראשון / Design-Partner", "en": "Official price list with a Design-Partner / first-customer discount",
+     "why_he": "שומר על ערך המוצר ומסמן ללקוח שהמחיר אמיתי.", "why_en": "Keeps the value of the product and signals to the customer that the price is real."},
+    {"id": "liability", "tier": "wanted", "he": "הגבלת אחריות (Liability Cap)", "en": "Liability cap",
+     "why_he": "מצמצמת חשיפה כספית ומשפטית במקרה של כישלון.", "why_en": "Limits financial and legal exposure if something fails."},
+    {"id": "payment", "tier": "jackpot", "he": "תשלום עבור הפיילוט", "en": "Payment for the pilot",
+     "why_he": "מגביר את מחויבות הלקוח ומכסה עלויות פיתוח ותמיכה. התשלום יכול להגיע בכמה דרכים: סכום קטן, דאטה, או חיבור לשותפים עסקיים.", "why_en": "Raises the customer's commitment and covers development and support costs. The payment can come in several forms: a small sum, data, or introductions to business partners."},
+    {"id": "transition", "tier": "jackpot", "he": "סעיף מעבר אוטומטי לחוזה מסחרי", "en": "Automatic transition to a commercial agreement",
+     "why_he": "מקצר את הזמן מהוכחת הערך להכנסות חוזרות.", "why_en": "Shortens the time from the Proof of Value to recurring revenue."},
+    {"id": "testimonial", "tier": "jackpot", "he": "טסטמוניאל ומקרה בוחן משותף PR", "en": "Joint testimonial / case study & PR",
+     "why_he": "מספק הוכחה שיווקית חזקה ומעלה את שיעור הסגירה בעסקאות הבאות.", "why_en": "Gives strong marketing proof and raises the close rate of later deals."},
+    {"id": "referrals", "tier": "jackpot", "he": "שיחות הפניה ללקוחות/משקיעים פוטנציאליים", "en": "Warm referrals to potential customers / investors",
+     "why_he": "מזרז מכירות, מקטין את עלות רכישת הלקוח ופותח דלת למשקיעים.", "why_en": "Speeds up sales, lowers the customer acquisition cost and opens a door to investors."}
+  ],
+  "clause_statuses": [
+    {"id": "agreed", "he": "סוכם", "en": "Agreed"},
+    {"id": "discussed", "he": "עלה בשיחה ועוד לא סוכם", "en": "Raised, not yet agreed"},
+    {"id": "open", "he": "עוד לא עלה", "en": "Not raised yet"},
+    {"id": "not_relevant", "he": "לא רלוונטי", "en": "Not relevant"}
+  ],
+  "considerations": [
+    {"id": "paid", "he": "בתשלום", "en": "Paid"},
+    {"id": "symbolic", "he": "מחיר סמלי", "en": "A symbolic price"},
+    {"id": "free", "he": "בחינם", "en": "Free"}
+  ],
+  "manage": [
+    {"id": "kpi", "phase": "before", "needs": ["kpi_agreed"],
+     "he": "מדדי הצלחה ומשוואת ערך מסוכמים עם הלקוח לפני שמתחילים.", "en": "Success measures and a value equation are agreed with the customer before starting."},
+    {"id": "champion", "phase": "before", "needs": ["champion_reach"],
+     "he": "אלוף פנימי שיכול להביא את התוצאות למי שמחליט על הכסף.", "en": "An internal champion who can carry the results to whoever decides on the money."},
+    {"id": "ready", "phase": "before", "needs": ["data_ready", "staff_ready"],
+     "he": "דאטה ואיש צוות מוכנים בצד של הלקוח.", "en": "Data and a team member are ready on the customer's side."},
+    {"id": "closing", "phase": "after", "needs": ["closed"],
+     "he": "בפגישת הסיכום מציגים את המדדים מול מה שסוכם, ועוברים לצעד העסקי שנקבע מראש.", "en": "At the closing meeting the measures are shown against what was agreed, and the business step set in advance follows."}
+  ],
+  "manage_phases": [
+    {"id": "before", "he": "לפני", "en": "Before"},
+    {"id": "after", "he": "אחרי", "en": "After"}
+  ],
+  "risks": [
+    {"id": "ip", "field": "risk_ip", "he": "קניין רוחני", "en": "Intellectual property",
+     "ask_he": "מי הבעלים של מה שנבנה ונלמד בהוכחת הערך, ואיזה רישיון שימוש הלקוח מקבל?", "ask_en": "Who owns what is built and learned in the Proof of Value, and which license to use does the customer get?"},
+    {"id": "data", "field": "risk_data", "he": "דאטה", "en": "Data",
+     "ask_he": "לאיזה מידע של הלקוח המיזם נגיש, מי הבעלים שלו, ואיפה הוא נשמר?", "ask_en": "Which of the customer's data does the venture touch, who owns it, and where is it stored?"},
+    {"id": "liability", "field": "risk_liability", "he": "אחריות", "en": "Liability",
+     "ask_he": "מה החשיפה הכספית של המיזם אם משהו משתבש, והאם יש לה תקרה?", "ask_en": "What is the venture's financial exposure if something goes wrong, and is it capped?"},
+    {"id": "exclusivity", "field": "risk_exclusivity", "he": "בלעדיות", "en": "Exclusivity",
+     "ask_he": "האם הלקוח מבקש בלעדיות, על מה, ולכמה זמן?", "ask_en": "Does the customer ask for exclusivity, over what, and for how long?"},
+    {"id": "dependence", "field": "risk_dependence", "he": "תלות בלקוח אחד", "en": "Dependence on one customer",
+     "ask_he": "כמה מהמיזם נשען על הלקוח הזה, ומה קורה אם הוא עוצר?", "ask_en": "How much of the venture rests on this customer, and what happens if they stop?"}
+  ],
+  "rules": {
+    "engagement": [
+      {"code": "no_scope", "severity": "ask", "when": [{"path": "give", "op": "missing"}]},
+      {"code": "no_kpi", "severity": "ask", "when": [{"path": "kpi", "op": "missing"}]},
+      {"code": "kpi_not_agreed", "severity": "ask", "params": {"kpi": "kpi"},
+       "when": [{"path": "kpi", "op": "exists"}, {"path": "kpi_agreed", "op": "ne", "value": true}]},
+      {"code": "no_end", "severity": "ask", "when": [{"path": "end", "op": "missing"}]},
+      {"code": "no_consideration", "severity": "ask", "when": [{"path": "consideration", "op": "missing"}]},
+      {"code": "free_without_return", "severity": "ask", "params": {"consideration": "consideration_name"},
+       "when": [{"path": "consideration", "op": "in", "value": ["free", "symbolic"]}, {"path": "returns", "op": "missing"}]},
+      {"code": "free_conditions", "severity": "note", "params": {"consideration": "consideration_name"},
+       "when": [{"path": "consideration", "op": "in", "value": ["free", "symbolic"]}]},
+      {"code": "no_champion", "severity": "ask", "when": [{"path": "champion", "op": "missing"}]},
+      {"code": "champion_cannot_reach", "severity": "ask", "params": {"champion": "champion"},
+       "when": [{"path": "champion", "op": "exists"}, {"path": "champion_reach", "op": "ne", "value": true}]},
+      {"code": "data_not_ready", "severity": "ask", "when": [{"path": "data_ready", "op": "ne", "value": true}]},
+      {"code": "staff_not_ready", "severity": "ask", "when": [{"path": "staff_ready", "op": "ne", "value": true}]},
+      {"code": "no_business_step", "severity": "ask", "when": [{"path": "business_step", "op": "missing"}]},
+      {"code": "ended_without_closing", "severity": "ask", "params": {"end": "end"},
+       "when": [{"path": "end", "op": "before"}, {"path": "closed", "op": "ne", "value": true}]}
+    ],
+    "brief": [
+      {"code": "brief_no_limits", "severity": "ask", "when": [{"path": "flex_no", "op": "missing"}]}
+    ]
+  },
+  "records": {
+    "engagement": {"shape": "single", "path": "pov.engagements.{lead}", "fields": {
+      "give": {},
+      "to_whom": {},
+      "start": {"date": true},
+      "end": {"date": true},
+      "kpi": {},
+      "kpi_agreed": {"flag": true},
+      "consideration": {"choice": "considerations"},
+      "returns": {},
+      "champion": {},
+      "champion_reach": {"flag": true},
+      "data_ready": {"flag": true},
+      "staff_ready": {"flag": true},
+      "business_step": {},
+      "closed": {"flag": true},
+      "aims": {"choices": "clauses"},
+      "flex_yes": {},
+      "flex_no": {},
+      "lawyer_questions": {},
+      "risk_ip": {},
+      "risk_data": {},
+      "risk_liability": {},
+      "risk_exclusivity": {},
+      "risk_dependence": {}
+    }},
+    "cover": {"shape": "map", "path": "pov.clauses.{lead}", "keys": "clauses", "values": "clause_statuses"}
+  }
+}

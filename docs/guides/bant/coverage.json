@@ -1,0 +1,45 @@
+{
+  "skill": "sales-call",
+  "origin": "The author's Notion page \"BANT - Sales tactics \\\\ Guide\", read on 30 November 2026. The reading copy is the English version on the page.",
+  "reading_copy": "bant-guide.en.md",
+  "sections": [
+    {
+      "heading": "1. Introduction: why BANT matters right now",
+      "status": "out_of_scope",
+      "note": "By the author's decision of 26 November 2026 the sales guide, by customer type, is the governing version of BANT. From this page only the post-mortem is taken."
+    },
+    {
+      "heading": "2. What is BANT? (with the Launchpad twist)",
+      "status": "out_of_scope",
+      "note": "By the author's decision of 26 November 2026 the sales guide, by customer type, is the governing version of BANT. From this page only the post-mortem is taken."
+    },
+    {
+      "heading": "3. The question bank: how to ask BANT the right way",
+      "status": "out_of_scope",
+      "note": "By the author's decision of 26 November 2026 the sales guide, by customer type, is the governing version of BANT. From this page only the post-mortem is taken."
+    },
+    {
+      "heading": "4. Running the call",
+      "status": "out_of_scope",
+      "note": "By the author's decision of 26 November 2026 the sales guide, by customer type, is the governing version of BANT. From this page only the post-mortem is taken."
+    },
+    {
+      "heading": "5. After the call: sales call review",
+      "status": "engine",
+      "where": [
+        "table:postmortem",
+        "command:postmortem",
+        "command:debrief",
+        "table:forms.debrief"
+      ]
+    }
+  ],
+  "verbatim": [
+    {
+      "table": "postmortem",
+      "fields": [
+        "en"
+      ]
+    }
+  ]
+}

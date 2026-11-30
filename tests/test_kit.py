@@ -27,6 +27,9 @@ TABLES = {
                             "cost": {"number": True}}},
         "card": {"shape": "single", "path": "demo.cards.{lead}", "fields": {"title": {"required": True}, "due": {"date": True}}},
         "marks": {"shape": "map", "path": "demo.marks.{lead}", "keys": "colors", "values": "levels"}},
+    "forms": {
+        "review": {"shape": "list", "path": "demo.reviews", "prefix": "R", "stdin": "summary",
+                   "fields": {"score": {"scale": [1, 5], "required": True}, "color": {"choice": "colors"}, "summary": {}}}},
 }
 STRINGS = {"version": 1, "strings": {
     "finding.no_next": {"he": "לליד {name} אין צעד הבא.", "en": "The lead {name} has no next step."},
@@ -46,7 +49,8 @@ TODAY = "2026-12-01"
 def view(ctx, args):
     found = []
     for lead in ctx.data.get("leads", []):
-        found += ctx.check("lead", ledger.lead_view(ctx.data, ctx.shared, lead, ctx.today))
+        seen = ledger.lead_view(ctx.data, ctx.shared, lead, ctx.today)
+        found += ctx.check("scope", seen) + ctx.check("lead", seen)
     return {"findings": found, "leads": len(ctx.data.get("leads", [])), "today": ctx.today,
             "red": ctx.name("colors", "red"), "colors": ctx.rows("colors")}
 
@@ -62,6 +66,13 @@ def paper(ctx, args):
               ("h2", "two"), ("table", ["k", "v"], [["a|b", 1], ["line\nbreak", Decimal("2.5")], ["c", "d"]]),
               ("h3", "three")]
     return {"blocks": blocks, "findings": ctx.check("lead", ledger.lead_view(ctx.data, ctx.shared, lead, ctx.today))}
+
+
+def review(ctx, args):
+    text = "from the keyboard" if args.typed else None
+    if args.partial:
+        return {"form": ctx.form("review", args.pairs, text=text, partial=True)}
+    return {"form": ctx.form("review", args.pairs, text=text)}
 
 
 def bump(ctx, args):
@@ -105,6 +116,9 @@ class Workspace(unittest.TestCase):
                         commands=[kit.Command("view", view), kit.Command("paper", paper, document=True,
                                                                          options=[(("--lead",), {"required": True})]),
                                   kit.Command("pick", pick, options=[(("--color",), {"default": "red"})]),
+                                  kit.Command("review", review, options=[
+                                      (("--typed",), {"action": "store_true"}), (("--partial",), {"action": "store_true"}),
+                                      (("pairs",), {"nargs": "*"})]),
                                   kit.Command("bump", bump, write=True), kit.Command("boom", boom)])
         settings.update(changes)
         return kit.Skill(**settings)
@@ -143,7 +157,8 @@ class FrameTest(Workspace):
         parser = kit.build_parser(self.skill, TABLES, SHARED)
         self.assertEqual(parser.command_names,
                          ["init", "interview", "answer", "set", "lead", "log", "talk", "note", "card", "marks",
-                          "move", "next", "stop", "view", "paper", "pick", "bump", "boom", "palette", "types", "doctor"])
+                          "move", "next", "stop", "view", "paper", "pick", "review", "bump", "boom", "palette", "types",
+                          "doctor"])
         self.assertEqual(parser.prog, "demo")
         self.assertIn("demo-skill engine 9.9.9", parser.description)
 
@@ -431,6 +446,25 @@ class OutputTest(Workspace):
         self.assertIn("לליד Acme אין צעד הבא.", out)
         self.assertTrue(out.endswith("}\n"))
 
+    def test_a_lead_beyond_scope_is_noted_from_the_shared_rules(self):
+        self.start()
+        self.ok("lead", "--state", self.state, "--write", "--id", "L1", "beyond=defense")
+        self.ok("next", "--state", self.state, "--write", "--lead", "L1", "--text", "call", "--due", TODAY)
+        code, payload = self.run_json("view", "--state", self.state, "--today", TODAY, "--lang", "en")
+        self.assertEqual((code, payload["status"]), (0, "ok"), "a note never stops anything")
+        self.assertEqual([entry["code"] for entry in payload["findings"]], ["beyond_scope"])
+        self.assertIn("The lead Acme is outside what this version covers: Defense.", payload["findings"][0]["text"])
+        self.assertEqual(self.run_text("lead", "--state", self.state, "--id", "L1", "beyond=tiny")[0], 10)
+
+    def test_a_form_checks_what_a_command_was_given(self):
+        self.assertEqual(self.ok("review", "score=4", "color=red")["form"], {"score": 4, "color": "red"})
+        self.assertEqual(self.ok("review", "--typed", "score=4")["form"], {"score": 4, "summary": "from the keyboard"})
+        self.assertEqual(self.ok("review", "--partial", "color=green")["form"], {"color": "green"})
+        for argv in (["color=red"], ["score=9"], ["score=3", "colour=red"]):
+            code, _, err = self.run_text("review", *argv)
+            self.assertEqual(code, 10, argv)
+            self.assertTrue(err.startswith("demo: "), err)
+
     def test_today_defaults_to_the_real_date(self):
         self.assertEqual(self.ok("view")["today"], state.today())
 
@@ -455,6 +489,11 @@ class OutputTest(Workspace):
         self.assertEqual(kit.localize(found, "en")[0]["params"],
                          {"word": "the end", "raw": {"he": "רק עברית"}, "plain": {"a": 1}, "count": 3, "rows": "A, b"})
         self.assertEqual(found[0]["params"]["rows"], [{"he": "א", "en": "A"}, "b"], "the finding itself is not changed")
+
+    def test_a_rows_text_in_both_languages(self):
+        row = TABLES["colors"][0]
+        self.assertEqual(kit.both(row), {"he": "אדום", "en": "Red"})
+        self.assertEqual(kit.both(row, "why"), {"he": "עוצרים", "en": "Stop"})
 
     def test_numbers_come_out_as_numbers(self):
         self.assertEqual(kit.jsonable({"a": Decimal("2.50"), "b": [Decimal("3"), (Decimal("0.12345"),)], "c": "x", "d": None}),
@@ -487,7 +526,7 @@ class OutputTest(Workspace):
 class DoctorTest(Workspace):
     def test_doctor_measures_what_it_reports(self):
         payload = self.ok("doctor")
-        self.assertEqual((payload["questions"], payload["strings"], payload["commands"]), (3, 5, 21))
+        self.assertEqual((payload["questions"], payload["strings"], payload["commands"]), (3, 6, 22))
         self.assertEqual(payload["imports"], ["json", "os", "sys"])
         self.assertEqual((payload["network"], payload["subprocess"], payload["environment"], payload["dynamic_code"]),
                          (False, False, False, []))
@@ -528,8 +567,10 @@ class DataCheckTest(unittest.TestCase):
         made = dict(name="demo-skill", prog="demo", version="1", package_dir=os.path.join("x", "scripts", "demo_engine"),
                     section="demo", settable=("demo.",), lists={"palette": "colors"}, check=extra_check)
         made.update(settings)
+        if strings is None:
+            strings = dict((shared or SHARED)["strings"], **STRINGS["strings"])
         return kit.check_data(kit.Skill(**made), tables or TABLES, shared or SHARED,
-                              BANK["questions"] if bank is None else bank, strings or STRINGS["strings"])
+                              BANK["questions"] if bank is None else bank, strings)
 
     def change(self, source, edit):
         changed = copy.deepcopy(source)
@@ -561,10 +602,11 @@ class DataCheckTest(unittest.TestCase):
         self.assertEqual(self.problems(bank=[{"level": 1}])[0], "question ? has no side")
 
     def test_strings(self):
+        every = dict(SHARED["strings"], **STRINGS["strings"])
         for lang in ("he", "en"):
-            strings = self.change(STRINGS["strings"], lambda table: table["doc.title"].update({lang: ""}))
+            strings = self.change(every, lambda table: table["doc.title"].update({lang: ""}))
             self.assertEqual(self.problems(strings=strings), ["string doc.title is missing a language"])
-        strings = self.change(STRINGS["strings"], lambda table: table["doc.title"].update(en="A page for {who}"))
+        strings = self.change(every, lambda table: table["doc.title"].update(en="A page for {who}"))
         self.assertEqual(self.problems(strings=strings), ["string doc.title has different placeholders in Hebrew and English"])
 
     def test_every_text_in_a_table_is_in_both_languages(self):
@@ -591,12 +633,19 @@ class DataCheckTest(unittest.TestCase):
         self.assertEqual(self.problems(tables=tables), ["rule silent in lead has no text"])
         tables = self.change(TABLES, lambda made: made["rules"].update(other={"code": "x"}))
         self.assertEqual(self.problems(tables=tables), ["rule table other is not a list"])
+        shared = self.change(SHARED, lambda made: made["rules"]["scope"].append({"code": "quiet", "severity": "loud"}))
+        self.assertEqual(self.problems(shared=shared), ["rule quiet in scope has an unknown severity",
+                                                        "rule quiet in scope has no text"])
+        own = self.change(TABLES, lambda made: made["rules"].update(scope=[{"code": "no_next", "severity": "ask"}]))
+        self.assertEqual(self.problems(tables=own), [], "a skill may put its own table in place of a shared one")
 
     def test_records_lists_and_choices(self):
         tables = self.change(TABLES, lambda made: made["records"]["note"].pop("prefix"))
         self.assertEqual(self.problems(tables=tables), ["record note in the skill's tables has no id prefix"])
         shared = self.change(SHARED, lambda made: made["records"]["lead"].pop("prefix"))
         self.assertEqual(self.problems(shared=shared), ["record lead in the shared tables has no id prefix"])
+        tables = self.change(TABLES, lambda made: made["forms"]["review"].pop("prefix"))
+        self.assertEqual(self.problems(tables=tables), ["record review in the skill's forms has no id prefix"])
         self.assertEqual(self.problems(lists={"palette": "colors", "b": "nothing", "a": "void"}),
                          ["command a lists a table that does not exist: void", "command b lists a table that does not exist: nothing"])
         tables = self.change(TABLES, lambda made: made["choices"].update({"demo.size": "sizes"}))

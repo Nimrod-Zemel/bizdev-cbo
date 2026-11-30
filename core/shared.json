@@ -30,8 +30,20 @@
   ],
   "choices": {"venture.customer_type": "customer_types", "venture.stage": "venture_stages"},
   "strings": {
-    "finding.doctor_failed": {"he": "הבדיקה העצמית נכשלה: {detail}", "en": "The self-check failed: {detail}"}
+    "finding.doctor_failed": {"he": "הבדיקה העצמית נכשלה: {detail}", "en": "The self-check failed: {detail}"},
+    "finding.beyond_scope": {"he": "הליד {name} מחוץ לתחום של הגרסה הזאת: {beyond}. שם שונים הרכש, המכרזים, הסיווג ורישוי היצוא, והכלים כאן לא נבנו בשבילם.", "en": "The lead {name} is outside what this version covers: {beyond}. Procurement, tenders, classification and export licensing work differently there, and the tools here were not built for them."}
   },
+  "rules": {
+    "scope": [
+      {"code": "beyond_scope", "severity": "note", "params": {"name": "name", "beyond": "beyond_name"},
+       "when": [{"path": "beyond", "op": "exists"}]}
+    ]
+  },
+  "beyond": [
+    {"id": "large", "he": "ארגון של יותר מ-5,000 עובדים", "en": "An organization of more than 5,000 employees"},
+    {"id": "government", "he": "גוף ממשלתי", "en": "A government body"},
+    {"id": "defense", "he": "דיפנס", "en": "Defense"}
+  ],
   "customer_types": [
     {"id": "sme", "he": "לקוח קטן, SMB", "en": "Small customer, SMB"},
     {"id": "enterprise", "he": "לקוח גדול, Enterprise", "en": "Large customer, enterprise"}
@@ -100,6 +112,7 @@
       "source": {"choice": "sources", "required": true},
       "segment": {},
       "contact": {},
+      "beyond": {"choice": "beyond"},
       "note": {}
     }},
     "conversation": {"shape": "list", "path": "conversations", "prefix": "C", "stdin": "said", "fields": {

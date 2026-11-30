@@ -22,9 +22,23 @@ FOLDER = os.path.join(ROOT, "docs", "guides", "pricing-pincer")
 
 
 class GuideTest(unittest.TestCase):
-    def test_the_guide_is_fully_accounted_for(self):
-        self.assertEqual(guide.guides(), [FOLDER])
-        self.assertEqual(guide.check(FOLDER), [])
+    def test_every_guide_is_fully_accounted_for(self):
+        folders = guide.guides()
+        self.assertIn(FOLDER, folders)
+        self.assertGreaterEqual(len(folders), 4)
+        for folder in folders:
+            self.assertEqual(guide.check(folder), [], os.path.basename(folder))
+
+    def test_every_guide_says_where_it_came_from_and_names_real_skills(self):
+        skills = sorted(os.listdir(os.path.join(ROOT, "bizdev-cbo", "skills")))
+        for folder in guide.guides():
+            coverage = json.loads(read_text(os.path.join(folder, "coverage.json")))
+            self.assertTrue(coverage.get("source") or coverage.get("origin"), folder)
+            self.assertIn(coverage["skill"], skills, folder)
+            self.assertTrue(os.path.isfile(os.path.join(folder, coverage["reading_copy"])), folder)
+            copy = read_text(os.path.join(folder, coverage["reading_copy"]))
+            self.assertEqual([section["heading"] for section in coverage["sections"]], guide.headings(copy), folder)
+            self.assertTrue(copy.startswith("<!-- "), "a reading copy opens by saying what it is a copy of")
 
     def test_the_source_is_read_without_any_other_program(self):
         paragraphs = guide.docx_paragraphs(os.path.join(FOLDER, "pricing-pincer-guide.he.docx"))
@@ -134,6 +148,73 @@ class CheckerTest(unittest.TestCase):
             self.one("not verbatim from the guide: postmortem.he: איזה עוגן הצגתי ואיך הגיבו?")
         finally:
             guide.PLUGIN = real
+
+
+class PageGuideTest(unittest.TestCase):
+    """A guide that came from a page: no source file, two languages, and places in more than one skill."""
+
+    def setUp(self):
+        self.work = tempfile.mkdtemp(prefix="guide-page-")
+        self.addCleanup(shutil.rmtree, self.work, True)
+        self.folder = os.path.join(self.work, "pilot-traffic-light")
+        shutil.copytree(os.path.join(ROOT, "docs", "guides", "pilot-traffic-light"), self.folder)
+        self.coverage_path = os.path.join(self.folder, "coverage.json")
+        self.coverage = json.loads(read_text(self.coverage_path))
+
+    def problems(self):
+        with open(self.coverage_path, "w", encoding="utf-8") as handle:
+            json.dump(self.coverage, handle, ensure_ascii=False)
+        return guide.check(self.folder)
+
+    def one(self, fragment):
+        found = self.problems()
+        self.assertEqual(len(found), 1, found)
+        self.assertIn(fragment, found[0])
+
+    def test_the_copy_as_it_is_has_no_problems(self):
+        self.assertEqual(self.problems(), [])
+        self.assertNotIn("source", self.coverage)
+
+    def test_a_guide_without_a_source_file_must_say_where_it_was_read(self):
+        del self.coverage["origin"]
+        self.one("the guide has no source file and does not say where it was read")
+
+    def test_a_place_may_be_in_another_skill_or_in_the_shared_tables(self):
+        self.coverage["sections"][0]["where"] = ["sales-call/table:frame", "sales-call/command:debrief", "shared:currencies",
+                                                 "sales-call/shared:stages", "sales-call/file:references/method.md"]
+        self.assertEqual(self.problems(), [])
+        for target in ("sales-call/table:clauses", "nothing/table:frame", "shared:nothing", "sales-call/command:fly",
+                       "sales-call/file:references/nothing.md"):
+            self.coverage["sections"][0]["where"] = [target]
+            self.one("coverage points at something that does not exist: " + target)
+
+    def test_a_section_may_belong_to_another_skill(self):
+        self.coverage["sections"][0].update(skill="sales-call", where=["table:frame"])
+        self.assertEqual(self.problems(), [])
+        self.coverage["sections"][0].update(where=["table:clauses"])
+        self.one("coverage points at something that does not exist: table:clauses")
+
+    def test_a_quote_is_checked_against_the_copy_in_its_language(self):
+        self.coverage["verbatim"] = [{"table": "clauses", "fields": ["en"]}]
+        found = self.problems()
+        self.assertEqual(len(found), 14, "English names are not in the Hebrew copy")
+        self.assertTrue(found[0].startswith("not verbatim from the guide: clauses.en: Scope of Work + timeline"))
+        self.coverage["verbatim"] = [{"table": "clauses", "fields": ["en"], "copy": "fr"}]
+        self.one("a verbatim list names a copy the guide does not have: fr")
+        self.coverage["verbatim"] = [{"table": "paragraphs", "fields": ["he"]}]
+        self.one("a verbatim list points at a table that does not exist: paragraphs")
+
+    def test_a_table_grouped_by_key_is_walked_whole(self):
+        sales = os.path.join(self.work, "sales")
+        shutil.copytree(os.path.join(ROOT, "docs", "guides", "sales"), sales)
+        path = os.path.join(sales, "sales-guide.he.md")
+        text = read_text(path)
+        question = "האם יש אירוע קרוב (כנס, השקה, ביקורת) שהופך את הטיפול בזה לדחוף?"
+        self.assertEqual(text.count(question), 1)
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(text.replace(question, "האם יש אירוע קרוב?"))
+        found = guide.check(sales)
+        self.assertEqual(found, ["not verbatim from the guide: questions.he: " + question[:50]])
 
 
 if __name__ == "__main__":

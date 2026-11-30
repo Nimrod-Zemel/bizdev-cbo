@@ -10,12 +10,26 @@ The owner states that all consents to publish these guides are in place and that
 
 | File | What it is |
 | --- | --- |
-| `*.docx` | The author's file, as received. This is the source |
-| `*.md` | A reading copy generated from the source by `tools/guide.py --convert`. Never edited by hand |
-| `coverage.json` | For every section of the guide: where the skill holds it, or why it does not |
+| `*.docx` | The author's file, as received. Where there is one, it is the source |
+| `*.md` | A reading copy. Generated from the `.docx` by `tools/guide.py --convert` where there is one. Otherwise copied from the author's page or PDF, and the first line of the copy says from where and when |
+| `coverage.json` | For every section of the guide: where a skill holds it, or why none does |
 
-`python3 tools/guide.py --check` verifies that the reading copy matches the source, that every section is accounted for, and that lists the skill quotes are verbatim.
+`python3 tools/guide.py --check` verifies that a reading copy matches its `.docx` where there is one, that every section is accounted for, and that the lists a skill quotes are word for word from the guide. One guide may feed several skills.
+
+A reading copy holds what the author wrote for founders. A closing section addressed to the program lead, where a page has one, is internal and is not copied.
 
 ## pricing-pincer
 
 `pricing-pincer-guide.he.docx` is version V2 of the guide with two edits of 26 November 2026: the opening paragraph of section 5 (no rule of thumb for the share of value to capture), and the removal of the reference to a spreadsheet from appendix C. The version line inside the document still reads V2, 05/08/2026.
+
+## sales
+
+`sales-guide.he.md` is the sales guide, V3 of 28 December 2025. It was received as a PDF and the copy was typed from it, so line breaks and lists were rebuilt by hand. It is the governing version of BANT, by customer type, and it feeds the sales-call skill.
+
+## bant
+
+`bant-guide.en.md` is the English version on the author's BANT page. By the author's decision of 26 November 2026 only its last section, the review after a call, is used. The other sections are listed in `coverage.json` as left out, with the reason.
+
+## pilot-traffic-light
+
+`pilot-traffic-light.he.md` and `pilot-traffic-light.en.md` are the two versions on the author's page, V4 of 11 May 2025. They feed the proof-of-value skill, which quotes the names of the fourteen clauses in both languages.

@@ -1,0 +1,99 @@
+{
+  "skill": "sales-call",
+  "origin": "The author's guide as a PDF, V3 of 28 December 2025, received on 28 November 2026. The reading copy was typed from it on 30 November 2026.",
+  "reading_copy": "sales-guide.he.md",
+  "sections": [
+    {
+      "heading": "הקדמה",
+      "status": "reference",
+      "where": [
+        "file:references/method.md"
+      ]
+    },
+    {
+      "heading": "פרק 1: התאמת הגישה לסיטואציה",
+      "status": "engine",
+      "where": [
+        "shared:customer_types",
+        "table:sheet_parts",
+        "command:questions",
+        "file:references/method.md"
+      ],
+      "note": "The customer type picks the depth of the lead sheet and the version of the questions. The stage of the venture, the second axis of this chapter, belongs to the orchestrator."
+    },
+    {
+      "heading": "פרק 2: מסגרת העבודה – B.A.N.T",
+      "status": "engine",
+      "where": [
+        "table:frame",
+        "command:questions",
+        "command:prep",
+        "table:signals",
+        "command:signals"
+      ]
+    },
+    {
+      "heading": "פרק 3: בנק שאלות B.A.N.T לניהול השיחה",
+      "status": "engine",
+      "where": [
+        "table:questions",
+        "command:questions",
+        "command:prep"
+      ]
+    },
+    {
+      "heading": "פרק 4: טקטיקת מכירה \"קואליציונית\" לארגוני Enterprise",
+      "status": "engine",
+      "where": [
+        "table:parties",
+        "command:parties",
+        "command:prep",
+        "string:doc.invite"
+      ],
+      "note": "The four departments feed the expected objections of the lead sheet. The full map of a coalition is the coalition-selling skill."
+    },
+    {
+      "heading": "פרק 5: מכירה סימביוטית – שימוש בצוות (Team Selling)",
+      "status": "engine",
+      "where": [
+        "table:backup",
+        "command:backup",
+        "table:rules.backup"
+      ]
+    },
+    {
+      "heading": "פרק 6: טיפים לניהול השיחה – מבנה מומלץ",
+      "status": "engine",
+      "where": [
+        "table:structure",
+        "command:structure",
+        "command:setup",
+        "command:note",
+        "table:reminders",
+        "string:doc.swap"
+      ]
+    }
+  ],
+  "verbatim": [
+    {
+      "table": "frame",
+      "fields": [
+        "sme_he",
+        "enterprise_he"
+      ]
+    },
+    {
+      "table": "questions",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "parties",
+      "fields": [
+        "objection_he",
+        "response_he"
+      ]
+    }
+  ]
+}

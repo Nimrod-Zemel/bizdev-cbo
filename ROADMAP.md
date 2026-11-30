@@ -1,19 +1,25 @@
 # Roadmap
 
-What is planned, in the order it is planned. Nothing here is built yet.
+What is built, and what is planned in the order it is planned.
+
+## Built
+
+The order follows the specification, section "תוכנית בנייה".
+
+1. **The shared core and pricing-pincer.** Version 0.1.0.
+2. **The core, extended.** Leads and deals, a conversation log, and a log of actions and effort that every skill writes to. Rules as data, and the command line every later skill runs on.
+3. **Sales call and proof of value.** Lead research, BANT by customer type, the call structure, and the signs for a fast no, shown as questions and never as rules. Running the proof of value, the check of its agreement by tier, and a brief for the venture's lawyer. Guidance and flags only, no legal drafting.
 
 ## Next skills
 
-The order follows the specification, section "תוכנית בנייה". The split into nine skills is a proposal that awaits the author's ruling.
+Additions from outside sources are not in any skill. Each waits for the author's approval, row by row, in the specification.
 
-1. **The core, extended.** Leads and deals, a conversation log, and a log of actions and effort that every skill writes to.
-2. **Sales call and proof of value.** Lead research, BANT by customer type, the call structure, and the signs for a fast no, shown as questions and never as rules. Running the proof of value, the traffic-light check of its agreement, and a brief for the venture's lawyer. Guidance and flags only, no legal drafting.
-3. **Direct sales, and ICP and market friction.** The stages of the direct process and its list of what to do and what to avoid. The ICP as a living document, where the first conversations come from, and how fast, offset as a door to multinationals included, pointing to the offset guide of grants-inkind-support-il. Both wait for the author to approve the outside additions.
-4. **Coalition selling.** The coalition map, the figures and their stance, the mutual action plan.
-5. **Indirect go-to-market.** Partner types and the agreement clauses by tier.
-6. **Funnel and pipeline.** Counts, drop-off, the channel behind every closed deal, and the effort report. It no longer waits for content.
-7. **Advisory board.**
-8. **The orchestrating agent**, in full, with the stage between the first customers and growth. A first version can come once two skills exist for it to route between.
+1. **Direct sales, and ICP and market friction.** The stages of the direct process and its list of what to do and what to avoid. The ICP as a living document, where the first conversations come from, and how fast, offset as a door to multinationals included, pointing to the offset guide of grants-inkind-support-il. Both are built from the author's own material.
+2. **Coalition selling.** The coalition map, the figures and their stance, the mutual action plan.
+3. **Indirect go-to-market.** Partner types and the agreement clauses by tier.
+4. **Funnel and pipeline.** Counts, drop-off, the channel behind every closed deal, and the effort report.
+5. **Advisory Board.**
+6. **The orchestrating agent**, with the stage between the first customers and growth.
 
 Every skill reads and writes the same venture file, so a number is defined once.
 

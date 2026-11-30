@@ -282,6 +282,8 @@ def lead_view(data, shared, lead, today):
         actions=len(acts),
         signs=sorted({sign for talk in talks for sign in talk.get("signs", [])}),
         deal_counts=deal_counts(lead, shared))
+    if lead.get("beyond"):
+        view["beyond_name"] = item(shared["beyond"], lead["beyond"])
     return view
 
 

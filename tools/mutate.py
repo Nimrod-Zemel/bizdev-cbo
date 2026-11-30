@@ -56,6 +56,8 @@ TESTS = {
     os.path.join(CORE, "rules.py"): (["test_rules"], ["test_kit"]),
     os.path.join(CORE, "ledger.py"): (["test_ledger"], ["test_kit"]),
     os.path.join(CORE, "kit.py"): (["test_kit"], []),
+    os.path.join(engine_of("sales-call"), "engine.py"): (["test_call"], []),
+    os.path.join(engine_of("proof-of-value"), "engine.py"): (["test_pov"], []),
 }
 TARGETS = list(TESTS)
 

@@ -98,6 +98,9 @@ class _Skill:
 
     def __init__(self, name):
         self.folder = os.path.join(PLUGIN, "skills", name)
+        self.tables, self.shared, self.strings, self.bank, self.commands = {}, {}, {}, set(), set()
+        if not os.path.isdir(self.folder):
+            return
         data = os.path.join(self.folder, "data")
         self.tables = json.loads(read(os.path.join(data, "tables.json")))
         shared = os.path.join(data, "shared.json")
@@ -180,7 +183,10 @@ def check(folder):
         if section.get("status") == "out_of_scope" and not section.get("note"):
             problems.append("section is left out without a reason: %s" % section["heading"])
         for target in section.get("where", []):
-            if not _resolve(target, skill_of(section)):
+            head, colon, rest = target.partition(":")
+            other, slash, kind = head.partition("/")
+            place = (kind + colon + rest, skill_of({"skill": other})) if slash else (target, skill_of(section))
+            if not os.path.isdir(place[1].folder) or not _resolve(*place):
                 problems.append("coverage points at something that does not exist: %s" % target)
     for entry in coverage.get("verbatim", []):
         node = _walk(skill_of(entry).tables, entry["table"])

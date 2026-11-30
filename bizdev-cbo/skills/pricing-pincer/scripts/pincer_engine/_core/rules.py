@@ -12,7 +12,7 @@ from .money import D, NotANumber
 from .text import SEVERITIES, finding
 
 PRESENCE = ("exists", "missing")
-EQUALITY = ("eq", "ne", "in")
+EQUALITY = ("eq", "ne", "in", "has")
 ORDER = ("lt", "lte", "gt", "gte")
 DATES = ("before",)
 OPERATORS = PRESENCE + EQUALITY + ORDER + DATES
@@ -45,6 +45,8 @@ def holds(condition, record, today=None):
         return value != expected
     if operator == "in":
         return value in expected
+    if operator == "has":
+        return isinstance(value, list) and expected in value
     if operator == "before":
         return st.is_date(value) and value < (today or st.today())
     left, right = _number(value), _number(expected)

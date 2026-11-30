@@ -4,7 +4,7 @@ import unittest
 
 from helpers import codes, rules
 
-RECORD = {"name": "Acme", "stage": "pov", "days": 10, "due": "2026-12-01", "tags": [], "paid": False,
+RECORD = {"name": "Acme", "stage": "pov", "days": 10, "due": "2026-12-01", "tags": [], "paid": False, "signs": ["time", "money"],
           "zero": 0, "deal": {"basis": "loi", "size": "2500.50"}, "text": "ten"}
 TODAY = "2026-12-01"
 
@@ -41,6 +41,14 @@ class HoldsTest(unittest.TestCase):
         self.assertTrue(rules.holds({"path": "nobody", "op": "eq", "value": None}, RECORD))
         self.assertTrue(holds("stage", "in", ["pov", "deal"]))
         self.assertFalse(holds("stage", "in", ["listed"]))
+
+    def test_a_list_has_a_value(self):
+        self.assertTrue(holds("signs", "has", "money"))
+        self.assertFalse(holds("signs", "has", "reputation"))
+        self.assertFalse(holds("tags", "has", "money"))
+        self.assertFalse(holds("nobody", "has", "money"))
+        self.assertFalse(holds("name", "has", "Acme"), "a word is not a list")
+        self.assertFalse(holds("name", "has", "c"), "and a letter of it is not an item")
 
     def test_order_at_the_boundary(self):
         self.assertFalse(holds("days", "lt", 10))
@@ -148,7 +156,7 @@ class ProblemsTest(unittest.TestCase):
         self.assertEqual(rules.problems(table, "t"), [])
 
     def test_the_operators_the_engine_knows(self):
-        self.assertEqual(rules.OPERATORS, ("exists", "missing", "eq", "ne", "in", "lt", "lte", "gt", "gte", "before"))
+        self.assertEqual(rules.OPERATORS, ("exists", "missing", "eq", "ne", "in", "has", "lt", "lte", "gt", "gte", "before"))
 
 
 if __name__ == "__main__":

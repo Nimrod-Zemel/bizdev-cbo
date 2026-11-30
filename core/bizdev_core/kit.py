@@ -98,11 +98,20 @@ class Context:
         return ledger.lead_of(self.data, lead_id)
 
     def check(self, table, record, **params):
-        """The findings one of the skill's rule tables raises for a record."""
-        found = rules.check(self.tables["rules"][table], record, self.today)
+        """The findings a rule table raises for a record. The skill's tables come first, then the shared ones."""
+        own = self.tables.get("rules", {})
+        found = rules.check(own[table] if table in own else self.shared["rules"][table], record, self.today)
         for entry in found:
             entry["params"].update(params)
         return found
+
+    def form(self, name, pairs, text=None, partial=False):
+        """Values a command received as name=value, checked against one of the skill's forms."""
+        spec = self.tables["forms"][name]
+        values = ledger.parse(pairs)
+        if text is not None:
+            values[spec["stdin"]] = text
+        return ledger.clean(spec, values, self.vocab, self.data, partial=partial)
 
 
 def jsonable(value):
@@ -128,6 +137,13 @@ def localized(entry, lang):
         else:
             row[key] = value
     return row
+
+
+def both(row, field=None):
+    """A table row's text in every language, for a finding that is rendered later in the language asked."""
+    if field is None:
+        return {code: row[code] for code in LANGS}
+    return {code: row["%s_%s" % (field, code)] for code in LANGS}
 
 
 def _in_language(value, lang):
@@ -509,15 +525,17 @@ def check_data(skill, tables, shared, bank, strings):
     problems += _both_languages(tables, "tables") + _both_languages(shared, "shared")
     vocab = dict(shared)
     vocab.update(tables)
-    for key in sorted(set(tables) & set(shared) - {"version", "records", "choices"}):
+    for key in sorted(set(tables) & set(shared) - {"version", "records", "choices", "rules"}):
         problems.append("table %s is in the skill and in the shared tables" % key)
-    for name, table in sorted(tables.get("rules", {}).items()):
-        problems += rules.problems(table, name)
-        for rule in table if isinstance(table, list) else []:
-            if "finding.%s" % rule.get("code") not in strings:
-                problems.append("rule %s in %s has no text" % (rule.get("code"), name))
+    for source in (shared, tables):
+        for name, table in sorted(source.get("rules", {}).items()):
+            problems += rules.problems(table, name)
+            for rule in table if isinstance(table, list) else []:
+                if "finding.%s" % rule.get("code") not in strings:
+                    problems.append("rule %s in %s has no text" % (rule.get("code"), name))
     problems += ledger.problems(shared.get("records", {}), vocab, "the shared tables")
     problems += ledger.problems(tables.get("records", {}), vocab, "the skill's tables")
+    problems += ledger.problems(tables.get("forms", {}), vocab, "the skill's forms")
     for command, key in sorted(skill.lists.items()):
         if key not in vocab:
             problems.append("command %s lists a table that does not exist: %s" % (command, key))

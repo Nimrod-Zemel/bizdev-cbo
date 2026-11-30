@@ -262,6 +262,12 @@ class LeadTest(unittest.TestCase):
         self.assertEqual((view["conversations"], view["actions"], view["signs"]), (2, 1, ["money", "time"]))
         self.assertEqual((view["name"], view["deal_counts"]), ("Acme", False))
         self.assertNotIn("open", self.lead, "the view is a copy")
+        self.assertNotIn("beyond_name", view)
+
+    def test_the_view_names_what_puts_a_lead_beyond_scope(self):
+        self.lead["beyond"] = "government"
+        view = ledger.lead_view(self.data, SHARED, self.lead, TODAY)
+        self.assertEqual(view["beyond_name"]["en"], "A government body")
 
     def test_overdue_starts_the_day_after(self):
         ledger.set_next(self.lead, "call", TODAY)
