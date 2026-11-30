@@ -114,7 +114,7 @@ class EverySkillTest(unittest.TestCase):
         self.assertEqual(skill.engine.__name__, skill.package + ".engine")
         self.assertTrue(skill.skill.section)
         self.assertIn(skill.skill.section + ".", skill.skill.settable)
-        self.assertIn("lead", skill.skill.ledger_commands)
+        self.assertIn("log", skill.skill.ledger_commands, "every skill writes to the effort log")
 
     @per_skill
     def test_doctor_finds_nothing(self, skill):

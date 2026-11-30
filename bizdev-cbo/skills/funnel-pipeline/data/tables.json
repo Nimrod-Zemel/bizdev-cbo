@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "model": [
+    {"id": "channels", "he": "הכניסה למשפך היא ערוצים, ואחריהם שלבים עם מעבר בין כל שניים.", "en": "The funnel opens with channels, followed by stages with a passage between every two."},
+    {"id": "qualified", "he": "ליד מאופיין הוא ליד שיש עליו מספיק מידע, והוא תואם את פרופיל הלקוח.", "en": "A qualified lead is a lead on which there is enough information, and which fits the customer profile."},
+    {"id": "why_not", "he": "ה\"למה לא\" הוא החלק הכי מעניין: הוא מסביר את המעבר משלב לשלב.", "en": "The \"why not\" is the most interesting part: it explains the passage from stage to stage."},
+    {"id": "trace", "he": "מכל עסקה שנסגרה עוקבים אחורה אל הערוץ שהביא אותה. כך מורידים את עלות רכישת הלקוח.", "en": "Every closed deal is traced back to the channel that brought it. That is how the customer acquisition cost comes down."},
+    {"id": "loop", "he": "הלולאה החוזרת מובילה מהעסקה חזרה לתחילת המשפך או לאמצעו: לוגו, המלצה והפניות.", "en": "The return loop leads from the deal back to the start or the middle of the funnel: a logo, a recommendation and referrals."},
+    {"id": "after", "he": "אחרי העסקה באות הרחבה, הכנסה חוזרת ומכירה צולבת.", "en": "After the deal come expansion, recurring revenue and cross-selling."},
+    {"id": "rule", "he": "עלות רכישת הלקוח צריכה להיות קטנה בהרבה מערך חיי הלקוח.", "en": "The customer acquisition cost should be far below the customer's lifetime value."},
+    {"id": "marketplace", "he": "במרקטפלייס המשפך כפול: צד לכל סוג משתמש.", "en": "In a marketplace the funnel is double: one side for each kind of user."}
+  ],
+  "terms": [
+    {"id": "reached", "he": "הגיע לשלב", "en": "Reached a stage", "means_he": "ליד נספר בשלב אם הגיע אליו או לשלב מאוחר ממנו, גם אם דילג עליו.", "means_en": "A lead is counted at a stage if it got there or further, even if it skipped it."},
+    {"id": "deal", "he": "עסקה שנספרת", "en": "A deal that counts", "means_he": "ליד שהגיע לשלב העסקה על סמך חתימה או תשלום. מכתב כוונות והבטחה בעל-פה אינם עסקה.", "means_en": "A lead that reached the deal stage on a signature or a payment. A letter of intent and a verbal yes are not a deal."},
+    {"id": "cost", "he": "עלות רכישת לקוח", "en": "Customer acquisition cost", "means_he": "כל מה שהושקע בלידים של ערוץ, כסף שיצא וזמן המייסדים לפי מחיר השעה שהיזם קובע, חלקי מספר העסקאות שנספרות מאותו ערוץ.", "means_en": "Everything spent on the leads of a channel, money paid out and the founders' time at the hourly price the founder sets, divided by the number of deals that count from that channel."},
+    {"id": "value", "he": "ערך חיי לקוח", "en": "Customer lifetime value", "means_he": "כמה מכניס לקוח אחד לאורך כל התקופה שהוא לקוח. המספר הוא של היזם, והמנוע לא מחשב אותו.", "means_en": "What one customer brings in over the whole time they are a customer. The number is the founder's, and the engine does not compute it."}
+  ],
+  "rules": {
+    "picture": [
+      {"code": "no_leads", "severity": "ask", "params": {}, "when": [{"path": "leads", "op": "eq", "value": 0}]},
+      {"code": "most_drop", "severity": "note", "params": {"stage": "drop.stage", "count": "drop.stopped", "reached": "drop.reached", "reasons": "drop.reasons"}, "when": [{"path": "drop.stopped", "op": "gt", "value": 0}]},
+      {"code": "most_effort", "severity": "note", "params": {"stage": "heavy.stage", "minutes": "heavy.minutes", "actions": "heavy.actions"}, "when": [{"path": "heavy.minutes", "op": "gt", "value": 0}]},
+      {"code": "deals_on_promise", "severity": "note", "params": {"leads": "promised"}, "when": [{"path": "promised", "op": "exists"}]},
+      {"code": "leads_without_side", "severity": "ask", "params": {"leads": "unsided"}, "when": [{"path": "unsided", "op": "exists"}]},
+      {"code": "no_return_loop", "severity": "note", "params": {}, "when": [{"path": "deals", "op": "gte", "value": 1}, {"path": "referred", "op": "eq", "value": 0}]},
+      {"code": "effort_unmeasured", "severity": "ask", "params": {"count": "unmeasured"}, "when": [{"path": "unmeasured", "op": "gt", "value": 0}]}
+    ],
+    "why": [
+      {"code": "common_reason", "severity": "note", "params": {"reason": "top.reason", "count": "top.count"}, "when": [{"path": "top.count", "op": "gte", "value": 2}]},
+      {"code": "stops_without_note", "severity": "ask", "params": {"leads": "bare"}, "when": [{"path": "bare", "op": "exists"}]}
+    ],
+    "trace": [
+      {"code": "no_deals_yet", "severity": "note", "params": {}, "when": [{"path": "deals", "op": "eq", "value": 0}]},
+      {"code": "one_channel", "severity": "note", "params": {"deals": "deals", "channel": "only"}, "when": [{"path": "deals", "op": "gte", "value": 2}, {"path": "channels", "op": "eq", "value": 1}]}
+    ],
+    "channel": [
+      {"code": "cost_above_value", "severity": "ask", "params": {"channel": "label", "cost": "per_deal", "value": "value"}, "when": [{"path": "per_deal", "op": "gt", "value_path": "value"}]},
+      {"code": "channel_without_deal", "severity": "note", "params": {"channel": "label", "minutes": "minutes", "paid": "paid"}, "when": [{"path": "deals", "op": "eq", "value": 0}, {"path": "minutes", "op": "gt", "value": 0}]}
+    ],
+    "cost": [
+      {"code": "no_hour_cost", "severity": "ask", "params": {}, "when": [{"path": "leads", "op": "gt", "value": 0}, {"path": "hour_cost", "op": "missing"}]},
+      {"code": "no_lifetime_value", "severity": "ask", "params": {}, "when": [{"path": "deals", "op": "gte", "value": 1}, {"path": "value", "op": "missing"}]},
+      {"code": "effort_unmeasured", "severity": "ask", "params": {"count": "unmeasured"}, "when": [{"path": "unmeasured", "op": "gt", "value": 0}]},
+      {"code": "effort_unattributed", "severity": "note", "params": {"count": "loose"}, "when": [{"path": "loose", "op": "gt", "value": 0}]}
+    ],
+    "repeats": [
+      {"code": "process_candidates", "severity": "ask", "params": {"count": "count"}, "when": [{"path": "count", "op": "gt", "value": 0}]}
+    ]
+  },
+  "records": {
+    "setup": {"shape": "single", "path": "funnel.setup", "fields": {"hour_cost": {"number": true}, "lifetime_value": {"number": true}, "sides": {"list": true}}}
+  }
+}

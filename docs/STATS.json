@@ -7,13 +7,17 @@
   "questions": 50,
   "skill_md_lines": 165,
   "skills": [
+    "advisory-board",
+    "coalition-selling",
     "direct-sales",
+    "funnel-pipeline",
     "icp-friction",
+    "indirect-gtm",
     "pricing-pincer",
     "proof-of-value",
     "sales-call"
   ],
   "strings": 172,
-  "tests": 499,
+  "tests": 648,
   "value_kinds": 4
 }

@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "compare": [
+    {"id": "control", "he": "שליטה במסר, במחיר ובתהליך", "en": "Control of the message, the price and the process", "direct_he": "מלאה", "direct_en": "Full", "indirect_he": "חלקית, דרך חוזה והכשרה", "indirect_en": "Partial, through a contract and training"},
+    {"id": "contact", "he": "קשר עם לקוח הקצה", "en": "Contact with the end customer", "direct_he": "ישיר", "direct_en": "Direct", "indirect_he": "מתווך, אלא אם הגנתם עליו (מודול 7)", "indirect_en": "Mediated, unless you protected it (Module 7)"},
+    {"id": "margin", "he": "מרווח", "en": "Margin", "direct_he": "מלא", "direct_en": "Full", "indirect_he": "מוותרים על חלק לטובת השותף", "indirect_en": "You give up part of it to the partner"},
+    {"id": "fixed_cost", "he": "עלות קבועה", "en": "Fixed cost", "direct_he": "גבוהה: שכר, נסיעות, ישות מקומית", "direct_en": "High: salaries, travel, a local entity", "indirect_he": "נמוכה, עיקר העלות משתנה", "indirect_en": "Low, most of the cost is variable"},
+    {"id": "speed", "he": "מהירות כניסה לשוק חדש", "en": "Speed of entering a new market", "direct_he": "איטית", "direct_en": "Slow", "indirect_he": "מהירה, אם השותף נכון", "indirect_en": "Fast, if the partner is right"},
+    {"id": "access", "he": "גישה לרכש, רישוי ואמון מקומי", "en": "Access to procurement, licensing and local trust", "direct_he": "בונים מאפס", "direct_en": "Built from zero", "indirect_he": "קונים מוכן", "indirect_en": "Bought ready"},
+    {"id": "visibility", "he": "צפיות פייפליין", "en": "Pipeline visibility", "direct_he": "גבוהה", "direct_en": "High", "indirect_he": "נמוכה, אלא אם דרשתם דיווח", "indirect_en": "Low, unless you required reporting"},
+    {"id": "feedback", "he": "פידבק למוצר", "en": "Feedback to the product", "direct_he": "רציף", "direct_en": "Continuous", "indirect_he": "נשחק בלי מנגנון", "indirect_en": "Erodes without a mechanism"}
+  ],
+  "fits": [
+    {"id": "only_approved", "when": [{"path": "only_approved", "op": "eq", "value": true}], "he": "הלקוח קונה רק דרך ספק מאושר, מכרז מסגרת או נציג מקומי.", "en": "The customer buys only through an approved supplier, a framework tender or a local representative."},
+    {"id": "component", "when": [{"path": "component", "op": "eq", "value": true}], "he": "המוצר הוא רכיב בתוך פתרון רחב שמישהו אחר מוכר ומתקין.", "en": "The product is a component inside a wider solution that someone else sells and installs."},
+    {"id": "local_needs", "when": [{"path": "local_needs", "op": "eq", "value": true}], "he": "נדרשים התקנה, תמיכה או מלאי מקומיים שאין לכם.", "en": "Local installation, support or stock are required, and you do not have them."},
+    {"id": "small_deals", "when": [{"path": "small_deals", "op": "eq", "value": true}], "he": "גודל העסקה קטן מכדי להצדיק איש מכירות ישיר בטריטוריה.", "en": "The deal is too small to justify a direct salesperson in the territory."}
+  ],
+  "misfits": [
+    {"id": "not_sold", "when": [{"path": "own_deals", "op": "lt", "value": 2}], "he": "עוד לא מכרתם את המוצר בעצמכם. מה שהמייסד לא הצליח למכור, מפיץ לא ימכור.", "en": "You have not sold the product yourselves yet. What the founder could not sell, a distributor will not sell."},
+    {"id": "market_education", "when": [{"path": "market_education", "op": "eq", "value": true}], "he": "המכירה דורשת חינוך שוק עמוק. מפיצים ממלאים ביקוש, הם לא מייצרים קטגוריה.", "en": "The sale requires deep market education. Distributors fill demand, they do not create a category."},
+    {"id": "avoiding_sales", "when": [{"path": "avoiding_sales", "op": "eq", "value": true}], "he": "אתם מחפשים דרך להימנע מלבנות יכולת מכירה. הערוץ מגדיל יכולת קיימת, הוא לא מחליף אותה.", "en": "You are looking for a way to avoid building a sales capability. The channel enlarges an existing capability, it does not replace it."}
+  ],
+  "sides": [
+    {"id": "partner", "he": "השותף", "en": "The partner"},
+    {"id": "venture", "he": "המיזם", "en": "The venture"}
+  ],
+  "types": [
+    {"id": "distributor", "collects": "partner", "supports": "partner", "signs": "partner", "broker": false, "he": "מפיץ (Distributor)", "en": "Distributor", "does_he": "קונה מכם ומוכר הלאה, נושא בסיכון אשראי ולעיתים במלאי", "does_en": "Buys from you and sells on, carries the credit risk and sometimes the stock", "signer_he": "המפיץ", "signer_en": "The distributor", "earns_he": "מרווח על מחיר הקנייה", "earns_en": "A margin on the purchase price", "fits_he": "מוצר בשל, נפח, צורך בלוגיסטיקה מקומית", "fits_en": "A mature product, volume, a need for local logistics"},
+    {"id": "reseller", "collects": "partner", "supports": "partner", "signs": "partner", "broker": false, "he": "ריסלר / VAR", "en": "Reseller / VAR", "does_he": "מוכר את המוצר עם שירותים משלו", "does_en": "Sells the product with services of its own", "signer_he": "הריסלר", "signer_en": "The reseller", "earns_he": "מרווח + שירותים", "earns_en": "A margin plus services", "fits_he": "תוכנה ופתרונות שדורשים הטמעה", "fits_en": "Software and solutions that require implementation"},
+    {"id": "agent", "collects": "venture", "supports": "venture", "signs": "venture", "broker": true, "he": "סוכן (Agent / Rep)", "en": "Agent / Rep", "does_he": "מייצר ומקדם עסקאות בשמכם", "does_en": "Generates and advances deals in your name", "signer_he": "אתם", "signer_en": "You", "earns_he": "עמלה מהעסקה", "earns_en": "A commission on the deal", "fits_he": "עסקאות גדולות, מעט לקוחות, מחזור ארוך", "fits_en": "Large deals, few customers, a long cycle"},
+    {"id": "finder", "collects": "venture", "supports": "venture", "signs": "venture", "broker": true, "he": "פיינדר / מאכר", "en": "Finder / Macher", "does_he": "פותח דלת ונעלם", "does_en": "Opens a door and disappears", "signer_he": "אתם", "signer_en": "You", "earns_he": "עמלת הצלחה חד-פעמית, לעיתים דורש Retainer", "earns_en": "A one-time success fee, sometimes asks for a retainer", "fits_he": "אינטרו נקודתי לגורם מוגדר", "fits_en": "A single introduction to a defined party"},
+    {"id": "integrator", "collects": "partner", "supports": "partner", "signs": "partner", "broker": false, "he": "אינטגרטור (SI) / Prime", "en": "Integrator (SI) / Prime", "does_he": "משלב אתכם כרכיב בפתרון שלו", "does_en": "Integrates you as a component in its solution", "signer_he": "האינטגרטור", "signer_en": "The integrator", "earns_he": "מרווח על הפרויקט כולו", "earns_en": "A margin on the whole project", "fits_he": "המוצר הוא חלק ממערכת", "fits_en": "The product is part of a system"}
+  ],
+  "deciders": [
+    {"id": "collects", "he": "מי נושא בסיכון הגבייה מהלקוח?", "en": "Who carries the risk of collecting from the customer?"},
+    {"id": "supports", "he": "מי אחראי להתקנה ולתמיכה אחרי המכירה?", "en": "Who is responsible for installation and support after the sale?"},
+    {"id": "signs", "he": "מול מי הלקוח רוצה חוזה: ישות מקומית או אתם?", "en": "With whom does the customer want a contract: a local entity or you?"}
+  ],
+  "timing": [
+    {"id": "early", "he": "מוקדם מדי", "en": "Too early", "looks_he": "אין לקוחות משלמים, אין Case Study, המייסד עוד לא סגר עסקה בעצמו", "looks_en": "No paying customers, no case study, the founder has not closed a deal personally yet", "price_he": "המפיץ לא יעשה Leap of Faith. במקרה הטוב יחתום ולא יעשה כלום, ובמקרה הרע ידרוש בלעדיות בתמורה ל\"סיכון\"", "price_en": "The distributor will not take a leap of faith. At best they sign and do nothing, at worst they demand exclusivity in return for the \"risk\""},
+    {"id": "window", "he": "החלון", "en": "The window", "looks_he": "2 עד 3 לקוחות משלמים או פיילוטים מוצלחים, Case Study אחד לפחות, מחזור מכירה שאתם יודעים לתאר", "looks_en": "2 to 3 paying customers or successful pilots, at least one case study, a sales cycle you can describe", "price_he": "כוח מיקוח מאוזן. יש לכם הוכחה, לו יש גישה", "price_en": "Balanced bargaining power. You have proof, they have access"},
+    {"id": "late", "he": "מאוחר מדי", "en": "Too late", "looks_he": "צוות מכירות ישיר יקר כבר רץ בטריטוריה, ויש לקוחות קיימים", "looks_en": "An expensive direct sales team already runs in the territory, and there are existing customers", "price_he": "שרפתם הון על הקמה, קשה לחלוק מרווח על שוק שכבר פתחתם, ונוצר קונפליקט ערוצים עם הצוות שלכם", "price_en": "You burned capital on the setup, it is hard to share margin on a market you already opened, and a channel conflict arises with your own team"}
+  ],
+  "gate": [
+    {"id": "sold", "when": [{"path": "own_deals", "op": "gte", "value": 2}], "he": "סגרתי בעצמי לפחות 2 עד 3 עסקאות או פיילוטים בתשלום.", "en": "I closed at least 2 to 3 deals or paid pilots myself."},
+    {"id": "case_study", "when": [{"path": "case_study", "op": "eq", "value": true}], "he": "יש לי Case Study אחד כתוב, רצוי בטריטוריית היעד או בשוק דומה לה.", "en": "I have one written case study, preferably in the target territory or in a market like it."},
+    {"id": "cycle", "when": [{"path": "cycle", "op": "eq", "value": true}], "he": "אני יודע לתאר את מחזור המכירה: מי קונה, כמה זמן, אילו התנגדויות עולות.", "en": "I can describe the sales cycle: who buys, how long it takes, which objections come up."},
+    {"id": "price_list", "when": [{"path": "price_list", "op": "eq", "value": true}], "he": "יש מחירון, ויש לי תמונה ברורה של המרווח שאני יכול לתת.", "en": "There is a price list, and I have a clear picture of the margin I can give."},
+    {"id": "installs", "when": [{"path": "installs", "op": "eq", "value": true}], "he": "המוצר מותקן ועובד בלי שמייסד יושב אצל הלקוח.", "en": "The product is installed and works without a founder sitting at the customer."},
+    {"id": "kit", "when": [{"path": "kit_ready", "op": "eq", "value": true}], "he": "ה-Enablement Kit מוכן (מודול 6).", "en": "The Enablement Kit is ready (Module 6)."}
+  ],
+  "sizes": [
+    {"id": "too_big", "he": "גדול מדי", "en": "Too big", "means_he": "אתם שורה 400 בקטלוג. אף איש מכירות לא יקדיש לכם שעה, והמשפטנים שלו ינהלו את המו\"מ.", "means_en": "You are line 400 in the catalog. No salesperson will give you an hour, and their lawyers will run the negotiation."},
+    {"id": "too_small", "he": "קטן מדי", "en": "Too small", "means_he": "אין לו גישה ללקוחות שאתם צריכים, ואין לו תזרים לממן מחזור מכירה ארוך.", "means_en": "They have no access to the customers you need, and no cash flow to fund a long sales cycle."},
+    {"id": "right", "he": "המטרה", "en": "The target", "means_he": "שותף שהמוצר שלכם יכול להיות בין עשרת המוצרים המובילים שלו, או לפתוח לו דלת ללקוח שהוא רוצה.", "means_en": "A partner for whom your product can be among their ten leading products, or can open a door to a customer they want."}
+  ],
+  "scorecard": [
+    {"id": "catalog", "he": "קטלוג המוצרים", "en": "The product catalog", "check_he": "אילו מוצרים הוא מוכר היום, ואילו מהם משלימים אתכם", "check_en": "Which products they sell today, and which of them complement yours", "flag_he": "מוצר מתחרה או תחליפי שמייצר לו הכנסה משמעותית", "flag_en": "A competing or substitute product that brings them significant revenue"},
+    {"id": "customers", "he": "בסיס הלקוחות", "en": "The customer base", "check_he": "חפיפה ל-ICP שלכם, ושמות של אנשים, לא של ארגונים", "check_en": "Overlap with your ICP, and names of people, not of organizations", "flag_he": "\"אנחנו עובדים עם כולם\" בלי שם אחד של איש קשר", "flag_en": "\"We work with everyone\" without one name of a contact"},
+    {"id": "team", "he": "צוות", "en": "The team", "check_he": "כמה אנשי מכירות, האם יש איש טכני, מי ספציפית ימכור אתכם", "check_en": "How many salespeople, whether there is a technical person, who specifically will sell you", "flag_he": "אין בעלים בשם לקו המוצר שלכם", "flag_en": "No named owner for your product line"},
+    {"id": "track", "he": "Track Record", "en": "Track record", "check_he": "ספקים בגודל שלכם שהוא הצמיח, ושיחות Reference איתם", "check_en": "Vendors of your size that they grew, and reference calls with them", "flag_he": "מסרב לחבר אתכם לספק קיים, או רק לספקי ענק", "flag_en": "Refuses to connect you with an existing vendor, or only with giant vendors"},
+    {"id": "invest", "he": "מוכנות להשקיע", "en": "Willingness to invest", "check_he": "הכשרה, יחידת דמו, תוכנית עסקית משותפת", "check_en": "Training, a demo unit, a joint business plan", "flag_he": "רוצה בלעדיות לפני שהשקיע שעה", "flag_en": "Wants exclusivity before investing an hour"},
+    {"id": "support", "he": "יכולת תמיכה", "en": "Support capability", "check_he": "התקנה, Tier 1, מלאי חלפים אם רלוונטי", "check_en": "Installation, Tier 1, spare parts stock if relevant", "flag_he": "\"אתם תטפלו בזה\" על כל שאלה", "flag_en": "\"You will handle that\" on every question"}
+  ],
+  "marks": [
+    {"id": "ok", "he": "תקין", "en": "Sound"},
+    {"id": "red", "he": "דגל אדום", "en": "A red flag"}
+  ],
+  "cannibal": [
+    {"id": "substitute", "field": "substitutes", "he": "תחליף", "en": "Substitute", "ask_he": "האם לקוח שקונה אתכם מפסיק לקנות משהו אחר ממנו?", "ask_en": "Does a customer who buys you stop buying something else from them?"},
+    {"id": "margin", "field": "margin_matches", "he": "מרווח", "en": "Margin", "ask_he": "האם הוא מרוויח על עסקה איתכם לפחות כמו על החלופה שבקטלוג?", "ask_en": "Do they earn on a deal with you at least as much as on the alternative in the catalog?"},
+    {"id": "services", "field": "cuts_services", "he": "שירותים", "en": "Services", "ask_he": "האם המוצר שלכם מייתר שעות שירות או תחזוקה שהוא מחייב עליהן היום?", "ask_en": "Does your product make redundant service or maintenance hours they bill for today?"}
+  ],
+  "claims": [
+    {"id": "knows_everyone", "says_he": "\"אני מכיר שם את כולם\"", "says_en": "\"I know everyone there\"", "check_he": "האם ההיכרות עדכנית ועם מקבלי החלטות", "check_en": "Whether the acquaintance is current and with decision makers", "move_he": "לבקש פגישה אחת קונקרטית עם גורם מוגדר בתוך 30 יום, לפני כל חוזה", "move_en": "Ask for one concrete meeting with a defined party within 30 days, before any contract"},
+    {"id": "big_deals", "says_he": "\"סגרתי עסקאות במאות מיליונים\"", "says_en": "\"I closed deals worth hundreds of millions\"", "check_he": "מה היה תפקידו בפועל בעסקה", "check_en": "What their actual role in the deal was", "move_he": "שיחת Reference עם ספק שהוא ייצג", "move_en": "A reference call with a vendor they represented"},
+    {"id": "retainer", "says_he": "\"אני צריך Retainer חודשי כדי להתחיל\"", "says_en": "\"I need a monthly retainer to get started\"", "check_he": "האם הוא מוכן לשאת בסיכון כלשהו", "check_en": "Whether they are willing to carry any risk", "move_he": "Success Fee בלבד, או Retainer קטן, מוגבל בזמן, מותנה באבני דרך ומקוזז מעמלות", "move_en": "A success fee only, or a small retainer, limited in time, conditional on milestones and offset against commissions"},
+    {"id": "whole_region", "says_he": "\"תן לי בלעדיות על כל האזור\"", "says_en": "\"Give me exclusivity over the whole region\"", "check_he": "כמה לקוחות הוא באמת מסוגל לכסות", "check_en": "How many customers they can really cover", "move_he": "רשימת Named Accounts סגורה, לא טריטוריה", "move_en": "A closed list of Named Accounts, not a territory"},
+    {"id": "trust_me", "says_he": "\"זה לוקח זמן, תסמוך עליי\"", "says_en": "\"It takes time, trust me\"", "check_he": "האם יש פעילות מדידה בינתיים", "check_en": "Whether there is measurable activity in the meantime", "move_he": "דיווח חודשי בכתב: פגישות, שמות, שלב", "move_en": "A written monthly report: meetings, names, stage"}
+  ],
+  "retainers": [
+    {"id": "none", "he": "עמלת הצלחה בלבד", "en": "A success fee only"},
+    {"id": "bounded", "he": "קטן, מוגבל בזמן, מותנה באבני דרך ומקוזז מעמלות", "en": "Small, limited in time, conditional on milestones and offset against commissions"},
+    {"id": "open", "he": "פתוח: תשלום קבוע בלי אבני דרך", "en": "Open: a fixed payment without milestones"}
+  ],
+  "compliance": [
+    {"id": "proportional", "field": "commission_proportional", "he": "עמלה פרופורציונלית לעבודה", "en": "A commission proportional to the work"},
+    {"id": "local_account", "field": "pays_local_account", "he": "תשלום רק לחשבון עסקי של הסוכן במדינת פעילותו", "en": "Payment only to the agent's business account in the country where they operate"},
+    {"id": "background", "field": "background_checked", "he": "בדיקת רקע בסיסית לפני חתימה", "en": "A basic background check before signing"},
+    {"id": "clause", "field": "anti_bribery", "he": "סעיף Anti-Bribery בהסכם", "en": "An anti-bribery clause in the agreement"}
+  ],
+  "exclusivity": [
+    {"id": "earned", "he": "בלעדיות נרכשת (Earned)", "en": "Earned exclusivity", "how_he": "שנה ראשונה לא בלעדית. עמידה ביעד X מכירות מזכה בבלעדיות לשלוש שנים", "how_en": "The first year is non-exclusive. Meeting a target of X sales earns exclusivity for three years", "fits_he": "ברירת המחדל. מפיץ חדש שעוד לא הוכיח", "fits_en": "The default. A new distributor who has not proven anything yet"},
+    {"id": "maintained", "he": "בלעדיות משומרת (Maintained)", "en": "Maintained exclusivity", "how_he": "בלעדיות מהיום הראשון לשלוש עד ארבע שנים, עם יעד שנתי. פספוס יעד הופך אותה אוטומטית ללא בלעדית", "how_en": "Exclusivity from day one for three to four years, with an annual target. Missing a target turns it non-exclusive automatically", "fits_he": "מפיץ חזק שלא ייכנס בלי בלעדיות", "fits_en": "A strong distributor who will not come in without exclusivity"},
+    {"id": "carved", "he": "בלעדיות מגודרת (Carved)", "en": "Carved exclusivity", "how_he": "בלעדיות רק על מגזר, רשימת לקוחות או קו מוצר", "how_en": "Exclusivity only over a segment, a list of customers or a product line", "fits_he": "טריטוריה גדולה, או מפיץ שחזק במגזר אחד", "fits_en": "A large territory, or a distributor who is strong in one segment"}
+  ],
+  "bounds": [
+    {"id": "territory", "he": "טריטוריה מוגדרת צר (מדינה, לא יבשת)", "en": "A narrowly defined territory (a country, not a continent)"},
+    {"id": "term", "he": "תקופה קצובה", "en": "A fixed term"},
+    {"id": "accounts", "he": "רשימת Named Accounts שנשארת אצלכם", "en": "A list of Named Accounts that stays with you"}
+  ],
+  "tiers": [
+    {"id": "must", "he": "חובה", "en": "Must", "guide_he": "אדום: העוגנים הקריטיים", "guide_en": "Red: the critical anchors", "use_he": "חייבים להופיע בהסכם.", "use_en": "They have to be in the agreement."},
+    {"id": "wanted", "he": "רצוי", "en": "Wanted", "guide_he": "צהוב: רצוי מאוד", "guide_en": "Yellow: strongly recommended", "use_he": "מעלים את סיכויי ההצלחה.", "use_en": "They raise the chance of success."},
+    {"id": "jackpot", "he": "ג'קפוט", "en": "Jackpot", "guide_he": "ירוק: ג'קפוט אם השגתם", "guide_en": "Green: a jackpot if you got them", "use_he": "בונוס גדול, אם הצלחתם להשיג.", "use_en": "A big bonus, if you manage to get them."}
+  ],
+  "clauses": [
+    {"id": "territory", "tier": "must", "he": "טריטוריה ומגזר מוגדרים", "en": "A defined territory and segment", "why_he": "מונע נעילה של שווקים שהמפיץ לא באמת מכסה", "why_en": "Prevents locking markets the distributor does not really cover"},
+    {"id": "exclusivity", "tier": "must", "he": "בלעדיות מותנית ביעדים", "en": "Exclusivity conditional on targets", "why_he": "בלעדיות בלי יעד היא אופציה חינם על השוק שלכם", "why_en": "Exclusivity without a target is a free option on your market"},
+    {"id": "targets", "tier": "must", "he": "יעדי מינימום רבעוניים ושנתיים", "en": "Quarterly and annual minimum targets", "why_he": "מדיד וישים. לא מחכים שנתיים כדי לגלות שלא קרה כלום", "why_en": "Measurable and enforceable. You do not wait two years to find out nothing happened"},
+    {"id": "termination", "tier": "must", "he": "זכות סיום", "en": "A right to terminate", "why_he": "סיום או ביטול בלעדיות באי-עמידה ביעד, וסיום ללא עילה בהודעה של 60 עד 90 יום", "why_en": "Termination or loss of exclusivity when a target is missed, and termination without cause on 60 to 90 days' notice"},
+    {"id": "term", "tier": "must", "he": "תקופה קצרה עם חידוש", "en": "A short term with renewal", "why_he": "שנה עם חידוש מותנה ביעדים, לא שלוש שנים נעולות", "why_en": "One year with renewal conditional on targets, not three locked years"},
+    {"id": "reporting", "tier": "must", "he": "דיווח ושקיפות לקוח קצה", "en": "Reporting and end-customer transparency", "why_he": "דוח פייפליין חודשי ורישום שם לקוח הקצה בכל עסקה", "why_en": "A monthly pipeline report and the end customer's name recorded in every deal"},
+    {"id": "price", "tier": "must", "he": "מחיר ומרווח", "en": "Price and margin", "why_he": "מחירון, מרווח, ומי מאשר הנחות חריגות", "why_en": "The price list, the margin, and who approves exceptional discounts"},
+    {"id": "ip", "tier": "must", "he": "IP ומותג", "en": "IP and brand", "why_he": "הכול נשאר שלכם. המפיץ מקבל רישיון שימוש מוגבל במותג", "why_en": "Everything stays yours. The distributor gets a limited license to use the brand"},
+    {"id": "upside", "tier": "wanted", "he": "מרווח מדורג (Upside)", "en": "A tiered margin (upside)", "why_he": "מעל היעד המרווח עולה. המפיץ מרוויח יותר כשהוא מוכר יותר", "why_en": "Above the target the margin rises. The distributor earns more by selling more"},
+    {"id": "registration", "tier": "wanted", "he": "Deal Registration", "en": "Deal Registration", "why_he": "מי שרשם עסקה ראשון מוגן. מונע קונפליקט בין שותפים ובינם לביניכם", "why_en": "Whoever registered a deal first is protected. Prevents conflict among partners and between them and you"},
+    {"id": "support_split", "tier": "wanted", "he": "חלוקת תמיכה ותחזוקה", "en": "A split of support and maintenance", "why_he": "Tier 1 אצל המפיץ, Tier 2 ו-3 אצלכם, עם SLA וחלוקת הכנסות מתחזוקה", "why_en": "Tier 1 at the distributor, Tier 2 and 3 with you, with an SLA and a split of maintenance revenue"},
+    {"id": "training", "tier": "wanted", "he": "הכשרה והסמכה", "en": "Training and certification", "why_he": "מספר מינימלי של אנשי מכירות מוסמכים כתנאי לשמירת המעמד", "why_en": "A minimum number of certified salespeople as a condition for keeping the status"},
+    {"id": "noncompete", "tier": "wanted", "he": "אי-תחרות", "en": "Non-compete", "why_he": "לא מוכר מוצר מתחרה ישיר לאורך ההסכם", "why_en": "Does not sell a directly competing product for the length of the agreement"},
+    {"id": "meetings", "tier": "wanted", "he": "זכות השתתפות בפגישות", "en": "A right to join meetings", "why_he": "מעגן את הקשר שלכם עם לקוח הקצה (מודול 7)", "why_en": "Anchors your contact with the end customer (Module 7)"},
+    {"id": "tail", "tier": "wanted", "he": "Tail מוגבל", "en": "A limited tail", "why_he": "עמלה על עסקאות רשומות שנסגרות עד 6 עד 12 חודשים אחרי הסיום, ולא יותר", "why_en": "A commission on registered deals that close up to 6 to 12 months after termination, and no more"},
+    {"id": "purchase", "tier": "jackpot", "he": "התחייבות רכישה מינימלית או רכישת יחידות דמו", "en": "A minimum purchase commitment or a purchase of demo units", "why_he": "המפיץ שם כסף. זה מטבע המחויבות החזק ביותר", "why_en": "The distributor puts money in. It is the strongest currency of commitment"},
+    {"id": "salesperson", "tier": "jackpot", "he": "איש מכירות ייעודי בשם", "en": "A dedicated, named salesperson", "why_he": "Mindshare מובטח בתוך הקטלוג", "why_en": "Guaranteed mindshare inside the catalog"},
+    {"id": "plan", "tier": "jackpot", "he": "תוכנית עסקית משותפת", "en": "A joint business plan", "why_he": "יעדים, לקוחות יעד ותקציב שיווק כתובים וחתומים", "why_en": "Targets, target customers and a marketing budget, written and signed"},
+    {"id": "recording", "tier": "jackpot", "he": "תיעוד שיחות מכירה", "en": "Recording of sales calls", "why_he": "Note Taker בשיחות על המוצר שלכם (מודול 8)", "why_en": "A note taker on calls about your product (Module 8)"},
+    {"id": "advance", "tier": "jackpot", "he": "מקדמה או תשלום מראש", "en": "An advance or upfront payment", "why_he": "משפר תזרים ומוכיח רצינות", "why_en": "Improves cash flow and proves seriousness"}
+  ],
+  "clause_statuses": [
+    {"id": "agreed", "he": "סוכם", "en": "Agreed"},
+    {"id": "discussed", "he": "עלה בשיחה ועוד לא סוכם", "en": "Raised, not yet agreed"},
+    {"id": "open", "he": "עוד לא עלה", "en": "Not raised yet"},
+    {"id": "not_relevant", "he": "לא רלוונטי", "en": "Not relevant"}
+  ],
+  "incentives": [
+    {"id": "margin", "he": "מרווח שמשתווה לפחות למוצרים הדומים בקטלוג שלו.", "en": "A margin at least equal to that of the similar products in their catalog."},
+    {"id": "spiff", "he": "בונוס אישי (SPIFF) לאיש המכירות שסוגר, לא רק לחברה.", "en": "A personal bonus (SPIFF) to the salesperson who closes, not only to the company."},
+    {"id": "first_deal", "he": "בונוס על העסקה הראשונה. היא הקשה ביותר, ושווה יותר מהעשירית.", "en": "A bonus on the first deal. It is the hardest one, and worth more than the tenth."},
+    {"id": "leads", "he": "לידים שאתם מעבירים אליו. שותף שמקבל לידים משקיע בחזרה.", "en": "Leads that you pass to them. A partner who receives leads invests back."},
+    {"id": "speed", "he": "מהירות תגובה שלכם. מפיץ שמחכה שבוע להצעת מחיר עובר למוצר הבא.", "en": "Your speed of response. A distributor who waits a week for a quote moves on to the next product."}
+  ],
+  "assets": [
+    {"id": "playbook", "he": "Sales Playbook", "en": "Sales Playbook", "holds_he": "ICP, סימני דיסקווליפיקציה, שאלות Discovery (BANT), שלבי מחזור המכירה ומשכם", "holds_en": "ICP, disqualification signs, discovery questions (BANT), the stages of the sales cycle and how long each takes", "users_he": "אנשי המכירות של המפיץ", "users_en": "The distributor's salespeople"},
+    {"id": "faq", "he": "Objection Handling ו-FAQ", "en": "Objection handling and FAQ", "holds_he": "עשר ההתנגדויות הנפוצות עם תשובה מנוסחת לכל אחת", "holds_en": "The ten common objections with a worded answer to each", "users_he": "אנשי מכירות", "users_en": "Salespeople"},
+    {"id": "battle_cards", "he": "Battle Cards", "en": "Battle cards", "holds_he": "מול כל מתחרה: איפה אנחנו חזקים, איפה הם, מה לא להגיד", "holds_en": "Against every competitor: where we are strong, where they are, what not to say", "users_he": "אנשי מכירות", "users_en": "Salespeople"},
+    {"id": "marketing", "he": "חומרים שיווקיים", "en": "Marketing materials", "holds_he": "Brochure, One-Pager, Teaser Deck, בגרסת Co-Brand ובשפה המקומית", "holds_en": "Brochure, one-pager, teaser deck, in a co-branded version and in the local language", "users_he": "מכירות ושיווק", "users_en": "Sales and marketing"},
+    {"id": "demo_kit", "he": "Demo Kit", "en": "Demo kit", "holds_he": "תסריט דמו, סביבת דמו או יחידת דמו, סרטון של שתי דקות", "holds_en": "A demo script, a demo environment or a demo unit, a two-minute video", "users_he": "Pre-Sales", "users_en": "Pre-sales"},
+    {"id": "engineering", "he": "חומר הנדסי", "en": "Engineering material", "holds_he": "Spec Sheet, מסמך אינטגרציה, דרישות התקנה, תקנים ואישורים", "holds_en": "Spec sheet, integration document, installation requirements, standards and certifications", "users_he": "איש טכני, מהנדסי הלקוח", "users_en": "The technical person, the customer's engineers"},
+    {"id": "pricing", "he": "תמחור", "en": "Pricing", "holds_he": "מחירון, מחשבון הצעת מחיר, מודל ROI ללקוח", "holds_en": "A price list, a quote calculator, an ROI model for the customer", "users_he": "מכירות והנהלה", "users_en": "Sales and management"},
+    {"id": "proof", "he": "הוכחות", "en": "Proof", "holds_he": "Case Studies, המלצות, לוגואים מאושרים לשימוש", "holds_en": "Case studies, testimonials, logos approved for use", "users_he": "כולם", "users_en": "Everyone"},
+    {"id": "training", "he": "תוכנית הכשרה", "en": "A training program", "holds_he": "Onboarding של יום עד יומיים, מבחן הסמכה, רענון רבעוני", "holds_en": "Onboarding of one to two days, a certification test, a quarterly refresher", "users_he": "כל מי שנוגע במוצר", "users_en": "Everyone who touches the product"}
+  ],
+  "asset_statuses": [
+    {"id": "ready", "he": "מוכן", "en": "Ready"},
+    {"id": "missing", "he": "חסר", "en": "Missing"},
+    {"id": "not_relevant", "he": "לא רלוונטי", "en": "Not relevant"}
+  ],
+  "kit_rules": [
+    {"id": "own_deals", "he": "ה-Playbook נכתב מהעסקאות שסגרתם בעצמכם.", "en": "The playbook is written from the deals you closed yourselves.", "how_he": "לא ממה שנדמה לכם שיעבוד.", "how_en": "Not from what you imagine will work."},
+    {"id": "together", "he": "3 עד 5 הפגישות הראשונות נעשות ביחד.", "en": "The first 3 to 5 meetings are done together.", "how_he": "אתם מוכרים והוא צופה, ואז מתחלפים.", "how_en": "You sell and they watch, and then you switch."},
+    {"id": "living", "he": "הערכה היא מוצר חי.", "en": "The kit is a living product.", "how_he": "כל התנגדות חדשה שעולה מהשטח נכנסת ל-FAQ בתוך שבוע.", "how_en": "Every new objection that comes up from the field enters the FAQ within a week."}
+  ],
+  "kit_test": [
+    {"id": "first_meeting", "he": "איש מכירות חדש אצל המפיץ מקבל את הערכה ושעתיים הכשרה. אם הוא לא מסוגל לנהל פגישה ראשונה לבד, הערכה לא מוכנה.", "en": "A new salesperson at the distributor gets the kit and two hours of training. If they cannot run a first meeting alone, the kit is not ready."}
+  ],
+  "mechanisms": [
+    {"id": "registration", "he": "רישום לקוח קצה", "en": "End-customer registration", "how_he": "שם הארגון ואיש הקשר נמסרים בכל עסקה, דרך רישוי המוצר או טופס הזמנה", "how_en": "The organization's name and the contact are handed over in every deal, through product licensing or an order form", "anchored_he": "כן, סעיף אדום", "anchored_en": "Yes, a red clause"},
+    {"id": "joint_meetings", "he": "פגישות משותפות", "en": "Joint meetings", "how_he": "זכות להצטרף לפגישות מכירה ולפגישות סטטוס עם לקוחות", "how_en": "A right to join sales meetings and status meetings with customers", "anchored_he": "כן", "anchored_en": "Yes"},
+    {"id": "founder_call", "he": "שיחת Onboarding של מייסד", "en": "A founder's onboarding call", "how_he": "בשנה הראשונה, מייסד מדבר עם כל לקוח חדש בתוך 30 יום מההתקנה", "how_en": "In the first year, a founder talks with every new customer within 30 days of installation", "anchored_he": "כן", "anchored_en": "Yes"},
+    {"id": "tier2", "he": "תמיכה Tier 2 ישירה", "en": "Direct Tier 2 support", "how_he": "תקלות מורכבות מגיעות אליכם עם פרטי המשתמש, לא דרך טלפון שבור", "how_en": "Complex faults reach you with the user's details, not through a broken telephone", "anchored_he": "כן, בסעיף התמיכה", "anchored_en": "Yes, in the support clause"},
+    {"id": "win_loss", "he": "דוח Win / Loss", "en": "A win / loss report", "how_he": "על כל עסקה שנסגרה או אבדה: למה, מול מי, מה חסר במוצר", "how_en": "On every deal won or lost: why, against whom, what the product lacks", "anchored_he": "כן, חלק מהדיווח החודשי", "anchored_en": "Yes, part of the monthly report"},
+    {"id": "telemetry", "he": "טלמטריה במוצר", "en": "Product telemetry", "how_he": "נתוני שימוש שמגיעים אליכם ישירות, בכפוף להסכמת הלקוח", "how_en": "Usage data that reaches you directly, subject to the customer's consent", "anchored_he": "בהסכם מול הלקוח", "anchored_en": "In the agreement with the customer"}
+  ],
+  "cadence": [
+    {"id": "weekly", "he": "שבועי, ב-90 הימים הראשונים", "en": "Weekly, in the first 90 days", "does_he": "סנכרון פייפליין של 30 דקות עם הבעלים של קו המוצר", "does_en": "A 30-minute pipeline sync with the owner of the product line", "output_he": "רשימת עסקאות עם שלב וצעד הבא", "output_en": "A list of deals with a stage and a next step"},
+    {"id": "monthly", "he": "חודשי", "en": "Monthly", "does_he": "דוח פייפליין כתוב, Win / Loss, סיכום תובנות מהתמלולים", "does_en": "A written pipeline report, win / loss, a summary of insights from the transcripts", "output_he": "עדכון Playbook ו-FAQ", "output_en": "An update of the playbook and the FAQ"},
+    {"id": "quarterly", "he": "רבעוני", "en": "Quarterly", "does_he": "QBR מול היעדים שבהסכם", "does_en": "A QBR against the targets in the agreement", "output_he": "החלטה: ממשיכים, מתקנים או מפעילים סעיף יציאה", "output_en": "A decision: continue, correct or trigger the exit clause"}
+  ],
+  "metrics": [
+    {"id": "first_meetings", "he": "פגישות ראשונות בחודש", "en": "First meetings a month", "why_he": "מדד הפעילות המוקדם ביותר. אפס פגישות, אפס עסקאות בעוד חצי שנה", "why_en": "The earliest activity measure. Zero meetings, zero deals in half a year"},
+    {"id": "registered", "he": "עסקאות רשומות (Deal Registration)", "en": "Registered deals (Deal Registration)", "why_he": "מראה פייפליין אמיתי עם שמות", "why_en": "Shows a real pipeline with names"},
+    {"id": "first_deal", "he": "זמן עד עסקה ראשונה", "en": "Time to the first deal", "why_he": "אם עבר זמן השווה לשני מחזורי מכירה בלי עסקה, משהו שבור", "why_en": "If a time equal to two sales cycles has passed with no deal, something is broken"},
+    {"id": "certified", "he": "אנשי מכירות מוסמכים ופעילים", "en": "Certified and active salespeople", "why_he": "מודד Mindshare בפועל, לא על הנייר", "why_en": "Measures mindshare in practice, not on paper"},
+    {"id": "close_rate", "he": "שיעור סגירה מול המכירה הישירה שלכם", "en": "Close rate against your direct sales", "why_he": "פער גדול מצביע על בעיית הכשרה או על שותף לא מתאים", "why_en": "A large gap points to a training problem or to a partner who does not fit"}
+  ],
+  "conflict": [
+    {"id": "leads", "he": "ליד שמגיע אליכם ישירות מטריטוריית המפיץ עובר אליו, חוץ מ-Named Accounts.", "en": "A lead that reaches you directly from the distributor's territory goes to them, except for Named Accounts."},
+    {"id": "one_price", "he": "מחיר אחד ללקוח. לעולם לא מציעים ישירות מחיר נמוך משל המפיץ.", "en": "One price to the customer. You never offer directly a lower price than the distributor's."},
+    {"id": "registration", "he": "מחלוקת על שיוך עסקה מוכרעת לפי רישום העסקאות, לא לפי מי שצועק חזק יותר.", "en": "A dispute over who owns a deal is settled by the deal registration, not by whoever shouts louder."}
+  ],
+  "decisions": [
+    {"id": "go", "he": "ממשיכים להסכם", "en": "Going on to an agreement"},
+    {"id": "trial", "he": "תקופת ניסיון", "en": "A trial period"},
+    {"id": "no", "he": "לא ממשיכים", "en": "Not going on"}
+  ],
+  "mistakes": [
+    {"id": "m1", "he": "לפנות למפיץ לפני שמכרתם בעצמכם: אין הוכחה, אין Playbook, אין כוח מיקוח.", "en": "Approaching a distributor before you sold yourselves: no proof, no playbook, no bargaining power."},
+    {"id": "m2", "he": "לתת בלעדיות בלי יעדים: אופציה חינם על השוק שלכם לשלוש שנים.", "en": "Giving exclusivity without targets: a free option on your market for three years."},
+    {"id": "m3", "he": "להציג למשקיעים הסכם הפצה כ-Traction: הזמנות הן Traction, חתימות לא.", "en": "Presenting a distribution agreement to investors as traction: orders are traction, signatures are not."},
+    {"id": "m4", "he": "לחתום ולהיעלם: בלי הכשרה, פגישות משותפות ומעקב שבועי, המוצר שוקע בקטלוג.", "en": "Signing and disappearing: without training, joint meetings and weekly follow-up, the product sinks in the catalog."},
+    {"id": "m5", "he": "לדלג על ניתוח הקטלוג: לגלות אחרי שנה שהמפיץ מרוויח יותר ממוצר שאתם מחליפים.", "en": "Skipping the analysis of the catalog: finding out a year later that the distributor earns more from a product you replace."},
+    {"id": "m6", "he": "להתרשם מדרגה, תואר ורשימת שמות: גישה נמדדת בפגישה שנקבעה, לא בסיפור.", "en": "Being impressed by rank, title and a list of names: access is measured by a meeting that was set, not by a story."},
+    {"id": "m7", "he": "לשלם Retainer פתוח לפיינדר: תשלום קבוע בלי אבני דרך מתגמל המתנה.", "en": "Paying an open retainer to a finder: a fixed payment without milestones rewards waiting."},
+    {"id": "m8", "he": "לוותר על שם לקוח הקצה: בלעדיו אין פידבק, ואין לקוחות ביום שההסכם נגמר.", "en": "Giving up the end customer's name: without it there is no feedback, and no customers on the day the agreement ends."},
+    {"id": "m9", "he": "לעקוף את המפיץ בעסקה אחת: הרווחתם מרווח, הפסדתם את הערוץ ואת המוניטין מול המפיץ הבא.", "en": "Going around the distributor on one deal: you gained a margin, and lost the channel and your reputation with the next distributor."}
+  ],
+  "cheatsheet": [
+    {"id": "c1", "he": "מה שלא מכרתם בעצמכם, מפיץ לא ימכור. קודם 2 עד 3 עסקאות ו-Case Study.", "en": "What you did not sell yourselves, a distributor will not sell. First 2 to 3 deals and a case study."},
+    {"id": "c2", "he": "החלון: מספיק מוכחים כדי לעניין, מספיק קטנים כדי שהמרווח ישתלם.", "en": "The window: proven enough to interest them, small enough for the margin to be worth it."},
+    {"id": "c3", "he": "מפיץ בגודל שבו אתם יכולים להיות בין עשרת המוצרים המובילים שלו.", "en": "A distributor of a size at which you can be among their ten leading products."},
+    {"id": "c4", "he": "קודם מנתחים קטלוג ולקוחות. מוצר שמזיז לו את הגבינה ייקבר.", "en": "First analyze the catalog and the customers. A product that moves their cheese gets buried."},
+    {"id": "c5", "he": "שתי שיחות Reference, אחת מהן עם ספק שעזב.", "en": "Two reference calls, one of them with a vendor who left."},
+    {"id": "c6", "he": "סוכן או מאכר: פגישה קונקרטית בתוך 30 יום לפני כל חוזה. ניסיון של 90 יום לפני בלעדיות.", "en": "An agent or a macher: a concrete meeting within 30 days before any contract. A 90-day trial before exclusivity."},
+    {"id": "c7", "he": "בלעדיות תמיד מותנית: נרכשת ביעד או משומרת ביעד. טריטוריה צרה, תקופה קצובה.", "en": "Exclusivity is always conditional: earned by a target or maintained by a target. A narrow territory, a fixed term."},
+    {"id": "c8", "he": "יעדים רבעוניים, יציאה באי-עמידה, Upside מעל היעד.", "en": "Quarterly targets, an exit when they are missed, upside above the target."},
+    {"id": "c9", "he": "Named Accounts נשארים אצלכם, בכתב, מהיום הראשון.", "en": "Named Accounts stay with you, in writing, from day one."},
+    {"id": "c10", "he": "Enablement Kit מוכן לפני החתימה. שעתיים הכשרה, ופגישה ראשונה לבד.", "en": "The Enablement Kit is ready before signing. Two hours of training, and a first meeting alone."},
+    {"id": "c11", "he": "שם לקוח הקצה בכל עסקה, ושיחת מייסד עם כל לקוח חדש.", "en": "The end customer's name in every deal, and a founder's call with every new customer."},
+    {"id": "c12", "he": "Note Taker בשיחות, סנכרון שבועי, QBR רבעוני. הסכם חתום שווה אפס מכירות.", "en": "A note taker on calls, a weekly sync, a quarterly QBR. A signed agreement is worth zero sales."}
+  ],
+  "defense": [
+    {"id": "fit", "he": "ברוב המדינות אין ברירה אמיתית. משרדי ביטחון קונים דרך גורם מקומי מוכר, ולעיתים קרובות דרך Prime שמשלב אתכם במערכת שלו. השאלה היא לא אם עקיף, אלא דרך מי.", "en": "In most countries there is no real choice. Ministries of defense buy through a recognized local party, and often through a Prime that integrates you into its system. The question is not whether to go indirect, but through whom."},
+    {"id": "types", "he": "שלושה מסלולים נוספים שכדאי למפות. Prime Contractor כערוץ: אתם Sub-tier, והוא מחזיק בלקוח ובתוכנית. נציג מקומי: במדינות מסוימות הוא תנאי רכש בפועל. ורכש גומלין (Offset): Prime עם התחייבות רכש גומלין בישראל או במדינת היעד הוא שותף עם מוטיבציה מובנית לעבוד איתכם.", "en": "Three more routes worth mapping. A Prime Contractor as a channel: you are a sub-tier, and it holds the customer and the program. A local representative: in some countries it is a procurement condition in practice. And offset: a Prime with an offset obligation in Israel or in the target country is a partner with a built-in motivation to work with you."},
+    {"id": "gate", "he": "ה-Case Study החזק ביותר הוא שימוש מבצעי מוכח אצל לקוח ביטחוני מוכר. בלי Reference כזה, מפיץ זר יבקש שתביאו אותו לפני שהוא משקיע זמן.", "en": "The strongest case study is proven operational use at a recognized defense customer. Without such a reference, a foreign distributor will ask you to bring one before investing time."},
+    {"id": "qualify", "he": "רשת הקשרים של קצין בכיר לשעבר מתיישנת מהר. שאלו מתי פרש, ומי מהאנשים שהוא מכיר עדיין בתפקיד עם סמכות רכש. דרגה היא לא גישה.", "en": "The network of a former senior officer ages fast. Ask when they retired, and who of the people they know still holds a role with procurement authority. Rank is not access."},
+    {"id": "agreement", "he": "הגדירו בהסכם מי מחזיק ברישיון היצוא, מי חותם על הצהרת משתמש הקצה, ומה קורה להסכם אם הרישיון לא מאושר. מפיץ שמבטיח ללקוח אספקה לפני אישור יצוא מייצר לכם חשיפה.", "en": "Define in the agreement who holds the export license, who signs the end-user statement, and what happens to the agreement if the license is not approved. A distributor who promises a customer delivery before export approval creates exposure for you."},
+    {"id": "kit", "he": "הכינו שתי גרסאות של החומר ההנדסי, אחת פתוחה להפצה ואחת מפורטת שנמסרת רק אחרי NDA ואישור יצוא. סמנו על כל מסמך איזו גרסה הוא.", "en": "Prepare two versions of the engineering material, one open for distribution and one detailed that is handed over only after an NDA and export approval. Mark on every document which version it is."},
+    {"id": "feedback", "he": "גישה למשתמש הקצה לרוב מוגבלת מסיבות ביטחוניות. דרשו לפחות תחקיר כתוב ומובנה אחרי כל ניסוי שדה או הדגמה, והשתתפות של איש טכני שלכם בהדגמות עצמן.", "en": "Access to the end user is usually limited for security reasons. Require at least a written, structured debrief after every field trial or demonstration, and the participation of your technical person in the demonstrations themselves."},
+    {"id": "channel", "he": "אצל לקוחות מסווגים אין הקלטות. התחליף: תחקיר כתוב בפורמט קבוע בתוך 24 שעות מכל פגישה, כחובה חוזית.", "en": "With classified customers there are no recordings. The substitute: a written debrief in a fixed format within 24 hours of every meeting, as a contractual duty."}
+  ],
+  "settings": {"trial_days": 90, "weekly_days": 90, "cycles_to_first_deal": 2},
+  "rules": {
+    "gate": [
+      {"code": "gate_open", "severity": "note", "params": {}, "when": [{"path": "closed", "op": "missing"}]},
+      {"code": "gate_closed", "severity": "ask", "params": {"missing": "closed"}, "when": [{"path": "closed", "op": "exists"}]},
+      {"code": "kit_incomplete", "severity": "note", "params": {"assets": "assets"}, "when": [{"path": "assets", "op": "exists"}]},
+      {"code": "window_passing", "severity": "note", "params": {}, "when": [{"path": "direct_team", "op": "eq", "value": true}]}
+    ],
+    "fit": [
+      {"code": "no_reason_for_indirect", "severity": "ask", "params": {}, "when": [{"path": "reasons", "op": "missing"}]},
+      {"code": "indirect_misfit", "severity": "ask", "params": {"reasons": "against"}, "when": [{"path": "against", "op": "exists"}]},
+      {"code": "no_named_accounts", "severity": "ask", "params": {}, "when": [{"path": "named_accounts", "op": "missing"}]},
+      {"code": "type_questions_open", "severity": "ask", "params": {"open": "open"}, "when": [{"path": "open", "op": "exists"}]},
+      {"code": "type_answers_conflict", "severity": "ask", "params": {}, "when": [{"path": "open", "op": "missing"}, {"path": "candidates", "op": "missing"}]},
+      {"code": "type_candidates", "severity": "note", "params": {"types": "candidates"}, "when": [{"path": "open", "op": "missing"}, {"path": "candidates", "op": "exists"}]}
+    ],
+    "criterion": [
+      {"code": "criterion_red", "severity": "ask", "params": {"criterion": "name", "flag": "flag"}, "when": [{"path": "mark", "op": "eq", "value": "red"}]}
+    ],
+    "partner": [
+      {"code": "criteria_unchecked", "severity": "ask", "params": {"name": "name", "criteria": "unchecked"}, "when": [{"path": "unchecked", "op": "exists"}]},
+      {"code": "cannibal_untested", "severity": "ask", "params": {"name": "name", "questions": "untested"}, "when": [{"path": "untested", "op": "exists"}]},
+      {"code": "buries_as_substitute", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "substitutes", "op": "eq", "value": true}, {"path": "margin_matches", "op": "ne", "value": true}]},
+      {"code": "buries_for_services", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "cuts_services", "op": "eq", "value": true}, {"path": "margin_matches", "op": "ne", "value": true}]},
+      {"code": "pulls_sales", "severity": "note", "params": {"name": "name"}, "when": [{"path": "pulls_sales", "op": "eq", "value": true}]},
+      {"code": "references_missing", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "references", "op": "eq", "value": false}]},
+      {"code": "partner_too_big", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "size", "op": "eq", "value": "too_big"}]},
+      {"code": "partner_too_small", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "size", "op": "eq", "value": "too_small"}]},
+      {"code": "type_unknown", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "type", "op": "missing"}]},
+      {"code": "no_proof_meeting", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "broker", "op": "eq", "value": true}, {"path": "meeting_set", "op": "ne", "value": true}]},
+      {"code": "open_retainer", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "retainer", "op": "eq", "value": "open"}]},
+      {"code": "paid_twice", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "also_advisor", "op": "eq", "value": true}]},
+      {"code": "public_deals_unknown", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "broker", "op": "eq", "value": true}, {"path": "public_deals", "op": "missing"}]},
+      {"code": "compliance_open", "severity": "ask", "params": {"name": "name", "rules": "gaps"}, "when": [{"path": "broker", "op": "eq", "value": true}, {"path": "public_deals", "op": "eq", "value": true}, {"path": "gaps", "op": "exists"}]},
+      {"code": "pay_third_country", "severity": "stop", "params": {"name": "name"}, "when": [{"path": "third_country", "op": "eq", "value": true}]},
+      {"code": "commission_unusual", "severity": "stop", "params": {"name": "name"}, "when": [{"path": "unusual_commission", "op": "eq", "value": true}]}
+    ],
+    "clause": [
+      {"code": "must_waived", "severity": "ask", "params": {"clause": "clause"}, "when": [{"path": "tier", "op": "eq", "value": "must"}, {"path": "status", "op": "eq", "value": "not_relevant"}]},
+      {"code": "must_open", "severity": "ask", "params": {"clause": "clause", "why": "why"}, "when": [{"path": "tier", "op": "eq", "value": "must"}, {"path": "status", "op": "in", "value": ["open", "discussed"]}]}
+    ],
+    "tiers": [
+      {"code": "wanted_open", "severity": "note", "params": {"name": "name", "clauses": "wanted"}, "when": [{"path": "wanted", "op": "exists"}]},
+      {"code": "jackpot_won", "severity": "note", "params": {"name": "name", "clauses": "won"}, "when": [{"path": "won", "op": "exists"}]}
+    ],
+    "agreement": [
+      {"code": "exclusive_no_territory", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "exclusivity", "op": "exists"}, {"path": "territory", "op": "missing"}]},
+      {"code": "exclusive_no_accounts", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "exclusivity", "op": "exists"}, {"path": "named_accounts", "op": "missing"}]}
+    ],
+    "brief": [
+      {"code": "brief_no_limits", "severity": "ask", "params": {}, "when": [{"path": "flex_no", "op": "missing"}]}
+    ],
+    "trial": [
+      {"code": "trial_no_start", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "trial_start", "op": "missing"}]},
+      {"code": "trial_no_accounts", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "trial_accounts", "op": "missing"}]},
+      {"code": "trial_no_goal", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "trial_goal", "op": "missing"}]},
+      {"code": "trial_exclusive", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "exclusivity", "op": "exists"}, {"path": "decision", "op": "missing"}]},
+      {"code": "trial_ended", "severity": "ask", "params": {"name": "name", "end": "trial_end"}, "when": [{"path": "trial_end", "op": "before"}, {"path": "decision", "op": "missing"}]}
+    ],
+    "channel": [
+      {"code": "weekly_sync", "severity": "note", "params": {"name": "name"}, "when": [{"path": "weekly", "op": "eq", "value": true}]},
+      {"code": "no_reports", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "signed_on", "op": "exists"}, {"path": "reports", "op": "eq", "value": 0}]},
+      {"code": "no_first_meetings", "severity": "ask", "params": {"name": "name", "date": "last_date"}, "when": [{"path": "last_meetings", "op": "eq", "value": 0}]},
+      {"code": "no_cycle_days", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "signed_on", "op": "exists"}, {"path": "has_deal", "op": "eq", "value": false}, {"path": "limit", "op": "missing"}]},
+      {"code": "no_first_deal", "severity": "ask", "params": {"name": "name", "days": "days_active", "limit": "limit"}, "when": [{"path": "has_deal", "op": "eq", "value": false}, {"path": "days_active", "op": "gt", "value_path": "limit"}]},
+      {"code": "quarter_without_users", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "quarter_user_calls", "op": "eq", "value": 0}]},
+      {"code": "mechanisms_missing", "severity": "ask", "params": {"name": "name", "mechanisms": "absent"}, "when": [{"path": "signed_on", "op": "exists"}, {"path": "absent", "op": "exists"}]}
+    ],
+    "defense": [
+      {"code": "defense_note", "severity": "note", "params": {"note": "note"}, "when": [{"path": "defense", "op": "eq", "value": true}]}
+    ]
+  },
+  "records": {
+    "ready": {"shape": "single", "path": "indirect.readiness", "fields": {"own_deals": {"number": true}, "case_study": {"flag": true}, "cycle": {"flag": true}, "price_list": {"flag": true}, "installs": {"flag": true}, "direct_team": {"flag": true}, "cycle_days": {"number": true}}},
+    "case": {"shape": "single", "path": "indirect.case", "fields": {"only_approved": {"flag": true}, "component": {"flag": true}, "local_needs": {"flag": true}, "small_deals": {"flag": true}, "market_education": {"flag": true}, "avoiding_sales": {"flag": true}, "named_accounts": {"list": true}, "collects": {"choice": "sides"}, "supports": {"choice": "sides"}, "signs": {"choice": "sides"}, "defense": {"flag": true}}},
+    "kit": {"shape": "map", "path": "indirect.kit", "keys": "assets", "values": "asset_statuses"},
+    "partner": {"shape": "list", "path": "indirect.partners", "prefix": "P", "fields": {"name": {"required": true}, "type": {"choice": "types"}, "territory": {}, "size": {"choice": "sizes"}, "catalog": {"choice": "marks"}, "customers": {"choice": "marks"}, "team": {"choice": "marks"}, "track": {"choice": "marks"}, "invest": {"choice": "marks"}, "support": {"choice": "marks"}, "substitutes": {"flag": true}, "margin_matches": {"flag": true}, "cuts_services": {"flag": true}, "pulls_sales": {"flag": true}, "ref_active": {"flag": true}, "ref_left": {"flag": true}, "meeting_set": {"flag": true}, "retainer": {"choice": "retainers"}, "also_advisor": {"flag": true}, "public_deals": {"flag": true}, "commission_proportional": {"flag": true}, "pays_local_account": {"flag": true}, "background_checked": {"flag": true}, "anti_bribery": {"flag": true}, "third_country": {"flag": true}, "unusual_commission": {"flag": true}, "exclusivity": {"choice": "exclusivity"}, "signed_on": {"date": true}, "first_deal_on": {"date": true}, "mechanisms": {"choices": "mechanisms"}, "trial_start": {"date": true}, "trial_accounts": {"list": true}, "trial_goal": {}, "decision": {"choice": "decisions"}, "aims": {"choices": "clauses"}, "flex_yes": {}, "flex_no": {}, "lawyer_questions": {}}}
+  },
+  "forms": {
+    "cover": {"shape": "map", "path": "indirect.clauses.{partner}", "keys": "clauses", "values": "clause_statuses"},
+    "report": {"shape": "list", "path": "indirect.reports.{partner}", "prefix": "Q", "fields": {"date": {"date": true, "required": true}, "meetings": {"number": true}, "registered": {"number": true}, "certified": {"number": true}, "won": {"number": true}, "lost": {"number": true}, "user_calls": {"number": true}}}
+  }
+}

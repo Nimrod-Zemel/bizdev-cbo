@@ -165,6 +165,23 @@ class ProblemsTest(unittest.TestCase):
                  {"code": "b", "severity": "ask", "when": [{"path": "x", "op": "eq", "value": None}]}]
         self.assertEqual(rules.problems(table, "t"), [])
 
+    def test_a_row_meets_its_own_conditions(self):
+        row = {"id": "stuck", "when": [{"path": "stage", "op": "eq", "value": "pov"}, {"path": "due", "op": "before"}]}
+        self.assertFalse(rules.meets(row, RECORD, TODAY))
+        self.assertTrue(rules.meets(row, RECORD, "2026-12-05"))
+        self.assertFalse(rules.meets(row, dict(RECORD, stage="deal"), "2026-12-05"))
+        self.assertTrue(rules.meets({"id": "always", "when": []}, RECORD, TODAY))
+
+    def test_the_conditions_of_table_rows_are_checked_the_same_way(self):
+        rows = [{"id": "sound", "when": [{"path": "a", "op": "exists"}, {"path": "a", "op": "eq", "value_path": "b"}]},
+                {"id": "no_path", "when": [{"op": "exists"}]},
+                {"id": "bad_op", "when": [{"path": "a", "op": "like"}, {"path": "a", "op": "gt"}]},
+                {"id": "free", "when": []}]
+        self.assertEqual(rules.row_problems(rows, "light"), ["row no_path in light has a broken condition",
+                                                             "row bad_op in light has a broken condition",
+                                                             "row bad_op in light compares with nothing"])
+        self.assertEqual(rules.row_problems([], "light"), [])
+
     def test_the_operators_the_engine_knows(self):
         self.assertEqual(rules.OPERATORS, ("exists", "missing", "eq", "ne", "in", "has", "lt", "lte", "gt", "gte", "before"))
 

@@ -516,6 +516,11 @@ class OutputTest(Workspace):
         self.assertEqual(kit.both(row), {"he": "אדום", "en": "Red"})
         self.assertEqual(kit.both(row, "why"), {"he": "עוצרים", "en": "Stop"})
 
+    def test_a_rows_line_sits_inside_a_sentence(self):
+        row = {"id": "g1", "he": "אלוף בדרגה 5.", "en": "Champion at level 5.", "why_he": "כי.", "why_en": "Because."}
+        self.assertEqual(kit.line(row), {"he": "אלוף בדרגה 5", "en": "Champion at level 5"})
+        self.assertEqual(kit.line({"he": "מי חותם?", "en": "Who signs?"}), {"he": "מי חותם?", "en": "Who signs?"})
+
     def test_numbers_come_out_as_numbers(self):
         self.assertEqual(kit.jsonable({"a": Decimal("2.50"), "b": [Decimal("3"), (Decimal("0.12345"),)], "c": "x", "d": None}),
                          {"a": 2.5, "b": [3, [0.1235]], "c": "x", "d": None})

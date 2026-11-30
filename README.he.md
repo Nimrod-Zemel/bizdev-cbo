@@ -2,7 +2,7 @@
 
 סקילים של פיתוח עסקי למייסדים בשלב מוקדם, שנבנו מהמדריכים של Dan Launchpad. כל סקיל מראיין קודם את המייסד, מחשב בקוד את מה שאפשר לחשב, ומשאיר את ההחלטה העסקית למייסד.
 
-הריפו כולל את הליבה המשותפת וחמישה סקילים: `pricing-pincer`, `sales-call`, `proof-of-value`, `direct-sales` ו-`icp-friction`. שאר הסקילים רשומים בקובץ [ROADMAP.md](ROADMAP.md).
+הריפו כולל את הליבה המשותפת ותשעה סקילים: `pricing-pincer`, `icp-friction`, `direct-sales`, `sales-call`, `coalition-selling`, `proof-of-value`, `funnel-pipeline`, `indirect-gtm` ו-`advisory-board`. מה שבא אחריהם רשום בקובץ [ROADMAP.md](ROADMAP.md).
 
 לקריאה באנגלית: [README.md](README.md)
 
@@ -44,7 +44,7 @@
 - בבנק 50 שאלות ראיון: 16 חובה ו-13 לחומרה.
 - יש 16 קבוצות עלות, מתוכן 10 לחומרה.
 - למנוע 23 פקודות.
-- נכתבו 499 טסטים.
+- נכתבו 648 טסטים.
 <!-- stats:end -->
 
 ## התקנה

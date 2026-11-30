@@ -148,6 +148,11 @@ def both(row, field=None):
     return {code: row["%s_%s" % (field, code)] for code in LANGS}
 
 
+def line(row):
+    """A table row's text in every language without its closing period, so that it can sit inside a sentence."""
+    return {code: row[code].rstrip(".") for code in LANGS}
+
+
 def _in_language(value, lang):
     if isinstance(value, dict) and all(code in value for code in LANGS):
         return value[lang]

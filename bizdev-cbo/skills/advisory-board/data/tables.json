@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "engines": [
+    {"id": "mentor", "short": "CEO Mentor", "he": "היועץ האסטרטגי של המנכ\"ל (CEO Mentor)", "en": "The CEO's Strategic Advisor (\"CEO Mentor\")", "need_he": "עזרה בבניית הצוות, בהגדרת התרבות והערכים של החברה, בהקמת מערכות מדידה אפקטיביות (KPIs/OKRs), ובבניית תוכניות ביצוע שמשפיעות.", "need_en": "Help with team building, defining company culture and values, establishing effective measurement systems (KPIs/OKRs), and creating impactful execution plans.", "value_he": "לעזור למנכ\"ל להיות מנהיג טוב יותר, ולחסוך ממנו טעויות שאחרים כבר למדו בדרך הקשה. כשמנכ\"ל מוקף בעלי עניין, משקיעים, לקוחות, שותפים ועובדים, ולכל אחד האינטרס שלו, אדם עצמאי באמת שאפשר לחשוב איתו הוא יתרון עצום.", "value_en": "Improving CEO to being a better leader and help them avoid making mistakes that others have already learned the hard way. When a CEO is surrounded by stakeholders (investors, customers, partners, employees), each with their interests, having a truly independent confidant person to think with is a tremendous advantage.", "profile_he": "מנכ\"ל מייסד לשעבר של סטארטאפ שצמח, או מנהל בכיר מנוסה מאוד.", "profile_en": "A former founding CEO from a scaled startup or a highly experienced executive."},
+    {"id": "rainmaker", "short": "Rainmaker", "he": "מנוע הצמיחה של הפיתוח העסקי (Connector / Rainmaker)", "en": "Business Development Growth Engine (\"The Connector/Rainmaker\")", "need_he": "האם העזרה נדרשת בראש המשפך, ביצירת לידים ובפתיחת דלתות? או במעבר לתחתית המשפך: סגירת עסקאות אסטרטגיות, ניהול משא ומתן ומימוש הזדמנויות של הרחבה ומכירה צולבת?", "need_en": "Do you need help at the top of the funnel (generating leads, opening doors)? Or is your conversion to the bottom of the funnel (closing strategic deals, navigating negotiations, and realizing upsell/cross-sell opportunities)?", "value_he": "בניית מנגנון מכירה יציב, קיצור משמעותי של מחזורי המכירה, הגעה ללקוחות מפתח והאצה של המשיכה הראשונית.", "value_en": "Building a robust sales mechanism, significantly shortening sales cycles, reaching key customers, and accelerating initial traction.", "profile_he": "מנהל בכיר בפיתוח עסקי או במכירות (SVP/VP), עם רקורד מכירות מוכח ורשת קשרים רחבה בשוק היעד שלכם.", "profile_en": "A business development or sales executive (SVP/VP) with a proven sales track record and an extensive network in your target market."},
+    {"id": "expert", "short": "Domain Expert", "he": "אמון ואמינות שעוברים אליכם (Domain Expert / Validator)", "en": "Trust & Credibility Spillover (The Domain Expert/Validator)", "need_he": "לבנות אמינות מיידית ולסגור את \"פער האמון\" בעזרת דמויות מוערכות מאוד בתעשייה שלכם.", "need_en": "To build instant credibility and close the \"trust gap\" by leveraging highly respected figures in your industry.", "value_he": "דמות מוכרת ומוערכת בתעשייה \"צובעת\" את הסטארטאפ במוניטין שלה. הנוכחות שלה מאותתת לשוק: \"הטכנולוגיה הזאת נבדקה ואושרה על ידי מומחה שאנחנו סומכים עליו\". זה כלי קריטי להתגברות על התנגדויות ראשונות.", "value_en": "A persona who is well known and respected figure in the industry essentially \"paints\" the startup with their own reputation. Their presence signals to the market: \"This technology has been vetted and approved by an expert we trust.\" This is a critical tool for overcoming initial objections.", "profile_he": "מומחה תחום מוכר בעולם, שמוערך מאוד בתעשייה שלכם.", "profile_en": "A globally recognized domain expert who is highly appreciated within your industry.", "validate_he": "לא להסתנוור מהרצאות מלוטשות בכנסים או מפעילות ברשתות החברתיות: מאמתים את המוניטין עם תריסר מנהלים לפחות מהתחום, בארץ ובעולם, כדי לוודא שכיוונתם למומחה שבאמת מוכר.", "validate_en": "Do not be blinded by polished conference speeches or social media activity: validate their reputation with at least a dozen executives from your domain, both locally and globally, to ensure you have targeted a genuinely recognized expert."}
+  ],
+  "needs": [
+    {"id": "management", "archetype": "mentor", "he": "האתגר הניהולי", "en": "The management challenge"},
+    {"id": "breakthrough", "archetype": "rainmaker", "he": "הפריצה העסקית", "en": "The business breakthrough"},
+    {"id": "trust", "archetype": "expert", "he": "בניית אמון", "en": "Building trust"}
+  ],
+  "funnel_ends": [
+    {"id": "top", "he": "ראש המשפך: יצירת לידים ופתיחת דלתות", "en": "The top of the funnel: generating leads, opening doors"},
+    {"id": "bottom", "he": "תחתית המשפך: סגירת עסקאות אסטרטגיות, משא ומתן, הרחבה ומכירה צולבת", "en": "The bottom of the funnel: closing strategic deals, navigating negotiations, upsell and cross-sell"}
+  ],
+  "structure": [
+    {"id": "engagement", "he": "מעורבות", "en": "Engagement", "how_he": "שיחה חודשית או פגישה רבעונית. מגדירים ציפיות ברורות, למשל \"3 היכרויות משמעותיות ברבעון\" או \"מעבר על מפת הדרכים של המוצר פעם ברבעון\".", "how_en": "A monthly call or a quarterly meeting. Set clear expectations (e.g., \"3 meaningful introductions per quarter,\" \"review the product roadmap once a quarter\")."},
+    {"id": "commitment", "he": "מחויבות", "en": "Commitment", "how_he": "4 עד 8 שעות בחודש הן ציפייה מקובלת וסבירה בשלבים המוקדמים.", "how_en": "4 to 8 hours per month is a standard and reasonable expectation at early stages."},
+    {"id": "compensation", "he": "תגמול", "en": "Compensation", "how_he": "המקובל בשלב ה-Pre-Seed הוא 0.1% עד 0.5% באקוויטי, בהבשלה על פני 2 עד 3 שנים. התגמול צריך לשקף את רמת המעורבות והערך הצפויים. ליועץ Rainmaker שמביא עסקאות יכול להיות גם מודל מבוסס עמלה.", "how_en": "The standard for the Pre-Seed stage is 0.1% - 0.5% in equity (vesting over 2-3 years). Compensation should reflect the expected level of involvement and value. A \"Rainmaker\" advisor who brings in deals might also have a commission-based model."}
+  ],
+  "reference": {"hours_low": 4, "hours_high": 8, "equity_low": 0.1, "equity_high": 0.5, "vesting_low": 2, "vesting_high": 3, "board": 3, "validations": 12, "quarter_days": 92},
+  "statuses": [
+    {"id": "candidate", "he": "מועמד", "en": "A candidate"},
+    {"id": "approached", "he": "נעשתה פנייה", "en": "Approached"},
+    {"id": "engaged", "he": "פעיל בבורד", "en": "On the board"},
+    {"id": "ended", "he": "הסתיים", "en": "Ended"}
+  ],
+  "rhythms": [
+    {"id": "monthly", "he": "שיחה חודשית", "en": "A monthly call"},
+    {"id": "quarterly", "he": "פגישה רבעונית", "en": "A quarterly meeting"}
+  ],
+  "mistakes": [
+    {"id": "big_names", "he": "שמות גדולים, תרומה קטנה: בוחרים יועצים רק בשביל הלוגו באתר.", "en": "Big Names, Little Contribution: Choosing advisors just for the logo on your website."},
+    {"id": "no_clarity", "he": "חוסר בהירות: לא מגדירים בבירור ציפיות ותחומי אחריות.", "en": "Lack of Clarity: Not clearly defining expectations and areas of responsibility."},
+    {"id": "too_big", "he": "גדול מדי, מוקדם מדי: מתחילים עם 2 עד 3 יועצים שבאמת משפיעים.", "en": "Too Big, Too Soon: Start with 2 to 3 truly impactful advisors."}
+  ],
+  "tools": [
+    {"id": "outreach", "he": "תבנית למייל פנייה ליועץ.", "en": "Advisor outreach email template.", "by_he": "הסקיל מנסח טיוטה", "by_en": "The skill drafts it"},
+    {"id": "letter", "he": "מכתב התקשרות לבורד היועצים (Engagement Letter).", "en": "Advisory Board Engagement Letter.", "by_he": "עורך הדין של המיזם", "by_en": "The venture's lawyer"},
+    {"id": "agreement", "he": "תבנית להסכם יועץ, עם נקודות ייחוס מקובלות לאקוויטי.", "en": "Advisor agreement template (with standard equity benchmarks).", "by_he": "עורך הדין של המיזם", "by_en": "The venture's lawyer"},
+    {"id": "update", "he": "פורמט לעדכון רבעוני ליועצים, כדי לשמור אותם מעורבים ומעודכנים.", "en": "Quarterly advisor update format (to keep them engaged and informed).", "by_he": "הסקיל מנסח טיוטה", "by_en": "The skill drafts it"}
+  ],
+  "rules": {
+    "need": [
+      {"code": "no_core_need", "severity": "ask", "params": {}, "when": [{"path": "core", "op": "missing"}]},
+      {"code": "need_maps", "severity": "note", "params": {"need": "need_name", "archetype": "archetype_name", "profile": "profile"}, "when": [{"path": "core", "op": "exists"}]},
+      {"code": "funnel_end_open", "severity": "ask", "params": {}, "when": [{"path": "core", "op": "eq", "value": "breakthrough"}, {"path": "funnel_end", "op": "missing"}]}
+    ],
+    "board": [
+      {"code": "board_too_big", "severity": "ask", "params": {"count": "engaged", "limit": "ref.board"}, "when": [{"path": "engaged", "op": "gt", "value_path": "ref.board"}]},
+      {"code": "need_uncovered", "severity": "ask", "params": {"archetype": "archetype_name"}, "when": [{"path": "core", "op": "exists"}, {"path": "covered", "op": "eq", "value": false}]}
+    ],
+    "advisor": [
+      {"code": "no_archetype", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "archetype", "op": "missing"}]},
+      {"code": "no_contribution", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "contribution", "op": "missing"}]},
+      {"code": "no_expectations", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "expectations", "op": "missing"}]},
+      {"code": "expert_not_validated", "severity": "ask", "params": {"name": "name", "checked": "checked", "needed": "ref.validations"}, "when": [{"path": "archetype", "op": "eq", "value": "expert"}, {"path": "checked", "op": "lt", "value_path": "ref.validations"}]},
+      {"code": "no_rhythm", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "status", "op": "in", "value": ["approached", "engaged"]}, {"path": "rhythm", "op": "missing"}]},
+      {"code": "hours_below_reference", "severity": "note", "params": {"name": "name", "hours": "hours", "low": "ref.hours_low", "high": "ref.hours_high"}, "when": [{"path": "hours", "op": "lt", "value_path": "ref.hours_low"}]},
+      {"code": "hours_above_reference", "severity": "note", "params": {"name": "name", "hours": "hours", "low": "ref.hours_low", "high": "ref.hours_high"}, "when": [{"path": "hours", "op": "gt", "value_path": "ref.hours_high"}]},
+      {"code": "equity_below_reference", "severity": "note", "params": {"name": "name", "equity": "equity", "low": "ref.equity_low", "high": "ref.equity_high"}, "when": [{"path": "equity", "op": "gt", "value": 0}, {"path": "equity", "op": "lt", "value_path": "ref.equity_low"}]},
+      {"code": "equity_above_reference", "severity": "note", "params": {"name": "name", "equity": "equity", "low": "ref.equity_low", "high": "ref.equity_high"}, "when": [{"path": "equity", "op": "gt", "value_path": "ref.equity_high"}]},
+      {"code": "no_vesting", "severity": "ask", "params": {"name": "name", "low": "ref.vesting_low", "high": "ref.vesting_high"}, "when": [{"path": "equity", "op": "gt", "value": 0}, {"path": "vesting_years", "op": "missing"}]},
+      {"code": "commission_and_equity", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "commission", "op": "eq", "value": true}, {"path": "equity", "op": "gt", "value": 0}]},
+      {"code": "no_letter", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "status", "op": "eq", "value": "engaged"}, {"path": "letter", "op": "ne", "value": true}]},
+      {"code": "no_update_yet", "severity": "ask", "params": {"name": "name"}, "when": [{"path": "status", "op": "eq", "value": "engaged"}, {"path": "last_update", "op": "missing"}]},
+      {"code": "update_due", "severity": "ask", "params": {"name": "name", "days": "days_since_update"}, "when": [{"path": "status", "op": "eq", "value": "engaged"}, {"path": "days_since_update", "op": "gt", "value_path": "ref.quarter_days"}]}
+    ]
+  },
+  "records": {
+    "need": {"shape": "single", "path": "advisory.need", "fields": {"core": {"choice": "needs"}, "funnel_end": {"choice": "funnel_ends"}, "stuck": {}}},
+    "advisor": {"shape": "list", "path": "advisory.advisors", "prefix": "V", "fields": {"name": {"required": true}, "archetype": {"choice": "engines"}, "status": {"choice": "statuses"}, "contribution": {}, "expectations": {"list": true}, "rhythm": {"choice": "rhythms"}, "hours": {"number": true}, "equity": {"number": true}, "vesting_years": {"number": true}, "commission": {"flag": true}, "validated": {"number": true}, "letter": {"flag": true}, "last_update": {"date": true}, "note": {}}}
+  }
+}

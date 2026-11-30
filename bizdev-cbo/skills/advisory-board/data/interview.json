@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "sides": [
+    "need",
+    "advisor",
+    "terms"
+  ],
+  "questions": [
+    {"id": "AB01", "side": "need", "level": 1, "feeds": "advisory.need", "he": "מה הכי קריטי למיזם כרגע: האתגר הניהולי, הפריצה העסקית או בניית אמון?", "en": "What is most critical for the venture right now: the management challenge, the business breakthrough or building trust?", "why_he": "התשובה ממקדת את החיפוש: לכל צורך מתאים סוג אחר של יועץ.", "why_en": "The answer focuses the search: each need calls for a different kind of advisor."},
+    {"id": "AB02", "side": "need", "level": 1, "feeds": "advisory.need", "he": "מה בדיוק תקוע היום, שיועץ יכול להזיז?", "en": "What exactly is stuck today, that an advisor could move?", "why_he": "בורד יועצים הוא חלק פעיל ממנוע הצמיחה, לא קבוצת תמיכה. צריך לו משימה.", "why_en": "An Advisory Board is an active part of the growth engine, not a support group. It needs a job."},
+    {"id": "AB03", "side": "advisor", "level": 1, "feeds": "advisory.advisors", "he": "על מי אתם חושבים, ומה כל אחד מהם יתרום בפועל?", "en": "Who do you have in mind, and what will each of them contribute in practice?", "why_he": "הטעות הראשונה היא שמות גדולים עם תרומה קטנה: יועץ בשביל הלוגו באתר.", "why_en": "The first mistake is big names with little contribution: an advisor for the logo on the website."},
+    {"id": "AB04", "side": "need", "level": 2, "feeds": "advisory.need", "he": "העזרה נדרשת בראש המשפך, בפתיחת דלתות, או בתחתיתו, בסגירת עסקאות?", "en": "Is the help needed at the top of the funnel, opening doors, or at the bottom, closing deals?", "why_he": "ליועץ שפותח דלתות ולמי שעוזר לסגור עסקאות יש רקע אחר ורשת אחרת.", "why_en": "An advisor who opens doors and one who helps close deals have a different background and a different network.", "when": [{"path": "advisory.need.core", "op": "eq", "value": "breakthrough"}]},
+    {"id": "AB05", "side": "terms", "level": 2, "feeds": "advisory.advisors", "he": "מה אתם מצפים מכל יועץ, במונחים שאפשר למדוד?", "en": "What do you expect of each advisor, in terms that can be measured?", "why_he": "הטעות השנייה היא חוסר בהירות. ציפייה כמו שלוש היכרויות משמעותיות ברבעון אפשר לבדוק.", "why_en": "The second mistake is a lack of clarity. An expectation such as three meaningful introductions a quarter can be checked."},
+    {"id": "AB06", "side": "terms", "level": 2, "feeds": "advisory.advisors", "he": "כמה שעות בחודש, באיזו תדירות נפגשים, ומה התגמול?", "en": "How many hours a month, how often do you meet, and what is the compensation?", "why_he": "מעורבות, מחויבות ותגמול מוגדרים לפני הפנייה, ולא אחריה.", "why_en": "Engagement, commitment and compensation are defined before the approach, not after it."},
+    {"id": "AB07", "side": "advisor", "level": 3, "feeds": "advisory.advisors", "he": "עם כמה מנהלים בתחום בדקתם את המוניטין של המומחה?", "en": "With how many executives in the field did you check the expert's reputation?", "why_he": "המדריך מבקש לאמת את המוניטין עם תריסר מנהלים לפחות, בארץ ובעולם, ולא להסתנוור מהרצאות ומרשתות חברתיות.", "why_en": "The guide asks to validate the reputation with at least a dozen executives, locally and globally, and not to be blinded by conference talks and social media."},
+    {"id": "AB08", "side": "advisor", "level": 3, "feeds": "advisory.advisors", "he": "כמה יועצים פעילים בבורד היום?", "en": "How many advisors are on the board today?", "why_he": "הטעות השלישית היא גדול מדי, מוקדם מדי. מתחילים עם שניים או שלושה שבאמת משפיעים.", "why_en": "The third mistake is too big, too soon. Start with two or three who truly make a difference."}
+  ]
+}

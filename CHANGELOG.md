@@ -25,6 +25,16 @@ Two more skills, 30 November 2026.
 - Rules can compare one field of a record with another, so a founder's own number can be the limit a check uses.
 - Channels have a short name and a one-line description. Offset points to the skill that holds its content.
 
+Four more skills, 30 November 2026.
+
+- `coalition-selling`: a map of seven figures for every deal with an organization, each with a stance from 1 to 5. The colour of the deal is set by the guide's fifteen conditions, held as data, and never by how a meeting felt. Level 5 counts only with a currency recorded. Objections are filed by figure and type, the third return of one is flagged, and the Mutual Action Plan is followed to signature.
+- `indirect-gtm`: the readiness gate of six items before approaching a distributor, the kind of partner by three questions, a scorecard and a catalog test with no score and no verdict, the twenty agreement clauses in three tiers with a brief for the venture's lawyer, a 90-day trial plan, and the numbers of a running channel. A payment in a third country or an unusual commission returns a stop.
+- `funnel-pipeline`: the funnel in counts and never a percentage alone, the stopped leads by reason, every deal traced back to its channel, and the cost of acquiring a customer by channel with the founders' time in it, held against the lifetime value the founder states.
+- `advisory-board`: the kind of advisor the core need leads to, the list of advisors with a contribution and measurable expectations for each, the guide's three mistakes, and the guide's hours and equity as a reference point and not a rule.
+- Table rows can carry their own conditions, checked like the rule tables. The gate, the traffic light and the reasons for going indirect are written that way.
+- A lead can name the customer that referred it.
+- Reading copies of the coalition selling guide in Hebrew and English, of the indirect go-to-market guide and of the Advisory Board guide, each with a coverage map.
+
 Documentation, 28 November 2026.
 
 - Nine skills. Direct sales is a skill of its own, beside the sales call and coalition selling.

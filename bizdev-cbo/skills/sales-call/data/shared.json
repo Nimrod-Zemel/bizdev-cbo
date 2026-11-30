@@ -115,6 +115,7 @@
       "segment": {},
       "contact": {},
       "beyond": {"choice": "beyond"},
+      "referred_by": {"ref": "leads"},
       "note": {}
     }},
     "conversation": {"shape": "list", "path": "conversations", "prefix": "C", "stdin": "said", "fields": {

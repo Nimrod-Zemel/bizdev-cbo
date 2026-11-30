@@ -1,0 +1,535 @@
+{
+  "skill": "coalition-selling",
+  "origin": "The author's Notion page \"Coalition selling: from the champion to the coalition\", V1 of 18 October 2026, read on 30 November 2026. The page holds a Hebrew and an English version. The section addressed to the program lead is internal and is not copied.",
+  "reading_copy": "coalition-selling-guide.he.md",
+  "copies": {
+    "en": "coalition-selling-guide.en.md"
+  },
+  "sections": [
+    {
+      "heading": "הקדמה: בארגון בינוני-גדול אין קונה. יש קואליציה",
+      "status": "reference",
+      "where": [
+        "file:references/method.md",
+        "question:CO03"
+      ]
+    },
+    {
+      "heading": "מודול 1: אנטומיית הקואליציה, שבע הפיגורות",
+      "status": "engine",
+      "where": [
+        "table:figures",
+        "command:figures",
+        "table:sizes",
+        "command:sizes",
+        "shared:beyond",
+        "question:CO01"
+      ],
+      "note": "The guide's third size, above 5,000 employees, is the shared out-of-scope note."
+    },
+    {
+      "heading": "מודול 2: פרופיל לכל פיגורה",
+      "status": "engine",
+      "where": [
+        "table:figures",
+        "table:discovery",
+        "table:figure_notes",
+        "command:figure",
+        "table:champion_test",
+        "string:finding.champion_untested",
+        "string:finding.supporter_not_champion",
+        "string:finding.champion_talker",
+        "table:blocker_kinds"
+      ]
+    },
+    {
+      "heading": "מודול 3: מפת הקואליציה",
+      "status": "engine",
+      "where": [
+        "command:seat",
+        "command:map",
+        "table:stances",
+        "command:stances",
+        "table:mapped",
+        "string:finding.rows_empty",
+        "string:finding.buyer_unknown",
+        "string:finding.rows_supporting",
+        "string:finding.single_thread",
+        "string:finding.committed_without_currency"
+      ]
+    },
+    {
+      "heading": "מודול 4: Multi-threading בשקיפות",
+      "status": "engine",
+      "where": [
+        "table:protocol",
+        "command:protocol",
+        "table:threads",
+        "command:check",
+        "string:finding.one_contact",
+        "string:finding.objection_relayed",
+        "string:finding.users_before_proof"
+      ],
+      "note": "The guide's note on executive timing rests on outside data. The skill keeps the order of the first three threads and computes nothing from the data."
+    },
+    {
+      "heading": "מודול 5: ניהול התנגדויות בקואליציה",
+      "status": "engine",
+      "where": [
+        "table:handling",
+        "command:handling",
+        "table:objection_kinds",
+        "table:bank",
+        "command:figure",
+        "command:objection",
+        "table:answer_forms",
+        "string:finding.answer_wrong_form",
+        "string:finding.answer_without_step",
+        "string:finding.objection_third_time",
+        "table:indecision",
+        "command:indecision"
+      ]
+    },
+    {
+      "heading": "מודול 6: תיאום ציפיות רוחבי לכל הקואליציה",
+      "status": "engine",
+      "where": [
+        "command:step",
+        "command:plan",
+        "table:template",
+        "command:template",
+        "table:alignment",
+        "command:alignment",
+        "table:not_happening",
+        "command:limits",
+        "string:finding.no_written_story",
+        "string:finding.no_plan",
+        "string:finding.step_without_name",
+        "string:finding.step_overdue",
+        "string:finding.paper_not_mapped",
+        "string:finding.no_alignment_meeting",
+        "string:finding.figures_outside_plan",
+        "file:SKILL.md"
+      ],
+      "note": "Contradictions between figures are a rule for the model in SKILL.md: surface them and hand them back to the champion."
+    },
+    {
+      "heading": "מודול 7: חימוש האלוף, ערכת המכירה הפנימית",
+      "status": "engine",
+      "where": [
+        "table:kit",
+        "table:kit_rules",
+        "command:kit"
+      ]
+    },
+    {
+      "heading": "מודול 8: רמזור הקואליציה",
+      "status": "engine",
+      "where": [
+        "table:light",
+        "table:lights",
+        "command:check",
+        "command:deals",
+        "string:finding.deal_green",
+        "string:finding.deal_yellow",
+        "string:finding.yellow_overdue",
+        "string:finding.deal_red"
+      ]
+    },
+    {
+      "heading": "מודול 9: מה אומרים הנתונים, ומה עושים איתם",
+      "status": "reference",
+      "where": [
+        "file:references/method.md"
+      ],
+      "note": "The figures quoted from outside research are the guide's background. The engine computes nothing from them."
+    },
+    {
+      "heading": "טעויות נפוצות שרואים כל שבוע",
+      "status": "engine",
+      "where": [
+        "table:mistakes",
+        "command:mistakes"
+      ]
+    },
+    {
+      "heading": "הצ'יט-שיט: עמוד אחד לפני כל עסקה עם ארגון",
+      "status": "engine",
+      "where": [
+        "table:cheatsheet",
+        "command:cheatsheet"
+      ]
+    },
+    {
+      "heading": "כוח עבודה דיגיטלי: אוטומציות לקואליציה",
+      "status": "engine",
+      "where": [
+        "command:check",
+        "command:kit",
+        "command:deals",
+        "string:finding.objection_third_time",
+        "string:finding.step_overdue"
+      ],
+      "note": "The skill is the coalition check the guide describes. Fields in a CRM, tagging of recaps and draft emails to the champion are outside it."
+    },
+    {
+      "heading": "נספח א: מפת קואליציה לדוגמה (עסקה בדיונית)",
+      "status": "reference",
+      "where": [
+        "file:references/method.md"
+      ],
+      "note": "The sample map is a test case: tests/test_coalition.py enters it and expects the guide's reading, yellow."
+    },
+    {
+      "heading": "נספח ב: פוסט-מורטם קואליציה (אחרי כל פגישה)",
+      "status": "engine",
+      "where": [
+        "table:postmortem",
+        "command:postmortem"
+      ]
+    },
+    {
+      "heading": "מקורות וקריאה נוספת",
+      "status": "reference",
+      "where": [
+        "file:references/method.md"
+      ],
+      "note": "The guide's reading list. Nothing in the skill is taken from the sources themselves."
+    }
+  ],
+  "verbatim": [
+    {
+      "table": "figures",
+      "fields": [
+        "he",
+        "who_he",
+        "holds_he",
+        "asks_he",
+        "cares_he",
+        "fears_he",
+        "recruit_he",
+        "signal_he"
+      ]
+    },
+    {
+      "table": "figures",
+      "fields": [
+        "en",
+        "who_en",
+        "holds_en",
+        "asks_en",
+        "cares_en",
+        "fears_en",
+        "recruit_en",
+        "signal_en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "discovery",
+      "fields": [
+        "ask"
+      ]
+    },
+    {
+      "table": "discovery",
+      "fields": [
+        "ask"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "figure_notes",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "figure_notes",
+      "fields": [
+        "en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "sizes",
+      "fields": [
+        "he",
+        "read_he"
+      ]
+    },
+    {
+      "table": "sizes",
+      "fields": [
+        "en",
+        "read_en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "stances",
+      "fields": [
+        "he",
+        "means_he"
+      ]
+    },
+    {
+      "table": "stances",
+      "fields": [
+        "en",
+        "means_en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "mapped",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "mapped",
+      "fields": [
+        "en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "protocol",
+      "fields": [
+        "he",
+        "how_he"
+      ]
+    },
+    {
+      "table": "protocol",
+      "fields": [
+        "en",
+        "how_en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "threads",
+      "fields": [
+        "he",
+        "why_he",
+        "how_he"
+      ]
+    },
+    {
+      "table": "threads",
+      "fields": [
+        "en",
+        "why_en",
+        "how_en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "handling",
+      "fields": [
+        "he",
+        "how_he"
+      ]
+    },
+    {
+      "table": "handling",
+      "fields": [
+        "en",
+        "how_en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "objection_kinds",
+      "fields": [
+        "he",
+        "means_he"
+      ]
+    },
+    {
+      "table": "objection_kinds",
+      "fields": [
+        "means_en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "bank",
+      "fields": [
+        "says_he",
+        "means_he",
+        "move_he"
+      ]
+    },
+    {
+      "table": "bank",
+      "fields": [
+        "says_en",
+        "means_en",
+        "move_en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "indecision",
+      "fields": [
+        "he",
+        "how_he"
+      ]
+    },
+    {
+      "table": "indecision",
+      "fields": [
+        "en",
+        "how_en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "template",
+      "fields": [
+        "he",
+        "ours_he",
+        "theirs_he"
+      ]
+    },
+    {
+      "table": "template",
+      "fields": [
+        "en",
+        "ours_en",
+        "theirs_en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "alignment",
+      "fields": [
+        "he",
+        "how_he"
+      ]
+    },
+    {
+      "table": "alignment",
+      "fields": [
+        "en",
+        "how_en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "not_happening",
+      "fields": [
+        "he",
+        "how_he"
+      ]
+    },
+    {
+      "table": "not_happening",
+      "fields": [
+        "en",
+        "how_en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "kit",
+      "fields": [
+        "he",
+        "to_he",
+        "holds_he"
+      ]
+    },
+    {
+      "table": "kit",
+      "fields": [
+        "en",
+        "to_en",
+        "holds_en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "kit_rules",
+      "fields": [
+        "he",
+        "how_he"
+      ]
+    },
+    {
+      "table": "kit_rules",
+      "fields": [
+        "en",
+        "how_en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "lights",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "lights",
+      "fields": [
+        "en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "light",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "light",
+      "fields": [
+        "en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "mistakes",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "mistakes",
+      "fields": [
+        "en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "cheatsheet",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "cheatsheet",
+      "fields": [
+        "en"
+      ],
+      "copy": "en"
+    },
+    {
+      "table": "postmortem",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "postmortem",
+      "fields": [
+        "en"
+      ],
+      "copy": "en"
+    }
+  ]
+}

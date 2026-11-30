@@ -60,6 +60,10 @@ TESTS = {
     os.path.join(engine_of("proof-of-value"), "engine.py"): (["test_pov"], []),
     os.path.join(engine_of("direct-sales"), "engine.py"): (["test_direct"], []),
     os.path.join(engine_of("icp-friction"), "engine.py"): (["test_icp"], []),
+    os.path.join(engine_of("coalition-selling"), "engine.py"): (["test_coalition"], []),
+    os.path.join(engine_of("indirect-gtm"), "engine.py"): (["test_indirect"], []),
+    os.path.join(engine_of("funnel-pipeline"), "engine.py"): (["test_funnel"], []),
+    os.path.join(engine_of("advisory-board"), "engine.py"): (["test_advisory"], []),
 }
 TARGETS = list(TESTS)
 

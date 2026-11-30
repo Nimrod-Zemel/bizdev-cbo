@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "strings": {
+    "finding.no_leads": {"he": "אין לידים בתיק המיזם. הרישום מתחיל מהליד הראשון: מי הלידים, ומאיזה ערוץ הגיע כל אחד?", "en": "There are no leads in the venture file. Recording starts with the first lead: who are the leads, and which channel did each come from?"},
+    "finding.most_drop": {"he": "הכי הרבה לידים נעצרו בשלב \"{stage}\": {count} מתוך {reached} שהגיעו אליו. הסיבות: {reasons}.", "en": "Most leads stopped at the stage \"{stage}\": {count} of the {reached} that reached it. The reasons: {reasons}."},
+    "finding.most_effort": {"he": "השלב שלקח הכי הרבה מאמץ: \"{stage}\". דקות: {minutes}, פעולות: {actions}.", "en": "The stage that took the most effort: \"{stage}\". Minutes: {minutes}, actions: {actions}."},
+    "finding.deals_on_promise": {"he": "לידים בשלב העסקה שלא נספרו כעסקה, כי אין חתימה ואין תשלום: {leads}.", "en": "Leads at the deal stage that were not counted as a deal, because there is no signature and no payment: {leads}."},
+    "finding.leads_without_side": {"he": "לידים שלא שייכים לאף צד של המרקטפלייס: {leads}. לאיזה צד שייך כל אחד?", "en": "Leads that belong to no side of the marketplace: {leads}. Which side does each belong to?"},
+    "finding.no_return_loop": {"he": "אף ליד לא נרשם כמי שהגיע בעקבות לקוח קיים. הלולאה החוזרת, לוגו, המלצה והפניות, מחזירה עסקה לתחילת המשפך.", "en": "No lead is recorded as coming from an existing customer. The return loop, a logo, a recommendation and referrals, brings a deal back to the top of the funnel."},
+    "finding.effort_unmeasured": {"he": "פעולות שנרשמו בלי משך: {count}. כמה זמן לקחה כל אחת?", "en": "Actions logged with no duration: {count}. How long did each take?"},
+    "finding.common_reason": {"he": "הסיבה שחוזרת הכי הרבה: {reason}, ב-{count} לידים.", "en": "The reason that repeats most: {reason}, in {count} leads."},
+    "finding.stops_without_note": {"he": "לידים שנעצרו בלי הסבר במילים: {leads}. מה קרה אצל כל אחד?", "en": "Leads that were stopped with no explanation in words: {leads}. What happened with each?"},
+    "finding.no_deals_yet": {"he": "עוד אין עסקה שנספרת, ולכן אין ממה לעקוב אחורה אל ערוץ.", "en": "There is no deal that counts yet, so there is nothing to trace back to a channel."},
+    "finding.one_channel": {"he": "כל {deals} העסקאות שנספרות הגיעו מערוץ אחד: {channel}.", "en": "All {deals} deals that count came from one channel: {channel}."},
+    "finding.cost_above_value": {"he": "עלות רכישת לקוח בערוץ {channel} היא {cost}, יותר מערך חיי הלקוח שנתתם, {value}. מה משתנה: הערוץ, המחיר או הערך?", "en": "The customer acquisition cost in the channel {channel} is {cost}, more than the lifetime value you gave, {value}. What changes: the channel, the price or the value?"},
+    "finding.channel_without_deal": {"he": "בערוץ {channel} הושקעו {minutes} דקות והוצאו {paid}, ועוד אין ממנו עסקה שנספרת.", "en": "The channel {channel} took {minutes} minutes and {paid} in money paid out, and no deal that counts has come from it yet."},
+    "finding.no_hour_cost": {"he": "כמה עולה שעה של מייסד? עלות רכישת לקוח כוללת את זמן המייסדים, ובלי מחיר לשעה היא מוצגת רק בדקות ובכסף שיצא.", "en": "What does an hour of a founder cost? The customer acquisition cost includes the founders' time, and without an hourly price it is shown only as minutes and as money paid out."},
+    "finding.no_lifetime_value": {"he": "מה ערך חיי הלקוח, לפי ההערכה שלכם? בלי המספר הזה אין מול מה לבחון את עלות הרכישה.", "en": "What is the customer's lifetime value, by your estimate? Without this number there is nothing to hold the acquisition cost against."},
+    "finding.effort_unattributed": {"he": "פעולות שלא נרשמו על ליד, ולכן לא נכנסו לעלות של אף ערוץ: {count}.", "en": "Actions not logged on a lead, and so not included in the cost of any channel: {count}."},
+    "finding.process_candidates": {"he": "פעולות שחוזרות באותו שלב: {count}. אילו מהן קבועות מספיק כדי לתעד כתהליך, ומה שווה להפוך לאוטומטי?", "en": "Actions that repeat at the same stage: {count}. Which of them are steady enough to document as a process, and what is worth automating?"}
+  }
+}

@@ -33,3 +33,19 @@ A reading copy holds what the author wrote for founders. A closing section addre
 ## pilot-traffic-light
 
 `pilot-traffic-light.he.md` and `pilot-traffic-light.en.md` are the two versions on the author's page, V4 of 11 May 2025. They feed the proof-of-value skill, which quotes the names of the fourteen clauses in both languages.
+
+## coalition-selling
+
+`coalition-selling-guide.he.md` and `coalition-selling-guide.en.md` are the two versions on the author's page, V1 of 18 October 2026. They feed the coalition-selling skill, which quotes the figures, the objection bank, the conditions of the traffic light and the lists in both languages. The sample map of appendix A is a test case of the skill.
+
+## indirect-gtm
+
+`indirect-gtm-guide.he.md` is the author's guide to selling through distributors, agents and channel partners, V1 of 16 November 2026, in Hebrew. It feeds the indirect-gtm skill. The Hebrew texts of the skill are quoted from it, and the English ones are a translation written for the skill.
+
+## advisory-board
+
+`advisory-board-guide.en.md` is the author's guide to building an Advisory Board, V3 of 20 August 2025, in English. It feeds the advisory-board skill. The page names four templates and holds none of them.
+
+## No guide
+
+The funnel-pipeline skill has no guide in this folder. It is built from the Classic Funnel model of Dr. Eyal Benjamin, whose slide is not kept here, and from a page of working notes that is not published. The icp-friction and direct-sales skills are built from the author's rulings in the specification and from the sales guide.

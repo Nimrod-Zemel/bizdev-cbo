@@ -62,6 +62,11 @@ def holds(condition, record, today=None):
     return left >= right
 
 
+def meets(row, record, today=None):
+    """True when the conditions a table row carries under "when" all hold for a record."""
+    return all(holds(condition, record, today) for condition in row["when"])
+
+
 def check(table, record, today=None):
     """The findings a rule table raises for one record, in the table's order."""
     found = []
@@ -69,6 +74,25 @@ def check(table, record, today=None):
         if all(holds(condition, record, today) for condition in rule.get("when", [])):
             params = {name: st.get(record, path) for name, path in rule.get("params", {}).items()}
             found.append(finding(rule["code"], rule["severity"], **params))
+    return found
+
+
+def _flaw(condition):
+    """What is wrong with one condition, or nothing."""
+    if condition.get("op") not in OPERATORS or not condition.get("path"):
+        return "has a broken condition"
+    if condition["op"] not in PRESENCE + DATES and "value" not in condition and "value_path" not in condition:
+        return "compares with nothing"
+    return None
+
+
+def row_problems(rows, name):
+    """What is wrong with the conditions of table rows that carry "when", as sentences."""
+    found = []
+    for row in rows:
+        for condition in row["when"]:
+            if _flaw(condition):
+                found.append("row %s in %s %s" % (row["id"], name, _flaw(condition)))
     return found
 
 
@@ -88,8 +112,6 @@ def problems(table, name):
         if rule.get("severity") not in SEVERITIES:
             found.append("rule %s in %s has an unknown severity" % (code, name))
         for condition in rule.get("when", []):
-            if condition.get("op") not in OPERATORS or not condition.get("path"):
-                found.append("rule %s in %s has a broken condition" % (code, name))
-            elif condition["op"] not in PRESENCE + DATES and "value" not in condition and "value_path" not in condition:
-                found.append("rule %s in %s compares with nothing" % (code, name))
+            if _flaw(condition):
+                found.append("rule %s in %s %s" % (code, name, _flaw(condition)))
     return found

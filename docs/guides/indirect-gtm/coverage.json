@@ -1,0 +1,357 @@
+{
+  "skill": "indirect-gtm",
+  "origin": "The author's Notion page \"Indirect Go-to-Market (skill)\", V1 of 16 November 2026, read on 30 November 2026. The page is in Hebrew. The closing section addressed to the program lead is internal and is not copied.",
+  "reading_copy": "indirect-gtm-guide.he.md",
+  "sections": [
+    {
+      "heading": "הקדמה: למה המדריך הזה קריטי דווקא עכשיו?",
+      "status": "reference",
+      "where": [
+        "file:references/method.md",
+        "file:SKILL.md",
+        "table:mistakes"
+      ],
+      "note": "The mental model and the iron rule open SKILL.md. The three recurring mistakes are in the list of mistakes."
+    },
+    {
+      "heading": "מודול 1: ישיר מול עקיף (Direct vs. Indirect)",
+      "status": "engine",
+      "where": [
+        "table:compare",
+        "command:compare",
+        "table:fits",
+        "table:misfits",
+        "command:case",
+        "command:fit",
+        "string:finding.no_reason_for_indirect",
+        "string:finding.indirect_misfit",
+        "string:finding.no_named_accounts",
+        "table:defense"
+      ]
+    },
+    {
+      "heading": "מודול 2: מי זה מי (Channel Taxonomy)",
+      "status": "engine",
+      "where": [
+        "table:types",
+        "command:types",
+        "table:deciders",
+        "command:fit",
+        "string:finding.type_candidates",
+        "string:finding.type_answers_conflict",
+        "string:finding.paid_twice",
+        "table:defense"
+      ],
+      "note": "The guide's note on the usual size of a margin and of a commission is background. The engine holds no number for either."
+    },
+    {
+      "heading": "מודול 3: טיימינג, חלון הפנייה (The Goldilocks Window)",
+      "status": "engine",
+      "where": [
+        "table:timing",
+        "table:gate",
+        "command:ready",
+        "command:gate",
+        "string:finding.gate_closed",
+        "string:finding.window_passing",
+        "table:sizes",
+        "string:finding.partner_too_big",
+        "string:finding.partner_too_small"
+      ]
+    },
+    {
+      "heading": "מודול 4: Qualification, לסנן מפיץ או סוכן",
+      "status": "engine",
+      "where": [
+        "table:scorecard",
+        "command:qualify",
+        "string:finding.criterion_red",
+        "string:finding.references_missing",
+        "table:cannibal",
+        "string:finding.buries_as_substitute",
+        "string:finding.buries_for_services",
+        "table:claims",
+        "command:claims",
+        "string:finding.no_proof_meeting",
+        "string:finding.open_retainer",
+        "command:trial",
+        "table:compliance",
+        "command:compliance",
+        "string:finding.compliance_open",
+        "string:finding.pay_third_country",
+        "string:finding.commission_unusual"
+      ]
+    },
+    {
+      "heading": "מודול 5: ההסכם, יחסי הכוחות והרמזור",
+      "status": "engine",
+      "where": [
+        "table:exclusivity",
+        "command:exclusivity",
+        "table:bounds",
+        "table:tiers",
+        "table:clauses",
+        "command:clauses",
+        "command:cover",
+        "command:agreement",
+        "command:brief",
+        "string:finding.must_open",
+        "string:finding.exclusive_no_territory",
+        "table:incentives",
+        "command:incentives"
+      ],
+      "note": "The skill calls the tiers must, wanted and jackpot, and shows the guide's colours beside them. It prepares a brief for the lawyer and words no clause."
+    },
+    {
+      "heading": "מודול 6: Channel Enablement Kit, התשתית שמוכרת בשבילכם",
+      "status": "engine",
+      "where": [
+        "table:assets",
+        "command:assets",
+        "command:kit",
+        "table:kit_rules",
+        "table:kit_test",
+        "command:gate",
+        "string:finding.kit_incomplete"
+      ]
+    },
+    {
+      "heading": "מודול 7: לא לאבד את הלקוח (The Feedback Loop)",
+      "status": "engine",
+      "where": [
+        "table:mechanisms",
+        "command:mechanisms",
+        "command:channel",
+        "string:finding.mechanisms_missing",
+        "string:finding.quarter_without_users",
+        "file:references/method.md"
+      ],
+      "note": "How to present the contact without threatening the distributor is guidance in the method page."
+    },
+    {
+      "heading": "מודול 8: ניהול שוטף (Channel Management)",
+      "status": "engine",
+      "where": [
+        "table:cadence",
+        "table:metrics",
+        "table:conflict",
+        "command:report",
+        "command:channel",
+        "string:finding.weekly_sync",
+        "string:finding.no_first_meetings",
+        "string:finding.no_first_deal",
+        "file:references/method.md"
+      ],
+      "note": "Note takers on sales calls are described in the method page and listed as a jackpot clause. The engine computes nothing from recordings."
+    },
+    {
+      "heading": "טעויות נפוצות",
+      "status": "engine",
+      "where": [
+        "table:mistakes",
+        "command:mistakes"
+      ]
+    },
+    {
+      "heading": "הצ'יט-שיט: עמוד אחד לפני כל שיחה עם מפיץ או סוכן",
+      "status": "engine",
+      "where": [
+        "table:cheatsheet",
+        "command:cheatsheet"
+      ]
+    },
+    {
+      "heading": "כוח עבודה דיגיטלי: אוטומציה שמנהלת את הערוץ",
+      "status": "reference",
+      "where": [
+        "file:SKILL.md",
+        "command:qualify",
+        "command:channel"
+      ],
+      "note": "The skill is the qualifier the guide describes: the model reads the partner's materials and the engine holds the flags. Transcript analysis, a bot for the partner's salespeople and a merged pipeline report are outside it."
+    }
+  ],
+  "verbatim": [
+    {
+      "table": "compare",
+      "fields": [
+        "he",
+        "direct_he",
+        "indirect_he"
+      ]
+    },
+    {
+      "table": "fits",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "misfits",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "types",
+      "fields": [
+        "he",
+        "does_he",
+        "signer_he",
+        "earns_he",
+        "fits_he"
+      ]
+    },
+    {
+      "table": "deciders",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "timing",
+      "fields": [
+        "he",
+        "looks_he",
+        "price_he"
+      ]
+    },
+    {
+      "table": "gate",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "sizes",
+      "fields": [
+        "he",
+        "means_he"
+      ]
+    },
+    {
+      "table": "scorecard",
+      "fields": [
+        "he",
+        "check_he",
+        "flag_he"
+      ]
+    },
+    {
+      "table": "cannibal",
+      "fields": [
+        "he",
+        "ask_he"
+      ]
+    },
+    {
+      "table": "claims",
+      "fields": [
+        "says_he",
+        "check_he",
+        "move_he"
+      ]
+    },
+    {
+      "table": "compliance",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "exclusivity",
+      "fields": [
+        "he",
+        "how_he",
+        "fits_he"
+      ]
+    },
+    {
+      "table": "bounds",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "clauses",
+      "fields": [
+        "he",
+        "why_he"
+      ]
+    },
+    {
+      "table": "incentives",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "assets",
+      "fields": [
+        "he",
+        "holds_he",
+        "users_he"
+      ]
+    },
+    {
+      "table": "kit_rules",
+      "fields": [
+        "he",
+        "how_he"
+      ]
+    },
+    {
+      "table": "kit_test",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "mechanisms",
+      "fields": [
+        "he",
+        "how_he",
+        "anchored_he"
+      ]
+    },
+    {
+      "table": "cadence",
+      "fields": [
+        "he",
+        "does_he",
+        "output_he"
+      ]
+    },
+    {
+      "table": "metrics",
+      "fields": [
+        "he",
+        "why_he"
+      ]
+    },
+    {
+      "table": "conflict",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "mistakes",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "cheatsheet",
+      "fields": [
+        "he"
+      ]
+    },
+    {
+      "table": "defense",
+      "fields": [
+        "he"
+      ]
+    }
+  ]
+}

@@ -11,15 +11,13 @@ The order follows the specification, section "תוכנית בנייה".
 3. **Sales call and proof of value.** Lead research, BANT by customer type, the call structure, and the signs for a fast no, shown as questions and never as rules. Running the proof of value, the check of its agreement by tier, and a brief for the venture's lawyer. Guidance and flags only, no legal drafting.
 4. **Direct sales, and ICP and market friction.** The stages of the direct process, its checks, the effort log and the list of what to do and what to avoid. The ICP as a living document, the signs a customer gives, and the channels to the first conversations, offset included, pointing to the offset guide of grants-inkind-support-il. Both are built from the author's own material.
 
-## Next skills
+5. **Coalition selling, indirect go-to-market, funnel and pipeline, and the Advisory Board.** The coalition map of seven figures, the colour of a deal by the guide's traffic light, the objections and the plan to signature. The readiness gate before a distributor, the scorecard of a partner, the twenty agreement clauses by tier, a trial period and the running channel. The funnel in counts, the reasons leads stop, the channel behind every deal and the cost of winning a customer. The kind of advisor a need leads to, and the frame of the engagement.
+
+## Next
 
 Additions from outside sources are not in any skill. Each waits for the author's approval, row by row, in the specification.
 
-1. **Coalition selling.** The coalition map, the figures and their stance, the mutual action plan.
-2. **Indirect go-to-market.** Partner types and the agreement clauses by tier.
-3. **Funnel and pipeline.** Counts, drop-off, the channel behind every closed deal, and the effort report.
-4. **Advisory Board.**
-5. **The orchestrating agent**, with the stage between the first customers and growth.
+1. **The orchestrating agent**, with the stage between the first customers and growth.
 
 Every skill reads and writes the same venture file, so a number is defined once.
 

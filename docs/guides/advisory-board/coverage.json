@@ -1,0 +1,80 @@
+{
+  "skill": "advisory-board",
+  "origin": "The author's Notion page \"Building the right Advisory Board\", V3 of 20 August 2025, read on 30 November 2026. The page is in English.",
+  "reading_copy": "advisory-board-guide.en.md",
+  "sections": [
+    {
+      "heading": "Why Really Build an Advisory Board? The Three Core Value Engines",
+      "status": "engine",
+      "where": [
+        "table:engines",
+        "command:engines",
+        "table:needs",
+        "command:match"
+      ]
+    },
+    {
+      "heading": "Step-by-Step: Building Your Advisory Board",
+      "status": "engine",
+      "where": [
+        "command:need",
+        "command:match",
+        "string:finding.no_core_need",
+        "string:finding.need_maps",
+        "string:finding.funnel_end_open",
+        "table:structure",
+        "command:structure",
+        "table:reference",
+        "command:advisor",
+        "command:board",
+        "command:profile",
+        "string:finding.expert_not_validated",
+        "string:finding.no_rhythm",
+        "string:finding.equity_above_reference",
+        "string:finding.no_vesting",
+        "string:finding.commission_and_equity"
+      ],
+      "note": "The guide's hours and equity are held as a reference point. The engine notes a number outside them and asks nothing about it."
+    },
+    {
+      "heading": "Common Mistakes to Avoid",
+      "status": "engine",
+      "where": [
+        "table:mistakes",
+        "command:mistakes",
+        "string:finding.no_contribution",
+        "string:finding.no_expectations",
+        "string:finding.board_too_big"
+      ]
+    },
+    {
+      "heading": "The Tools to Get Started",
+      "status": "engine",
+      "where": [
+        "table:tools",
+        "command:tools",
+        "string:finding.no_letter",
+        "string:finding.update_due",
+        "file:SKILL.md"
+      ],
+      "note": "The page names four tools and holds none of them. The skill drafts the outreach and the quarterly update, and leaves the engagement letter and the advisor agreement to the venture's lawyer."
+    }
+  ],
+  "verbatim": [
+    {
+      "table": "engines",
+      "fields": [
+        "en",
+        "need_en",
+        "value_en",
+        "profile_en"
+      ]
+    },
+    {
+      "table": "tools",
+      "fields": [
+        "en"
+      ]
+    }
+  ]
+}

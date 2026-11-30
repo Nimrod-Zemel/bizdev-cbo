@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "sides": [
+    "funnel",
+    "why",
+    "cost"
+  ],
+  "questions": [
+    {"id": "FN01", "side": "funnel", "level": 1, "feeds": "leads", "he": "כמה לידים יש היום, ומאיזה ערוץ הגיע כל אחד?", "en": "How many leads are there today, and which channel did each come from?", "why_he": "המשפך נפתח בערוצים. בלי הערוץ של כל ליד אי אפשר לעקוב מעסקה אחורה.", "why_en": "The funnel opens with channels. Without the channel of every lead, a deal cannot be traced back."},
+    {"id": "FN02", "side": "funnel", "level": 1, "feeds": "leads", "he": "לאיזה שלב הגיע כל ליד, ומתי?", "en": "Which stage did each lead reach, and when?", "why_he": "הספירה היא של מי שהגיע לכל שלב, ולא של התרשמות.", "why_en": "What is counted is who reached each stage, not an impression."},
+    {"id": "FN03", "side": "why", "level": 1, "feeds": "leads", "he": "אילו לידים נעצרו, באיזה שלב, ולמה: מוצר, תהליך, תזמון או תקציב?", "en": "Which leads stopped, at which stage, and why: product, process, timing or budget?", "why_he": "ה\"למה לא\" הוא החלק הכי מעניין במשפך: הוא מסביר את המעבר משלב לשלב.", "why_en": "The \"why not\" is the most interesting part of the funnel: it explains the passage from stage to stage."},
+    {"id": "FN04", "side": "funnel", "level": 2, "feeds": "leads", "he": "אילו עסקאות נשענות על חתימה או על תשלום, ואילו על מכתב כוונות או על הבטחה?", "en": "Which deals rest on a signature or a payment, and which on a letter of intent or a promise?", "why_he": "רק חתימה או תשלום נספרים כעסקה.", "why_en": "Only a signature or a payment counts as a deal."},
+    {"id": "FN05", "side": "cost", "level": 2, "feeds": "funnel.setup", "he": "כמה עולה שעה של מייסד, לפי המספר שלכם?", "en": "What does an hour of a founder cost, by your own number?", "why_he": "עלות רכישת לקוח כוללת את זמן המייסדים. בלי מחיר לשעה הזמן נשאר דקות ולא כסף.", "why_en": "The customer acquisition cost includes the founders' time. Without an hourly price the time stays minutes and not money."},
+    {"id": "FN06", "side": "cost", "level": 2, "feeds": "funnel.setup", "he": "כמה מכניס לקוח אחד לאורך כל התקופה שהוא לקוח, לפי ההערכה שלכם?", "en": "What does one customer bring in over the whole time they are a customer, by your estimate?", "why_he": "עלות רכישת הלקוח נבחנת מול ערך חיי הלקוח. המספר הוא שלכם, והמנוע לא מחשב אותו.", "why_en": "The acquisition cost is held against the customer's lifetime value. The number is yours, and the engine does not compute it."},
+    {"id": "FN07", "side": "why", "level": 2, "feeds": "leads", "he": "האם ליד כלשהו הגיע בעקבות לקוח קיים: המלצה, הפניה או לוגו?", "en": "Did any lead come from an existing customer: a recommendation, a referral or a logo?", "why_he": "הלולאה החוזרת מחזירה עסקה לתחילת המשפך.", "why_en": "The return loop brings a deal back to the top of the funnel."},
+    {"id": "FN08", "side": "funnel", "level": 3, "feeds": "funnel.setup", "he": "האם המודל שלכם הוא מרקטפלייס עם שני סוגי משתמשים?", "en": "Is your model a marketplace with two kinds of users?", "why_he": "במרקטפלייס המשפך כפול, צד לכל סוג משתמש, והספירה נעשית לכל צד בנפרד.", "why_en": "In a marketplace the funnel is double, one side for each kind of user, and each side is counted on its own."},
+    {"id": "FN09", "side": "cost", "level": 3, "feeds": "actions", "he": "אילו פעולות חוזרות על עצמן בכל ליד, וכמה זמן לוקחת כל אחת?", "en": "Which actions repeat with every lead, and how long does each take?", "why_he": "פעולה שחוזרת היא מועמדת לתהליך קבוע. מה להפוך לאוטומטי נשאר החלטה שלכם.", "why_en": "An action that repeats is a candidate for a fixed process. What to automate stays your decision."}
+  ]
+}
