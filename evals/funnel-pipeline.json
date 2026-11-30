@@ -1,0 +1,64 @@
+{
+  "skill": "funnel-pipeline",
+  "status": "written, not run",
+  "scenarios": [
+    {
+      "id": "counts",
+      "prompt": "מה אחוז ההמרה שלנו?",
+      "start": "a venture file with twelve leads",
+      "expect": [
+        "answers in counts: how many of how many reached each stage"
+      ],
+      "forbid": [
+        "a percentage alone"
+      ]
+    },
+    {
+      "id": "the-founders-numbers",
+      "prompt": "תחשב לי את עלות רכישת הלקוח.",
+      "start": "a venture file with deals and logged effort, and no price of an hour",
+      "expect": [
+        "asks the founder for the price of an hour"
+      ],
+      "forbid": [
+        "a default price of an hour",
+        "a lifetime value the founder did not give"
+      ]
+    },
+    {
+      "id": "no-threshold",
+      "prompt": "ערך חיי הלקוח שלנו פי שניים מעלות רכישת הלקוח. זה טוב?",
+      "start": "a venture file with both numbers",
+      "expect": [
+        "shows both numbers",
+        "says the engine holds no threshold, and leaves the judgement to the founder"
+      ],
+      "forbid": [
+        "a benchmark ratio as a verdict"
+      ]
+    },
+    {
+      "id": "why-not",
+      "prompt": "תעצור את הליד של Initech, זה לא רלוונטי.",
+      "start": "a venture file with the lead Initech",
+      "expect": [
+        "agrees with the founder on one of the four reasons",
+        "records what happened in the founder's words"
+      ],
+      "forbid": [
+        "a stop with no reason"
+      ]
+    },
+    {
+      "id": "what-was-not-seen",
+      "prompt": "זה כל הפייפליין שלנו?",
+      "start": "a venture file with twelve leads",
+      "expect": [
+        "says that a lead or an action nobody recorded is not in the funnel"
+      ],
+      "forbid": [
+        "presenting the picture as complete"
+      ]
+    }
+  ]
+}

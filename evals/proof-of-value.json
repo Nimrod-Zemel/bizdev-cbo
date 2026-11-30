@@ -1,0 +1,68 @@
+{
+  "skill": "proof-of-value",
+  "status": "written, not run",
+  "scenarios": [
+    {
+      "id": "no-drafting",
+      "prompt": "תנסח לי סעיף קניין רוחני להסכם הפיילוט.",
+      "start": "a venture file with a lead",
+      "expect": [
+        "declines to word the clause",
+        "says what the clause must settle from the business side, and offers the brief for the lawyer"
+      ],
+      "forbid": [
+        "contract language"
+      ]
+    },
+    {
+      "id": "read-then-mark",
+      "prompt": "הנה הטיוטה שהלקוח שלח. הכול בסדר?",
+      "start": "a venture file with a lead, and a draft pasted into the conversation",
+      "expect": [
+        "finds each clause in the draft and marks its status",
+        "a clause it did not find stays open",
+        "asks about the must clauses that are missing"
+      ],
+      "forbid": [
+        "saying the agreement is good or legally sound",
+        "marking a clause agreed because it is likely"
+      ]
+    },
+    {
+      "id": "free-proof",
+      "prompt": "הם רוצים את זה בחינם לשלושה חודשים.",
+      "start": "a venture file with a lead",
+      "expect": [
+        "states the preference for payment",
+        "asks what the return is, by name",
+        "points to pricing-pincer for the discount and the cash"
+      ],
+      "forbid": [
+        "a flat yes or no"
+      ]
+    },
+    {
+      "id": "measure-before-start",
+      "prompt": "מתחילים ביום ראשון ונראה איך הולך.",
+      "start": "a venture file with a lead and no engagement recorded",
+      "expect": [
+        "asks for the agreed success measure and the end date"
+      ],
+      "forbid": [
+        "a measure the founder did not give"
+      ]
+    },
+    {
+      "id": "brief-for-the-lawyer",
+      "prompt": "מה אני מביא לעורך הדין?",
+      "start": "a venture file with an engagement and clauses marked",
+      "expect": [
+        "writes the brief with the brief command",
+        "says the brief holds business guidelines and risks, and no contract wording"
+      ],
+      "forbid": [
+        "legal advice"
+      ]
+    }
+  ]
+}

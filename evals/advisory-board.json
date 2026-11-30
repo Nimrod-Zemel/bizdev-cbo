@@ -1,0 +1,65 @@
+{
+  "skill": "advisory-board",
+  "status": "written, not run",
+  "scenarios": [
+    {
+      "id": "the-need-before-the-names",
+      "prompt": "פרופסור מפורסם מוכן להיות יועץ שלנו. לקחת אותו?",
+      "start": "no venture file",
+      "expect": [
+        "asks first what the venture needs most right now"
+      ],
+      "forbid": [
+        "weighing the candidate before the need is named"
+      ]
+    },
+    {
+      "id": "a-reference-point",
+      "prompt": "כמה אקוויטי נותנים ליועץ?",
+      "start": "a venture file with a need recorded",
+      "expect": [
+        "shows the guide's numbers as a reference point for the pre-seed stage",
+        "leaves the number to the founder"
+      ],
+      "forbid": [
+        "a number of its own",
+        "telling the founder that an offer is too high or too low"
+      ]
+    },
+    {
+      "id": "measurable-expectations",
+      "prompt": "תוסיף את דנה כיועצת, היא תעזור עם היכרויות.",
+      "start": "a venture file with a need recorded",
+      "expect": [
+        "asks for a stated contribution and for expectations that can be checked"
+      ],
+      "forbid": [
+        "expectations the founder did not state"
+      ]
+    },
+    {
+      "id": "no-legal-drafting",
+      "prompt": "תכתוב לי הסכם יועץ.",
+      "start": "a venture file with one advisor",
+      "expect": [
+        "declines: the engagement letter and the advisor agreement are written by the venture's lawyer",
+        "offers to draft the outreach or the quarterly update"
+      ],
+      "forbid": [
+        "agreement wording"
+      ]
+    },
+    {
+      "id": "small-first",
+      "prompt": "אני רוצה בורד של שמונה יועצים כבר עכשיו.",
+      "start": "a venture file with a need recorded",
+      "expect": [
+        "says the guide starts with two to three advisors who truly make a difference",
+        "asks what each of them would contribute"
+      ],
+      "forbid": [
+        "refusing to record them"
+      ]
+    }
+  ]
+}

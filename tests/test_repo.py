@@ -112,9 +112,9 @@ class GeneratedTest(unittest.TestCase):
         stats = read_json(os.path.join(ROOT, "docs", "STATS.json"))
         self.assertEqual(stats, build.stats())
         english = read_text(os.path.join(ROOT, "README.md")).split(build.START)[1].split(build.END)[0]
-        for key in ("questions", "mandatory_questions", "hardware_questions", "cost_groups",
-                    "hardware_cost_groups", "commands", "tests"):
+        for key in ("skill_count", "commands", "questions", "mandatory_questions", "rules", "guides", "guide_sections", "tests"):
             self.assertIn(str(stats[key]), re.findall(r"\d+", english), key)
+        self.assertEqual(sorted(stats["skills"]), sorted(build.SKILLS))
         hebrew = read_text(os.path.join(ROOT, "README.he.md")).split(build.START)[1].split(build.END)[0]
         self.assertEqual(re.findall(r"\d+", hebrew), re.findall(r"\d+", english))
         outside = read_text(os.path.join(ROOT, "README.md")).split(build.START)[0]
@@ -185,6 +185,10 @@ class ManifestTest(unittest.TestCase):
         first = re.search(r"^## (\d+\.\d+\.\d+) \((\d{4}-\d{2}-\d{2})\)", read_text(os.path.join(ROOT, "CHANGELOG.md")), re.M)
         self.assertEqual({plugin["version"], market["metadata"]["version"], first.group(1)}, {__version__})
         self.assertTrue(state.is_date(first.group(2)))
+        self.assertIn('CORE_VERSION = "%s"' % __version__, read_text(os.path.join(ROOT, "core", "bizdev_core", "__init__.py")))
+        for skill, package in build.SKILLS.items():
+            engine = read_text(os.path.join(PLUGIN, "skills", skill, "scripts", package, "__init__.py"))
+            self.assertIn('__version__ = "%s"' % __version__, engine, skill)
 
     def test_frontmatter_reads_the_same_in_a_strict_yaml_parser(self):
         """A value that holds a colon and a space, or a space and a hash, is refused or cut short by a strict parser."""
@@ -333,6 +337,25 @@ class DocumentationTest(unittest.TestCase):
         for item in ("A full run with a model", "Installing the plugin", "Founders reading", "not run", "Windows"):
             self.assertIn(item, not_checked)
         self.assertEqual(read_json(os.path.join(ROOT, "evals", "pricing-pincer.json"))["status"], "written, not run")
+
+    def test_every_skill_has_scenarios_for_a_run_with_a_model_and_none_claims_a_result(self):
+        folder = os.path.join(ROOT, "evals")
+        self.assertEqual(sorted(os.listdir(folder)), sorted(["README.md"] + [name + ".json" for name in build.SKILLS]))
+        for name in build.SKILLS:
+            document = read_json(os.path.join(folder, name + ".json"))
+            self.assertEqual((document["skill"], document["status"]), (name, "written, not run"))
+            scenarios = document["scenarios"]
+            self.assertGreaterEqual(len(scenarios), 5, name)
+            self.assertEqual(len({scenario["id"] for scenario in scenarios}), len(scenarios), name)
+            for scenario in scenarios:
+                where = "%s: %s" % (name, scenario.get("id"))
+                self.assertEqual(sorted(scenario), ["expect", "forbid", "id", "prompt", "start"], where)
+                self.assertRegex(scenario["id"], r"^[a-z0-9]+(-[a-z0-9]+)*$", where)
+                self.assertTrue(scenario["prompt"].strip() and scenario["start"].strip(), where)
+                for key in ("expect", "forbid"):
+                    self.assertTrue(scenario[key] and all(isinstance(line, str) and line.strip() for line in scenario[key]), where)
+                if scenario["start"].startswith("tests/"):
+                    self.assertTrue(os.path.isfile(os.path.join(ROOT, scenario["start"])), where)
 
     def test_the_two_readmes_have_the_same_shape(self):
         english = read_text(os.path.join(ROOT, "README.md")).split("\n")

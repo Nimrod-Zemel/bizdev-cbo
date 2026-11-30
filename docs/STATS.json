@@ -1,24 +1,82 @@
 {
-  "commands": 23,
-  "cost_groups": 16,
-  "hardware_cost_groups": 10,
-  "hardware_questions": 13,
-  "mandatory_questions": 16,
-  "questions": 50,
-  "skill_md_lines": 165,
-  "skills": [
-    "advisory-board",
-    "bizdev-cbo",
-    "coalition-selling",
-    "direct-sales",
-    "funnel-pipeline",
-    "icp-friction",
-    "indirect-gtm",
-    "pricing-pincer",
-    "proof-of-value",
-    "sales-call"
-  ],
-  "strings": 172,
-  "tests": 676,
-  "value_kinds": 4
+  "commands": 205,
+  "guide_sections": 61,
+  "guides": 7,
+  "mandatory_questions": 51,
+  "questions": 145,
+  "rules": 179,
+  "skill_count": 10,
+  "skills": {
+    "advisory-board": {
+      "commands": 15,
+      "mandatory_questions": 3,
+      "questions": 8,
+      "rules": 19,
+      "skill_md_lines": 124
+    },
+    "bizdev-cbo": {
+      "commands": 12,
+      "mandatory_questions": 3,
+      "questions": 7,
+      "rules": 9,
+      "skill_md_lines": 143
+    },
+    "coalition-selling": {
+      "commands": 31,
+      "mandatory_questions": 4,
+      "questions": 13,
+      "rules": 35,
+      "skill_md_lines": 164
+    },
+    "direct-sales": {
+      "commands": 19,
+      "mandatory_questions": 4,
+      "questions": 10,
+      "rules": 15,
+      "skill_md_lines": 130
+    },
+    "funnel-pipeline": {
+      "commands": 20,
+      "mandatory_questions": 3,
+      "questions": 9,
+      "rules": 18,
+      "skill_md_lines": 135
+    },
+    "icp-friction": {
+      "commands": 17,
+      "mandatory_questions": 5,
+      "questions": 11,
+      "rules": 6,
+      "skill_md_lines": 118
+    },
+    "indirect-gtm": {
+      "commands": 30,
+      "mandatory_questions": 3,
+      "questions": 12,
+      "rules": 47,
+      "skill_md_lines": 163
+    },
+    "pricing-pincer": {
+      "commands": 23,
+      "mandatory_questions": 16,
+      "questions": 50,
+      "rules": 0,
+      "skill_md_lines": 165
+    },
+    "proof-of-value": {
+      "commands": 17,
+      "mandatory_questions": 5,
+      "questions": 12,
+      "rules": 14,
+      "skill_md_lines": 127
+    },
+    "sales-call": {
+      "commands": 21,
+      "mandatory_questions": 5,
+      "questions": 13,
+      "rules": 15,
+      "skill_md_lines": 143
+    }
+  },
+  "tests": 678
 }

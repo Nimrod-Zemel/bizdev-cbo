@@ -9,15 +9,15 @@ python3 -B -m unittest discover -s tests -t tests
 claude plugin validate . && claude plugin validate ./bizdev-cbo
 ```
 
-`python3 tools/mutate.py` runs the mutation tests: it changes the arithmetic, the gate and the shared core in one small way at a time and expects a test to notice. It takes a few minutes, and CI runs it once on every push. A change that truly makes no difference is recorded in `tools/mutants_accepted.json` with its reason.
+`python3 tools/mutate.py` runs the mutation tests: it changes every engine and the shared core in one small way at a time and expects a test to notice. It takes several minutes, and CI runs it once on every push. A change that truly makes no difference is recorded in `tools/mutants_accepted.json` with its reason.
 
 ## A new version
 
-The version is written in four places, and a test checks that they agree:
+The version is written in these places, and tests check that they agree:
 
 - `bizdev-cbo/.claude-plugin/plugin.json`
 - `.claude-plugin/marketplace.json`
-- `bizdev-cbo/skills/pricing-pincer/scripts/pincer_engine/__init__.py`
+- the `__init__.py` of every engine, under `bizdev-cbo/skills/<name>/scripts/<package>/`
 - the first entry of `CHANGELOG.md`
 
 ## Commits
@@ -35,5 +35,5 @@ What was required before that, and where each item stands:
 1. Consent to publish the method, the question lists and the guide: the owner states that all consents are in place and that he owns the content (28 November 2026).
 2. The rights-holder line in `LICENSE` reads "Nimrod Zemel".
 3. The lines in `ACKNOWLEDGEMENTS.md` are still to be reviewed by the owner.
-4. One full run with a model, and founders who read a report: not done yet.
+4. One full run with a model, from the routing skill through a route, and founders who read a report: not done yet.
 5. No venture file, hand-off or report of a real venture may enter the history. The example ventures under `tests/` are invented.

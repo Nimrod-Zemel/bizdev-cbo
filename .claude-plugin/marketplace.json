@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Business development skills for early-stage founders.",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
     {
       "name": "bizdev-cbo",
       "source": "./bizdev-cbo",
-      "description": "Business development skills for early-stage founders. First skill: pricing-pincer."
+      "description": "Business development skills for early-stage founders: nine skills and one that routes between them, from the customer profile and the first sales call to pricing, the funnel, distributors and the Advisory Board."
     }
   ]
 }

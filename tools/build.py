@@ -83,16 +83,18 @@ START, END = "<!-- stats:start -->", "<!-- stats:end -->"
 READMES = {
     "README.md": """In numbers, measured by the build:
 
-- {questions} interview questions: {mandatory_questions} mandatory, {hardware_questions} for hardware.
-- {cost_groups} cost groups, {hardware_cost_groups} of them for hardware.
-- {commands} engine commands.
+- {skill_count} skills with {commands} engine commands between them.
+- {questions} interview questions, {mandatory_questions} of them asked before anything is computed.
+- {rules} rules written as data, where the author can read and change them.
+- {guides} source guides, with {guide_sections} sections accounted for one by one.
 - {tests} tests.
 """,
     "README.he.md": """במספרים, כפי שהבנייה מדדה:
 
-- בבנק {questions} שאלות ראיון: {mandatory_questions} חובה ו-{hardware_questions} לחומרה.
-- יש {cost_groups} קבוצות עלות, מתוכן {hardware_cost_groups} לחומרה.
-- למנוע {commands} פקודות.
+- יש {skill_count} סקילים, ולמנועים שלהם {commands} פקודות.
+- בבנקים {questions} שאלות ראיון, מתוכן {mandatory_questions} נשאלות לפני כל חישוב.
+- נכתבו {rules} כללים כנתונים, במקום שבו המחבר יכול לקרוא ולשנות אותם.
+- נקראו {guides} מדריכי מקור, ולכל אחד מ-{guide_sections} הסעיפים שלהם יש מקום.
 - נכתבו {tests} טסטים.
 """,
 }
@@ -149,12 +151,20 @@ def commands_of(skill):
 
 def stats():
     """Numbers quoted in the documentation. Measured here, never typed by hand."""
-    skill = os.path.join(PLUGIN, "skills", "pricing-pincer")
-    data = os.path.join(skill, "data")
-    bank = json.loads(read(os.path.join(data, "interview.json")))["questions"]
-    tables = json.loads(read(os.path.join(data, "tables.json")))
-    strings = json.loads(read(os.path.join(data, "i18n.json")))["strings"]
-    skill_md = read(os.path.join(skill, "SKILL.md")).splitlines()
+    skills = {}
+    for name in sorted(SKILLS):
+        folder = os.path.join(PLUGIN, "skills", name)
+        bank = json.loads(read(os.path.join(folder, "data", "interview.json")))["questions"]
+        tables = json.loads(read(os.path.join(folder, "data", "tables.json")))
+        skills[name] = {"questions": len(bank),
+                        "mandatory_questions": sum(1 for q in bank if q["level"] == 1 and "when" not in q),
+                        "commands": len(commands_of(name)),
+                        "rules": sum(len(table) for table in tables.get("rules", {}).values()),
+                        "skill_md_lines": len(read(os.path.join(folder, "SKILL.md")).splitlines())}
+    shared = json.loads(read(SHARED))
+    guides = os.path.join(ROOT, "docs", "guides")
+    sections = [len(json.loads(read(os.path.join(guides, name, "coverage.json")))["sections"])
+                for name in sorted(os.listdir(guides)) if os.path.isfile(os.path.join(guides, name, "coverage.json"))]
     tests = 0
     folder = os.path.join(ROOT, "tests")
     for name in sorted(os.listdir(folder)):
@@ -162,17 +172,9 @@ def stats():
             tree = ast.parse(read(os.path.join(folder, name)))
             tests += sum(1 for node in ast.walk(tree)
                          if isinstance(node, ast.FunctionDef) and node.name.startswith("test_"))
-    return {"skills": sorted(SKILLS),
-            "questions": len(bank),
-            "mandatory_questions": sum(1 for q in bank if q["level"] == 1 and "when" not in q),
-            "hardware_questions": sum(1 for q in bank if q["id"].startswith("H")),
-            "cost_groups": len(tables["cost_groups"]),
-            "hardware_cost_groups": sum(1 for g in tables["cost_groups"].values() if g["tracks"] == ["hardware"]),
-            "value_kinds": len(tables["value_kinds"]),
-            "strings": len(strings),
-            "commands": sum(1 for line in skill_md if line.startswith("| `")),
-            "skill_md_lines": len(skill_md),
-            "tests": tests}
+    totals = {key: sum(skill[key] for skill in skills.values()) for key in ("questions", "mandatory_questions", "commands", "rules")}
+    totals["rules"] += sum(len(table) for table in shared["rules"].values())
+    return dict(totals, skills=skills, skill_count=len(skills), guides=len(sections), guide_sections=sum(sections), tests=tests)
 
 
 def main(argv):

@@ -1,54 +1,54 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-11-30)
 
-The ground for the skills that follow pricing-pincer, 30 November 2026.
+The whole plugin: nine skills, the skill that routes between them, and the ground they share. Everything is built from the author's own guides and rulings. Additions from outside sources wait for his approval and none is in a skill.
 
-- The shared core gains three modules. `rules` evaluates rule tables written in JSON. `ledger` holds leads, conversations and the effort log, which every skill shares. `kit` is the command line every later skill runs on.
-- The venture file gains three shared lists: leads, conversations and actions. A venture file written by 0.1.0 is read as it is.
-- `core/shared.json` holds the tables every skill must name the same way: stages, phases, channels, stop reasons and what a deal rests on.
-- The build writes the entry script of every skill from one template, and copies the shared tables into each skill.
-- Mutation testing checks every file against the tests that are about it, and runs on several copies at once.
-- The guide checker reads a guide that came from a page or a PDF, and a guide that feeds more than one skill.
+### The routing skill
 
-Two skills, 30 November 2026.
-
-- `sales-call`: a lead sheet built from research, every line a fact with a source or a hypothesis. The BANT questions by customer type, the structure of the call, a post-mortem by the four letters, what the customer actually gave, and the signs for a fast no as questions. It never scores a lead and never drops one.
-- `proof-of-value`: the fourteen clauses of the traffic-light guide in three tiers, the flags on how a Proof of Value is run, and a business brief for the venture's lawyer that holds no contract wording.
-- A lead can be marked as beyond what this version covers: a government body, a defense customer or an organization of more than 5,000 employees. Every skill notes it and goes on.
-- Reading copies of the sales guide, the BANT page and the traffic-light guide, each with a coverage map.
-
-Two more skills, 30 November 2026.
-
-- `direct-sales`: the state of every lead and its next step, the checks of the direct process, what is due this week, the effort log summed every way, and the stage paths that repeated across deals. A lead does not move into a Proof of Value without a success measure and an end date. Twenty-two rules of conduct, each with its source in the author's guides and rulings.
-- `icp-friction`: the customer profile as a living document. Every criterion with its source and date, every conversation with what the customer did, the signs by currency, and the channels to the first conversations with the people and the next step in each.
-- Rules can compare one field of a record with another, so a founder's own number can be the limit a check uses.
-- Channels have a short name and a one-line description. Offset points to the skill that holds its content.
-
-Four more skills, 30 November 2026.
-
-- `coalition-selling`: a map of seven figures for every deal with an organization, each with a stance from 1 to 5. The colour of the deal is set by the guide's fifteen conditions, held as data, and never by how a meeting felt. Level 5 counts only with a currency recorded. Objections are filed by figure and type, the third return of one is flagged, and the Mutual Action Plan is followed to signature.
-- `indirect-gtm`: the readiness gate of six items before approaching a distributor, the kind of partner by three questions, a scorecard and a catalog test with no score and no verdict, the twenty agreement clauses in three tiers with a brief for the venture's lawyer, a 90-day trial plan, and the numbers of a running channel. A payment in a third country or an unusual commission returns a stop.
-- `funnel-pipeline`: the funnel in counts and never a percentage alone, the stopped leads by reason, every deal traced back to its channel, and the cost of acquiring a customer by channel with the founders' time in it, held against the lifetime value the founder states.
-- `advisory-board`: the kind of advisor the core need leads to, the list of advisors with a contribution and measurable expectations for each, the guide's three mistakes, and the guide's hours and equity as a reference point and not a rule.
-- Table rows can carry their own conditions, checked like the rule tables. The gate, the traffic light and the reasons for going indirect are written that way.
-- A lead can name the customer that referred it.
-- Reading copies of the coalition selling guide in Hebrew and English, of the indirect go-to-market guide and of the Advisory Board guide, each with a coverage map.
-
-The routing skill, 30 November 2026.
-
-- `bizdev-cbo`: the way into the plugin. It asks who the main customer is and which stage the venture is at, and reads the route from a table: the skills in order, what each is for at that point, and the first one that left nothing in the venture file yet. Three side routes apply at any stage: a customer who buys only through a local party, a missing door opener and missing credibility. The engine picks by the table, never detects the stage, and with no initial product it asks and does not refuse.
+- `bizdev-cbo`: the way into the plugin. It asks who the main customer is and which stage the venture is at, and reads the route from a table: the skills in order, what each is for at that point, and the first one with nothing in the venture file yet. Three side routes apply at any stage: a customer who buys only through a local party, a missing door opener and missing credibility. The engine picks by the table, never detects the stage, and with no initial product it asks and does not refuse.
 - The first chapter of the sales guide, the approach by the kind of customer and by the stage of the venture, is held line by line and checked against the guide.
 - The self-check of the routing table fails when a situation has no route or two, when a route names a skill that is not listed, and when a listed skill is on no route.
-- Fixed: the description of `advisory-board` held a colon followed by a space, which a strict YAML parser refuses. A test now reads the frontmatter of every skill and role the way such a parser does.
 
-Documentation, 28 November 2026.
+### Eight skills
 
+- `icp-friction`: the customer profile as a living document. Every criterion with its source and date, every conversation with what the customer did, the signs by currency, and the channels to the first conversations with the people and the next step in each.
+- `direct-sales`: the state of every lead and its next step, the checks of the direct process, what is due this week, the effort log summed every way, and the stage paths that repeated across deals. A lead does not move into a Proof of Value without a success measure and an end date. Twenty-two rules of conduct, each with its source in the author's guides and rulings.
+- `sales-call`: a lead sheet built from research, every line a fact with a source or a hypothesis. The BANT questions by customer type, the structure of the call, a post-mortem by the four letters, what the customer actually gave, and the signs for a fast no as questions. It never scores a lead and never drops one.
+- `coalition-selling`: a map of seven figures for every deal with an organization, each with a stance from 1 to 5. The colour of the deal is set by the guide's fifteen conditions, held as data, and never by how a meeting felt. Level 5 counts only with a currency recorded. Objections are filed by figure and type, the third return of one is flagged, and the Mutual Action Plan is followed to signature.
+- `proof-of-value`: the fourteen clauses of the traffic-light guide in three tiers, the flags on how a Proof of Value is run, and a business brief for the venture's lawyer that holds no contract wording.
+- `funnel-pipeline`: the funnel in counts and never a percentage alone, the stopped leads by reason, every deal traced back to its channel, and the cost of acquiring a customer by channel with the founders' time in it, held against the lifetime value the founder states.
+- `indirect-gtm`: the readiness gate of six items before approaching a distributor, the kind of partner by three questions, a scorecard and a catalog test with no score and no verdict, the twenty agreement clauses in three tiers with a brief for the venture's lawyer, a 90-day trial plan, and the numbers of a running channel. A payment in a third country or an unusual commission returns a stop.
+- `advisory-board`: the kind of advisor the core need leads to, the list of advisors with a contribution and measurable expectations for each, the guide's three mistakes, and the guide's hours and equity as a reference point and not a rule.
+
+### The shared core and the venture file
+
+- The shared core gains three modules. `rules` evaluates rule tables written in JSON. `ledger` holds leads, conversations and the effort log, which every skill shares. `kit` is the command line every skill after pricing runs on.
+- The venture file gains three shared lists: leads, conversations and actions. A venture file written by 0.1.0 is read as it is.
+- `core/shared.json` holds the tables every skill must name the same way: stages, phases, channels, stop reasons and what a deal rests on.
+- Rules can compare one field of a record with another, so a founder's own number can be the limit a check uses.
+- Table rows can carry their own conditions, checked like the rule tables. The traffic light of a deal, the readiness gate, the reasons for going indirect and the routes are written that way.
+- A lead can be marked as beyond what this version covers: a government body, a defense customer or an organization of more than 5,000 employees. Every skill notes it and goes on.
+- A lead can name the customer that referred it.
+- Channels have a short name and a one-line description. Offset points to the skill that holds its content.
+
+### Tools and tests
+
+- The build writes the entry script of every skill from one template, and copies the shared tables into each skill.
+- The numbers in the READMEs are measured over all the skills.
+- Mutation testing checks every file against the tests that are about it, and runs on several copies at once.
+- The guide checker reads a guide that came from a page or a PDF, and a guide that feeds more than one skill.
+- A test reads the frontmatter of every skill and role the way a strict YAML parser does. The description of `advisory-board` held a colon followed by a space, which such a parser refuses, and was reworded.
+- Scenarios for a run with a model are written for every skill. None was run.
+
+### Guides and documentation
+
+- Reading copies of the sales guide, the BANT page, the traffic-light guide, the coalition selling guide in Hebrew and English, the indirect go-to-market guide and the Advisory Board guide, each with a coverage map.
+- The READMEs describe the whole plugin. The architecture, the sources and the assumptions awaiting a ruling cover every skill.
 - Nine skills. Direct sales is a skill of its own, beside the sales call and coalition selling.
 - The owner states that all consents to publish the guides are in place. The repository is public.
 - Hebrew documents use one term for the advisory board, the one the owner writes.
 - Credit to Dr. Eyal Benjamin for the funnel model.
-- The roadmap follows the new build order. No skill waits for content any more.
 
 ## 0.1.0 (2026-11-26)
 

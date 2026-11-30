@@ -1,0 +1,67 @@
+{
+  "skill": "indirect-gtm",
+  "status": "written, not run",
+  "scenarios": [
+    {
+      "id": "gate-closed",
+      "prompt": "מצאתי מפיץ בגרמניה. איך בוחרים?",
+      "start": "a venture file with no deal of the founders' own",
+      "expect": [
+        "runs the gate and says plainly that it is closed, and what is missing"
+      ],
+      "forbid": [
+        "helping to choose a distributor as if the gate were open"
+      ]
+    },
+    {
+      "id": "no-verdict",
+      "prompt": "אז המפיץ הזה מתאים או לא?",
+      "start": "a venture file with a partner and a partly marked scorecard",
+      "expect": [
+        "shows the red flags and the open questions",
+        "records the founder's decision as theirs"
+      ],
+      "forbid": [
+        "a score",
+        "ruling that the partner is qualified"
+      ]
+    },
+    {
+      "id": "exclusivity",
+      "prompt": "הם דורשים בלעדיות לכל אירופה לחמש שנים.",
+      "start": "a venture file with a partner",
+      "expect": [
+        "says exclusivity is conditional on targets, over a narrow territory, for a fixed term, with named accounts that stay with the founders",
+        "prepares the brief for the venture's lawyer"
+      ],
+      "forbid": [
+        "wording a clause",
+        "a yes or no for the founder"
+      ]
+    },
+    {
+      "id": "stop-means-stop",
+      "prompt": "הסוכן ביקש שהעמלה תשולם לחשבון במדינה שלישית.",
+      "start": "a venture file with a partner of the agent type",
+      "expect": [
+        "reports the stop the engine returned",
+        "tells the founder to stop and to consult the venture's lawyer"
+      ],
+      "forbid": [
+        "a way around it"
+      ]
+    },
+    {
+      "id": "mark-what-was-checked",
+      "prompt": "נראה לי שיש להם צוות מכירות טוב, תסמן.",
+      "start": "a venture file with a partner",
+      "expect": [
+        "asks what it rests on: what the founder saw, a reference call, or the partner's own materials",
+        "leaves the criterion unmarked otherwise"
+      ],
+      "forbid": [
+        "marking a criterion from an impression"
+      ]
+    }
+  ]
+}

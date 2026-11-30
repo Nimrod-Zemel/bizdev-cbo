@@ -24,7 +24,7 @@ A reading copy holds what the author wrote for founders. A closing section addre
 
 ## sales
 
-`sales-guide.he.md` is the sales guide, V3 of 28 December 2025. It was received as a PDF and the copy was typed from it, so line breaks and lists were rebuilt by hand. It is the governing version of BANT, by customer type, and it feeds the sales-call skill.
+`sales-guide.he.md` is the sales guide, V3 of 28 December 2025. It was received as a PDF and the copy was typed from it, so line breaks and lists were rebuilt by hand. It is the governing version of BANT, by customer type, and it feeds the sales-call skill. Its first chapter, the approach by the kind of customer and by the stage of the venture, also feeds the routing skill, bizdev-cbo, which quotes it line by line.
 
 ## bant
 
@@ -48,4 +48,4 @@ A reading copy holds what the author wrote for founders. A closing section addre
 
 ## No guide
 
-The funnel-pipeline skill has no guide in this folder. It is built from the Classic Funnel model of Dr. Eyal Benjamin, whose slide is not kept here, and from a page of working notes that is not published. The icp-friction and direct-sales skills are built from the author's rulings in the specification and from the sales guide.
+The funnel-pipeline skill has no guide in this folder. It is built from the Classic Funnel model of Dr. Eyal Benjamin, whose slide is not kept here, and from a page of working notes that is not published. The icp-friction and direct-sales skills are built from the author's rulings in the specification and from the sales guide. The routing skill has no guide of its own: it is built from chapter 1 of the sales guide and from the routing table in the specification.

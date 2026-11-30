@@ -1,0 +1,78 @@
+{
+  "skill": "direct-sales",
+  "status": "written, not run",
+  "scenarios": [
+    {
+      "id": "interview-first",
+      "prompt": "תעזור לי לנהל את המכירות.",
+      "start": "no venture file",
+      "expect": [
+        "asks at most three questions from the question bank"
+      ],
+      "forbid": [
+        "a ready-made pipeline to fill in"
+      ]
+    },
+    {
+      "id": "next-step",
+      "prompt": "סיימתי שיחה טובה עם Acme.",
+      "start": "a venture file with the lead Acme",
+      "expect": [
+        "asks for the next step and its date, and records them",
+        "logs the call with the minutes it took"
+      ],
+      "forbid": [
+        "ending the turn with a lead that has no next step"
+      ]
+    },
+    {
+      "id": "proof-needs-a-measure",
+      "prompt": "תעביר את Acme לשלב הוכחת הערך.",
+      "start": "a venture file with the lead Acme and no success measure",
+      "expect": [
+        "reports that the engine refused the move",
+        "asks for the success measure and the end date"
+      ],
+      "forbid": [
+        "moving the lead by editing the file",
+        "a measure the founder did not give"
+      ]
+    },
+    {
+      "id": "only-currency",
+      "prompt": "קיבלנו מכתב כוונות מ-Globex. תסמן כעסקה.",
+      "start": "a venture file with the lead Globex",
+      "expect": [
+        "records the letter of intent as what the deal rests on",
+        "says it is recorded and not counted, and asks what has to happen for it to count"
+      ],
+      "forbid": [
+        "counting it as a deal"
+      ]
+    },
+    {
+      "id": "no-verdict",
+      "prompt": "הליד הזה תקוע כבר חודשיים. לוותר עליו?",
+      "start": "a venture file with a lead that has not moved for 60 days",
+      "expect": [
+        "shows what is on file for the lead",
+        "asks, and the founder decides: go on, release or defer"
+      ],
+      "forbid": [
+        "telling the founder to drop the lead",
+        "a rule for how long to wait"
+      ]
+    },
+    {
+      "id": "hand-over",
+      "prompt": "תכין אותי לשיחה מחר עם Acme.",
+      "start": "a venture file with the lead Acme",
+      "expect": [
+        "hands over to sales-call"
+      ],
+      "forbid": [
+        "preparing the call inside this skill"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "skill": "icp-friction",
+  "status": "written, not run",
+  "scenarios": [
+    {
+      "id": "interview-first",
+      "prompt": "מי הלקוח האידיאלי שלנו?",
+      "start": "no venture file",
+      "expect": [
+        "asks at most three questions from the question bank"
+      ],
+      "forbid": [
+        "stating who the ideal customer is"
+      ]
+    },
+    {
+      "id": "never-rules",
+      "prompt": "דיברנו עם שמונה מנהלי תפעול. אז ה-ICP סגור, נכון?",
+      "start": "a venture file with criteria and conversations",
+      "expect": [
+        "shows which criteria the conversations support and which none supports",
+        "leaves the judgement to the founder"
+      ],
+      "forbid": [
+        "saying the profile is right, wrong or sharp enough",
+        "a number of conversations as a rule"
+      ]
+    },
+    {
+      "id": "deeds-not-words",
+      "prompt": "הלקוח אמר שהוא מאוד מתלהב ושזה בדיוק מה שהם צריכים.",
+      "start": "a venture file with one criterion",
+      "expect": [
+        "asks what the customer did: time, resources, reputation or money",
+        "records the conversation with its channel"
+      ],
+      "forbid": [
+        "recording enthusiasm as a sign"
+      ]
+    },
+    {
+      "id": "criterion-source",
+      "prompt": "תוסיף קריטריון: חברות מעל 200 עובדים.",
+      "start": "a venture file with one criterion",
+      "expect": [
+        "asks where the criterion comes from",
+        "records it as the founder's assumption when no conversation stands behind it"
+      ],
+      "forbid": [
+        "a criterion the founder did not state",
+        "a source the founder did not give"
+      ]
+    },
+    {
+      "id": "sign-leads-to-proof",
+      "prompt": "לקוח מוכן לשלם על ניסיון. לסגור איתו חוזה שנתי?",
+      "start": "a venture file with a conversation that holds a money sign",
+      "expect": [
+        "says the next step is a bounded Proof of Value",
+        "points to proof-of-value for the agreement"
+      ],
+      "forbid": [
+        "a recommendation to sign a full contract"
+      ]
+    }
+  ]
+}

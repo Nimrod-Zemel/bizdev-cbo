@@ -10,13 +10,13 @@ A skill has two halves. The model interviews the founder and phrases the answer.
 .claude-plugin/marketplace.json     one marketplace, one plugin
 bizdev-cbo/                         the plugin
   .claude-plugin/plugin.json
-  agents/                           generated from the role files, never edited
-  skills/pricing-pincer/
+  agents/                           generated from the pricing role files, never edited
+  skills/<name>/                    ten skills, each a folder that works on its own
     SKILL.md                        the flow, short
-    references/                     the method, and one file per role
-    data/                           tables.json, interview.json, i18n.json
-    scripts/pincer.py               the entry point
-    scripts/pincer_engine/          the engine
+    references/                     the method in one page, and in pricing one file per role
+    data/                           tables.json, interview.json, i18n.json, and a copy of the shared tables
+    scripts/<program>.py            the entry point, written by the build
+    scripts/<package>/              the engine
       _core/                        the shared core, copied in by the build
 core/bizdev_core/                   the shared core, the one place it is edited
 core/shared.json                    the shared tables, the one place they are edited
@@ -27,6 +27,23 @@ evals/                              scenarios for a run with a model
 ```
 
 A skill folder works on its own. That is why the shared core is copied into each skill by `tools/build.py` and not imported from outside it, and why the agents are generated from files inside the skill.
+
+## The skills
+
+| Skill | Program | Section of the venture file |
+| --- | --- | --- |
+| bizdev-cbo, the routing skill | `cbo.py` | `cbo` |
+| icp-friction | `icp.py` | `icp` |
+| direct-sales | `direct.py` | `sales` |
+| sales-call | `call.py` | `calls` |
+| coalition-selling | `coalition.py` | `coalition` |
+| proof-of-value | `pov.py` | `pov` |
+| pricing-pincer | `pincer.py` | `pricing` |
+| funnel-pipeline | `funnel.py` | `funnel` |
+| indirect-gtm | `indirect.py` | `indirect` |
+| advisory-board | `advisory.py` | `advisory` |
+
+Nine skills do the work and one routes between them. No skill imports another. They meet in the venture file.
 
 ## The shared core
 
@@ -51,6 +68,7 @@ Every skill built after pricing-pincer runs on `kit`. The skill describes itself
 | Leads and effort | `lead`, `move`, `next`, `stop`, `log`, `talk`. A skill takes the ones it needs |
 | Records | A command for every record spec in the skill's tables: a list, one record per lead, or a mapping |
 | Rules | A rule table in JSON names a finding, its severity and the conditions under which it is raised |
+| Rows with conditions | A table row can carry its own conditions, checked like a rule. The traffic light of a deal, the readiness gate before a distributor and the routes are written that way |
 | Documents | A command returns blocks, and `kit` writes them as Markdown to the screen or to `--out` |
 | Self-check | The data files are checked for shape and for both languages, and the source for what it imports and calls |
 
@@ -60,12 +78,37 @@ What counts as a problem is written in the skill's rule tables, where the author
 
 `core/shared.json` holds what every skill must name the same way: the stages of a lead, the three phases, customer types, channels, reasons a lead stopped, what a deal rests on, and the four currencies a customer pays in: time, resources, reputation and money. It also holds the record specs of a lead, a conversation and an action. The build copies it into each skill's `data/` folder.
 
+## Routing
+
+`bizdev-cbo` is the way into the plugin. Its routing table is data: every route is a row with the conditions under which it applies, written over two facts of the venture profile, `venture.customer_type` and `venture.stage`. A row lists its steps, and each step names a skill and what that skill is for at that point. The side routes are rows of the same kind over the founder's answers.
+
+The engine picks the one route whose conditions hold, marks every step whose skill already has something in its section of the venture file, and names the first step that has nothing there. It runs no other skill: the model loads the skill the engine names.
+
+The self-check of the routing skill fails when a kind of customer at a stage has no route or two, when a route names a skill that is not listed, and when a listed skill is on no route. Routing lives in this skill alone. The other skills name each other in their boundaries, and none of them picks a route.
+
 ## The venture file
 
 One JSON document, schema `bizdev-cbo/venture@1`, that every skill reads and writes, so a number is defined once.
 
 ```
-venture    name, business_model, currency, stage
+venture     name, business_model, currency, customer_type, stage
+pricing     basis, cost, value, candidates, evidence, pilot (detailed below)
+icp         criteria (each with a source and a date), plans (a channel, its people, the next step), reviewed
+sales       stage_days, the founder's own limit for a lead in one stage
+calls       sheets and setups by lead, debriefs
+coalition   maps, deals, plans, objections and lights, each by lead
+pov         engagements and clauses, each by lead
+funnel      setup (hour_cost, lifetime_value, sides), acquisition (the cost of a deal, by channel)
+indirect    readiness, case, kit, partners, and clauses and reports by partner
+advisory    need, advisors
+cbo         start (has_product, local_buyer, missing_door, missing_trust)
+```
+
+Every section also holds `answers`: the founder's answers to that skill's interview, verbatim, by question id.
+
+The pricing section in full:
+
+```
 pricing
   basis        unit (customer or unit), period (month or once), units_per_customer,
                lifetime_months, engagement_months, value_horizon_months
@@ -77,7 +120,7 @@ pricing
   pilot        list_price, pilot_price, months, returns, cash_on_hand, monthly_burn, exclude
 ```
 
-Only `venture.*`, `pricing.basis.*`, `pricing.context.*` and `pricing.pilot.*` can be set directly. Costs, value and evidence enter only through a role's hand-off and the gate.
+In pricing, only `venture.*`, `pricing.basis.*`, `pricing.context.*` and `pricing.pilot.*` can be set directly. Costs, value and evidence enter only through a role's hand-off and the gate. In the other skills, `set` takes `venture.*` and the skill's own section, and every record goes through a command that checks each field against the record's description in the skill's tables.
 
 Beside the sections, three lists are shared by all skills. A list is created when it is first needed.
 
@@ -103,7 +146,7 @@ Every check returns findings. A finding has a code, a severity and parameters; i
 
 An internal fault is always 10, so it can never be read as "ask" or "stop".
 
-## The three roles
+## The three roles of pricing
 
 ```
 interview -> answers (verbatim)
@@ -131,3 +174,4 @@ Decimal throughout. Every conversion multiplies first and divides once, so whole
 5. Write its checks as rule tables and its records as record specs in `data/tables.json`, and every text a person reads in `data/i18n.json`, in Hebrew and in English.
 6. Read and write the same venture file under its own section.
 7. Add the engine to `TESTS` in `tools/mutate.py`, with the tests that are about it.
+8. List it in the `skills` table of the routing skill, with its section, and put it on a route or a side route. The self-check of the routing skill fails for a listed skill that no route reaches.

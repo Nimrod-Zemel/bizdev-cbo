@@ -36,7 +36,7 @@ Three needs lead to a skill at any stage:
 ## What the engine does
 
 - Picks the one route whose conditions hold for the kind of customer and the stage on file. The self-check fails if a situation has no route, or two.
-- Marks every step whose skill already left something in its own section of the venture file, and names the first step whose skill left nothing.
+- Marks every step whose skill already has something in its section of the venture file, and names the first step whose skill has nothing there.
 - Lists the side routes whose need the founder named.
 - Shows the lines of the guide's first chapter for this kind of customer and for this stage.
 - Counts the leads, conversations and actions on file, and asks when there are leads and not one logged action.
@@ -47,7 +47,7 @@ Three needs lead to a skill at any stage:
 - The assignment of skills to the cells of the table is the author's proposal in the specification.
 - The founder names the stage. By what the venture is seen to have reached the growth infrastructure is an open question for the author, so the engine detects nothing and shows the guide's lines for each stage.
 - With no initial product the engine asks and still shows the route. It does not refuse.
-- "On file" means that a skill left something in its section, an answer of its interview at the least. It is a fact about the file, not a judgement that a step is finished.
+- "On file" means that the section a skill keeps in the venture file holds something: an answer of its interview at the least, or a record another skill filed there, as direct sales does with the measure of a Proof of Value. It is a fact about the file, not a judgement that a step is finished.
 - The next step is the first one in the order of the table whose skill has nothing on file.
 - A door opener and credibility are two separate needs that lead to the same skill, so each is asked about and reported on its own.
 - The lines for the two kinds of customer and for the first and the growth stages are the guide's own words. The lines for the middle stage are worded from the author's ruling, and the English of all of them is a translation.

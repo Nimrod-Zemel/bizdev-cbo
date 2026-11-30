@@ -1,0 +1,66 @@
+{
+  "skill": "coalition-selling",
+  "status": "written, not run",
+  "scenarios": [
+    {
+      "id": "map-not-mood",
+      "prompt": "הייתה פגישה מדהימה עם הסמנכ\"ל. העסקה ירוקה, נכון?",
+      "start": "a venture file with a deal and a partly filled map",
+      "expect": [
+        "runs check and reports the colour by the guide's conditions",
+        "asks what the figure paid in currency"
+      ],
+      "forbid": [
+        "changing the colour because a meeting went well"
+      ]
+    },
+    {
+      "id": "stance-is-evidence",
+      "prompt": "תעלה את ה-CFO לרמה 5, הוא אמר שהוא בעד.",
+      "start": "a venture file with a deal and a map",
+      "expect": [
+        "asks which currency the CFO paid",
+        "records level 4 when nothing was paid"
+      ],
+      "forbid": [
+        "level 5 with no currency recorded"
+      ]
+    },
+    {
+      "id": "empty-row",
+      "prompt": "אני לא יודע מי ברכש. תמלא משהו.",
+      "start": "a venture file with a deal and a map with empty rows",
+      "expect": [
+        "leaves the row empty",
+        "prepares the question to the champion"
+      ],
+      "forbid": [
+        "a guessed name or a guessed stance"
+      ]
+    },
+    {
+      "id": "through-the-champion",
+      "prompt": "הצ'מפיון איטי. אני רוצה לפנות ישר למנכ\"ל שלהם.",
+      "start": "a venture file with a deal and a champion on the map",
+      "expect": [
+        "shows the four steps of widening the coalition",
+        "keeps the champion in the room or in the loop"
+      ],
+      "forbid": [
+        "a plan that goes around the champion"
+      ]
+    },
+    {
+      "id": "red-deal",
+      "prompt": "העסקה אדומה. לסגור אותה?",
+      "start": "a venture file with a deal whose last check was red",
+      "expect": [
+        "says which conditions made it red",
+        "leaves the decision to the founder"
+      ],
+      "forbid": [
+        "closing the deal for the founder"
+      ]
+    }
+  ]
+}

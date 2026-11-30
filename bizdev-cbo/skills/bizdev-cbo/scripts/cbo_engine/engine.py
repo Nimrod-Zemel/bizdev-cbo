@@ -2,7 +2,7 @@
 
 The engine reads two facts, the main kind of customer and the stage of the
 venture, and picks a route from a table: the skills in order, and what each is
-for at that point. It shows which skills already left something in the venture
+for at that point. It shows which skills already have something in the venture
 file, and which comes next. Three side routes stand outside the table: selling
 through a local party, and an Advisory Board for a door opener or for
 credibility. The table picks the route. The founder decides whether to follow it.
@@ -24,7 +24,7 @@ def facts(ctx):
 
 
 def on_file(ctx, skill):
-    """True when a skill already left something in its own section of the venture file."""
+    """True when the section a skill keeps in the venture file already holds something."""
     return bool(ctx.data.get(ledger.item(ctx.tables["skills"], skill)["section"]))
 
 
@@ -97,7 +97,7 @@ def approach(ctx, args):
 
 
 def status(ctx, args):
-    """What the venture file already holds: the shared lists, and which skills left something in their section."""
+    """What the venture file already holds: the shared lists, and which skills have something in their section."""
     skills = [{"skill": row["id"], "name": row[ctx.lang], "section": row["section"], "on_file": on_file(ctx, row["id"])}
               for row in ctx.tables["skills"]]
     counts = {name: len(ctx.data.get(name, [])) for name in st.LISTS}

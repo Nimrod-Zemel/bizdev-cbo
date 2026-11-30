@@ -219,7 +219,18 @@ class RouteTest(CboCase):
         self.assertEqual(([step["on_file"] for step in payload["steps"]], payload["next"]), ([True] * 4, None))
         self.assertEqual(codes(payload["findings"]), ["route_covered"])
         self.assertEqual(payload["findings"][0]["severity"], "note")
-        self.assertEqual(self.texts()["route_covered"], 'Every skill on the route "A partnership for building fast" has already left something in the venture file.')
+        self.assertEqual(self.texts()["route_covered"], 'Every step on the route "A partnership for building fast" already has something in the venture file.')
+
+    def test_a_section_another_skill_wrote_to_counts_as_on_file(self):
+        """Direct sales records the measure and the end date of a Proof of Value in the section of that skill."""
+        self.situation("sme", "first")
+        self.start("has_product=yes")
+        lead = self.other("direct-sales", "lead", "--add", "name=Acme", "customer_type=sme", "channel=event", "source=cold")["added"]["id"]
+        self.other("direct-sales", "proof", "--lead", lead, "kpi=Claims closed in a day", "end=2027-01-31")
+        payload = self.ok("route")
+        self.assertEqual([(step["skill"], step["on_file"]) for step in payload["steps"]],
+                         [("icp-friction", False), ("sales-call", False), ("proof-of-value", True), ("pricing-pincer", False)])
+        self.assertEqual([row["skill"] for row in self.view("status")[1]["skills"] if row["on_file"]], ["proof-of-value"])
 
     def test_two_steps_of_one_skill_are_on_file_together(self):
         self.situation("enterprise", "first")
@@ -361,8 +372,8 @@ class StatusTest(CboCase):
         self.assertEqual([(row["skill"], row["on_file"]) for row in payload["skills"]], [(name, False) for name in NINE])
         self.assertEqual(payload["skills"][2], {"skill": "sales-call", "name": "Sales call", "section": "calls", "on_file": False})
         self.assertEqual([(entry["code"], entry["severity"], entry["text"]) for entry in payload["findings"]],
-                         [("nothing_on_file", "note", "No skill has left anything in the venture file yet.")])
-        self.assertEqual(self.texts("status", "he")["nothing_on_file"], "אף סקיל עוד לא השאיר דבר בתיק המיזם.")
+                         [("nothing_on_file", "note", "No skill has anything in the venture file yet.")])
+        self.assertEqual(self.texts("status", "he")["nothing_on_file"], "לאף סקיל עוד אין דבר בתיק המיזם.")
 
     def test_the_answers_of_the_router_itself_are_not_a_skill_on_file(self):
         self.situation("sme", "first")
@@ -387,8 +398,10 @@ class StatusTest(CboCase):
         self.assertEqual((code, payload["counts"]), (1, {"leads": 2, "conversations": 0, "actions": 0}))
         self.assertEqual([(entry["code"], entry["severity"]) for entry in payload["findings"]], [("effort_not_logged", "ask")])
         self.assertEqual(self.texts("status")["effort_not_logged"],
-                         "The file holds 2 leads and not one action in the effort log. Effort is logged from the first action. Which actions "
+                         "Leads on file: 2, and not one action in the effort log. Effort is logged from the first action. Which actions "
                          "were already done, and how long did each take?")
+        self.assertEqual(self.texts("status", "he")["effort_not_logged"],
+                         "לידים בתיק: 2, ואין אף פעולה ביומן המאמץ. המאמץ נרשם מהפעולה הראשונה. אילו פעולות כבר נעשו, וכמה זמן לקחה כל אחת?")
         self.ok("log", "--write", "--add", "date=2026-11-30", "kind=outreach", "lead=L1", "minutes=20")
         code, payload = self.view("status")
         self.assertEqual((code, payload["counts"], payload["findings"]), (0, {"leads": 2, "conversations": 0, "actions": 1}, []))
