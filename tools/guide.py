@@ -5,10 +5,12 @@
                                      section is accounted for, and quoted lists are verbatim
   python3 tools/guide.py --convert   rebuild the Markdown reading copy from the .docx (needs pandoc)
 
-A guide is the source a skill is built from. The .docx is the author's file,
-kept as received. The Markdown beside it is a reading copy generated from it.
-coverage.json says, for every section of the guide, where the skill holds it,
-or why it does not.
+A guide is the source a skill is built from. Where the author's file is a
+.docx it is kept as received, and the Markdown beside it is a reading copy
+generated from it. Where the guide is a page or a PDF, the Markdown reading
+copy is the record, and coverage.json says where it was read. coverage.json
+says, for every section of the guide, where a skill holds it, or why none does.
+One guide may feed several skills.
 """
 
 import json
@@ -91,47 +93,78 @@ def guides():
     return found
 
 
-def _resolve(target, skill_folder, tables, strings, bank, commands):
+class _Skill:
+    """What one skill holds, read once: its folder, tables, strings, questions and commands."""
+
+    def __init__(self, name):
+        self.folder = os.path.join(PLUGIN, "skills", name)
+        data = os.path.join(self.folder, "data")
+        self.tables = json.loads(read(os.path.join(data, "tables.json")))
+        shared = os.path.join(data, "shared.json")
+        self.shared = json.loads(read(shared)) if os.path.isfile(shared) else {}
+        self.strings = json.loads(read(os.path.join(data, "i18n.json")))["strings"]
+        self.bank = {question["id"] for question in json.loads(read(os.path.join(data, "interview.json")))["questions"]}
+        text = read(os.path.join(self.folder, "SKILL.md"))
+        self.commands = {line.split("|")[1].strip().strip("`") for line in text.split("\n") if line.startswith("| `")}
+
+
+def _walk(node, dotted):
+    for key in dotted.split("."):
+        if not isinstance(node, dict) or key not in node:
+            return None
+        node = node[key]
+    return node
+
+
+def _resolve(target, skill):
     kind, _, name = target.partition(":")
     if kind == "file":
-        return os.path.isfile(os.path.join(skill_folder, name))
+        return os.path.isfile(os.path.join(skill.folder, name))
     if kind == "table":
-        node = tables
-        for key in name.split("."):
-            if not isinstance(node, dict) or key not in node:
-                return False
-            node = node[key]
-        return True
+        return _walk(skill.tables, name) is not None
+    if kind == "shared":
+        return _walk(skill.shared, name) is not None
     if kind == "string":
-        return name in strings
+        return name in skill.strings
     if kind == "question":
-        return name in bank
+        return name in skill.bank
     if kind == "command":
-        return name in commands
+        return name in skill.commands
     return False
 
 
-def _commands(skill_folder):
-    text = read(os.path.join(skill_folder, "SKILL.md"))
-    return {line.split("|")[1].strip().strip("`") for line in text.split("\n") if line.startswith("| `")}
+def _rows(node):
+    """The rows of a table: a list as it is, the values of a mapping, and lists inside a mapping joined."""
+    if isinstance(node, list):
+        return node
+    rows = []
+    for value in node.values():
+        rows += value if isinstance(value, list) else [value]
+    return rows
 
 
 def check(folder):
     """Problems with one guide folder, as sentences. An empty list means sound."""
     problems = []
     coverage = json.loads(read(os.path.join(folder, "coverage.json")))
-    source = os.path.join(folder, coverage["source"])
     copy = read(os.path.join(folder, coverage["reading_copy"]))
-    flat = normalize(copy)
-    for paragraph in docx_paragraphs(source):
-        if normalize(paragraph) not in flat:
-            problems.append("the reading copy lacks a paragraph of the source: %s" % paragraph[:60])
-    skill_folder = os.path.join(PLUGIN, "skills", coverage["skill"])
-    data = os.path.join(skill_folder, "data")
-    tables = json.loads(read(os.path.join(data, "tables.json")))
-    strings = json.loads(read(os.path.join(data, "i18n.json")))["strings"]
-    bank = {question["id"] for question in json.loads(read(os.path.join(data, "interview.json")))["questions"]}
-    commands = _commands(skill_folder)
+    flat = {"main": normalize(copy)}
+    for name, leaf in coverage.get("copies", {}).items():
+        flat[name] = normalize(read(os.path.join(folder, leaf)))
+    if coverage.get("source"):
+        for paragraph in docx_paragraphs(os.path.join(folder, coverage["source"])):
+            if normalize(paragraph) not in flat["main"]:
+                problems.append("the reading copy lacks a paragraph of the source: %s" % paragraph[:60])
+    elif not coverage.get("origin"):
+        problems.append("the guide has no source file and does not say where it was read")
+    skills = {}
+
+    def skill_of(entry):
+        name = entry.get("skill") or coverage["skill"]
+        if name not in skills:
+            skills[name] = _Skill(name)
+        return skills[name]
+
     listed = [section["heading"] for section in coverage["sections"]]
     actual = headings(copy)
     for heading in actual:
@@ -147,16 +180,20 @@ def check(folder):
         if section.get("status") == "out_of_scope" and not section.get("note"):
             problems.append("section is left out without a reason: %s" % section["heading"])
         for target in section.get("where", []):
-            if not _resolve(target, skill_folder, tables, strings, bank, commands):
+            if not _resolve(target, skill_of(section)):
                 problems.append("coverage points at something that does not exist: %s" % target)
     for entry in coverage.get("verbatim", []):
-        node = tables
-        for key in entry["table"].split("."):
-            node = node[key]
-        items = node if isinstance(node, list) else list(node.values())
-        for item in items:
+        node = _walk(skill_of(entry).tables, entry["table"])
+        if node is None:
+            problems.append("a verbatim list points at a table that does not exist: %s" % entry["table"])
+            continue
+        text = flat.get(entry.get("copy", "main"))
+        if text is None:
+            problems.append("a verbatim list names a copy the guide does not have: %s" % entry["copy"])
+            continue
+        for item in _rows(node):
             for field in entry["fields"]:
-                if normalize(item[field]) not in flat:
+                if normalize(item[field]) not in text:
                     problems.append("not verbatim from the guide: %s.%s: %s"
                                     % (entry["table"], field, item[field][:50]))
     return problems
@@ -178,7 +215,8 @@ def convert(folder):
 def main(argv):
     if "--convert" in argv:
         for folder in guides():
-            print("wrote " + os.path.relpath(convert(folder), ROOT))
+            if json.loads(read(os.path.join(folder, "coverage.json"))).get("source"):
+                print("wrote " + os.path.relpath(convert(folder), ROOT))
         return 0
     problems = []
     for folder in guides():

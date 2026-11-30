@@ -81,6 +81,52 @@ class StateTest(unittest.TestCase):
             self.assertFalse(state.is_date(bad))
 
 
+class SharedListsTest(unittest.TestCase):
+    def test_a_skill_keeps_its_own_section(self):
+        data = state.new_state()
+        own = state.section(data, "calls")
+        own["answers"] = {}
+        self.assertIs(state.section(data, "calls"), own)
+        data["broken"] = []
+        with self.assertRaises(state.StateError):
+            state.section(data, "broken")
+
+    def test_the_three_shared_lists(self):
+        data = state.new_state()
+        self.assertEqual(state.LISTS, ("leads", "conversations", "actions"))
+        leads = state.records(data, "leads")
+        leads.append({"id": "L1"})
+        self.assertIs(state.records(data, "leads"), leads)
+        with self.assertRaises(state.StateError):
+            state.records(data, "notes")
+        data["actions"] = {}
+        with self.assertRaises(state.StateError):
+            state.records(data, "actions")
+
+    def test_a_file_whose_shared_list_is_not_a_list_is_refused(self):
+        for name in state.LISTS:
+            with self.assertRaises(state.StateError):
+                state.loads('{"schema": "bizdev-cbo/venture@1", "%s": {}}' % name)
+        loaded = state.loads('{"schema": "bizdev-cbo/venture@1", "leads": [{"id": "L1"}]}')
+        self.assertEqual(loaded["leads"], [{"id": "L1"}])
+        self.assertNotIn("actions", loaded, "a list is created when it is first needed, not on reading")
+
+    def test_the_next_id_is_above_every_id_in_use(self):
+        self.assertEqual(state.next_id([], "L"), "L1")
+        self.assertEqual(state.next_id([{"id": "L1"}, {"id": "L7"}, {"id": "L3"}], "L"), "L8")
+        self.assertEqual(state.next_id([{"id": "L7"}, {"id": "N2"}], "N"), "N3", "another list's ids do not count")
+        self.assertEqual(state.next_id([{"id": "Nx"}, {"id": "N"}, {"name": "no id"}, {"id": 4}], "N"), "N1")
+        self.assertEqual(state.next_id([{"id": "AB12"}], "AB"), "AB13")
+
+    def test_days_between_two_dates(self):
+        self.assertEqual(state.days_between("2026-11-21", "2026-12-01"), 10)
+        self.assertEqual(state.days_between("2026-12-01", "2026-12-01"), 0)
+        self.assertEqual(state.days_between("2026-12-01", "2026-11-30"), -1)
+        self.assertIsNone(state.days_between("2026-11-21", "soon"))
+        self.assertIsNone(state.days_between("soon", "2026-12-01"))
+        self.assertIsNone(state.days_between(None, None))
+
+
 class InterviewTest(unittest.TestCase):
     BANK = [
         {"id": "A", "level": 1},

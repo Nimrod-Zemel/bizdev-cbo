@@ -44,7 +44,7 @@ In numbers, measured by the build:
 - 50 interview questions: 16 mandatory, 13 for hardware.
 - 16 cost groups, 10 of them for hardware.
 - 23 engine commands.
-- 248 tests.
+- 358 tests.
 <!-- stats:end -->
 
 ## Install

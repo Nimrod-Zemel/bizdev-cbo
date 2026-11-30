@@ -1,7 +1,9 @@
 """The venture file: one JSON document every bizdev-cbo skill reads and writes.
 
 One definition per number. A skill runs without a file too; with one, it skips
-what is already known. Nothing here writes to disk unless save() is called.
+what is already known. Every skill keeps its own section, and all of them share
+three lists: leads, conversations and actions. Nothing here writes to disk
+unless save() is called.
 """
 
 import datetime
@@ -11,6 +13,7 @@ import re
 from decimal import Decimal
 
 SCHEMA = "bizdev-cbo/venture@1"
+LISTS = ("leads", "conversations", "actions")
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
@@ -34,6 +37,9 @@ def loads(text):
     for section in ("venture", "pricing"):
         if not isinstance(data.setdefault(section, {}), dict):
             raise StateError("%r must be an object" % section)
+    for name in LISTS:
+        if name in data and not isinstance(data[name], list):
+            raise StateError("%r must be a list" % name)
     return data
 
 
@@ -86,8 +92,43 @@ def put(data, dotted, value):
     return data
 
 
+def section(data, name):
+    """A skill's own part of the venture file, created when it is first needed."""
+    node = data.setdefault(name, {})
+    if not isinstance(node, dict):
+        raise StateError("%r must be an object" % name)
+    return node
+
+
+def records(data, name):
+    """One of the shared lists (leads, conversations, actions), created when first needed."""
+    if name not in LISTS:
+        raise StateError("%r is not a shared list" % name)
+    rows = data.setdefault(name, [])
+    if not isinstance(rows, list):
+        raise StateError("%r must be a list" % name)
+    return rows
+
+
+def next_id(rows, prefix):
+    """The next free id in a list of records: the prefix and a number above every one in use."""
+    highest = 0
+    for row in rows:
+        tail = str(row.get("id", ""))[len(prefix):]
+        if str(row.get("id", "")).startswith(prefix) and tail.isdigit():
+            highest = max(highest, int(tail))
+    return "%s%d" % (prefix, highest + 1)
+
+
 def today():
     return datetime.date.today().isoformat()
+
+
+def days_between(earlier, later):
+    """Whole days from one YYYY-MM-DD date to another. None when either is not a date."""
+    if not is_date(earlier) or not is_date(later):
+        return None
+    return (datetime.date.fromisoformat(later) - datetime.date.fromisoformat(earlier)).days
 
 
 def is_date(text):

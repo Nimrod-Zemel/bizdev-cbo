@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "phases": [
+    {"id": "pre", "he": "קדם מכירה", "en": "Before the sale"},
+    {"id": "sale", "he": "מכירה", "en": "The sale"},
+    {"id": "post", "he": "אחרי המכירה", "en": "After the sale"}
+  ],
+  "stages": [
+    {"id": "listed", "phase": "pre", "he": "ליד ברשימה", "en": "Lead on the list",
+     "enter_he": "הליד נכנס לרשימת היעד.", "enter_en": "The lead is on the target list."},
+    {"id": "contacted", "phase": "pre", "he": "פנייה נשלחה", "en": "Approach sent",
+     "enter_he": "נשלחה פנייה ראשונה.", "enter_en": "A first approach was sent."},
+    {"id": "replied", "phase": "pre", "he": "תגובה", "en": "Reply",
+     "enter_he": "הליד ענה לפנייה.", "enter_en": "The lead answered the approach."},
+    {"id": "talked", "phase": "sale", "he": "שיחה התקיימה", "en": "Conversation held",
+     "enter_he": "התקיימה שיחה ראשונה עם הליד.", "enter_en": "A first conversation with the lead took place."},
+    {"id": "qualified", "phase": "sale", "he": "ליד מאופיין", "en": "Qualified lead",
+     "enter_he": "יש על הליד מספיק מידע, והוא תואם את פרופיל הלקוח.", "enter_en": "There is enough information on the lead, and it fits the customer profile."},
+    {"id": "pov", "phase": "sale", "he": "הוכחת ערך", "en": "Proof of Value",
+     "enter_he": "סוכמה הוכחת ערך: היקף, מדד הצלחה ותאריך סיום.", "enter_en": "A Proof of Value was agreed: scope, a success measure and an end date."},
+    {"id": "deal", "phase": "sale", "he": "עסקה", "en": "Deal",
+     "enter_he": "הלקוח חתם או שילם.", "enter_en": "The customer signed or paid."},
+    {"id": "onboarded", "phase": "post", "he": "הטמעה", "en": "Onboarded",
+     "enter_he": "הלקוח משתמש במוצר.", "enter_en": "The customer is using the product."}
+  ],
+  "venture_stages": [
+    {"id": "first", "he": "לקוחות ראשוניים, Design Partner", "en": "First customers, design partner"},
+    {"id": "infra", "he": "תשתית לצמיחה, Cookie Cutter", "en": "Growth infrastructure, cookie cutter"},
+    {"id": "growth", "he": "צמיחה", "en": "Growth"}
+  ],
+  "choices": {"venture.customer_type": "customer_types", "venture.stage": "venture_stages"},
+  "strings": {
+    "finding.doctor_failed": {"he": "הבדיקה העצמית נכשלה: {detail}", "en": "The self-check failed: {detail}"}
+  },
+  "customer_types": [
+    {"id": "sme", "he": "לקוח קטן, SMB", "en": "Small customer, SMB"},
+    {"id": "enterprise", "he": "לקוח גדול, Enterprise", "en": "Large customer, enterprise"}
+  ],
+  "sources": [
+    {"id": "warm", "he": "קשר חם", "en": "Warm contact"},
+    {"id": "cold", "he": "פנייה קרה", "en": "Cold approach"}
+  ],
+  "channels": [
+    {"id": "founders_network", "he": "רשת הקשרים הפרטית של המייסדים", "en": "The founders' own network"},
+    {"id": "warm_contacts", "he": "חיבורים חמים: חברים, משפחה, קולגות לשעבר וקשרים מעולם הבעיה והשוק", "en": "Warm contacts: friends, family, former colleagues and contacts from the problem space and the market"},
+    {"id": "validation_contacts", "he": "אנשי הקשר של שלב הוולידציה ומחקר השוק", "en": "Contacts from the validation and market research stage"},
+    {"id": "advisory_board", "he": "בורד היועצים", "en": "The Advisory Board"},
+    {"id": "program", "he": "אקסלרטורים ותוכניות חדשנות", "en": "Accelerators and innovation programs"},
+    {"id": "attache", "he": "נספחים כלכליים", "en": "Economic attachés"},
+    {"id": "community_abroad", "he": "קהילות יהודיות בחו\"ל", "en": "Jewish communities abroad"},
+    {"id": "event", "he": "אירועים ומפגשים שהלקוחות העתידיים נמצאים בהם", "en": "Events and meetups where the future customers are"},
+    {"id": "direct_approach", "he": "פנייה ישירה בטון של התייעצות ולא של מכירה", "en": "A direct approach in the tone of asking for advice, not of selling"},
+    {"id": "offset", "he": "רכש גומלין", "en": "Offset, industrial cooperation"},
+    {"id": "partner", "he": "שותף ערוץ: מפיץ, סוכן או אינטגרטור", "en": "A channel partner: distributor, agent or integrator"},
+    {"id": "inbound", "he": "פנייה נכנסת", "en": "Inbound"},
+    {"id": "other", "he": "ערוץ אחר", "en": "Another channel"}
+  ],
+  "stop_kinds": [
+    {"id": "released", "he": "שוחרר", "en": "Released"},
+    {"id": "deferred", "he": "נדחה", "en": "Deferred"}
+  ],
+  "stop_reasons": [
+    {"id": "product", "he": "מוצר", "en": "Product"},
+    {"id": "process", "he": "תהליך", "en": "Process"},
+    {"id": "timing", "he": "תזמון", "en": "Timing"},
+    {"id": "budget", "he": "תקציב", "en": "Budget"}
+  ],
+  "deal_bases": [
+    {"id": "signed", "counts": true, "he": "חוזה חתום", "en": "A signed contract"},
+    {"id": "paid", "counts": true, "he": "תשלום שהתקבל", "en": "A payment received"},
+    {"id": "loi", "counts": false, "he": "מכתב כוונות", "en": "A letter of intent"},
+    {"id": "verbal", "counts": false, "he": "הבטחה בעל פה", "en": "A verbal promise"}
+  ],
+  "currencies": [
+    {"id": "time", "he": "זמן", "en": "Time",
+     "example_he": "פגישה שנייה, עם עוד אנשים מהארגון.", "example_en": "A second meeting, with more people from the organization."},
+    {"id": "resources", "he": "משאבים", "en": "Resources",
+     "example_he": "איש צוות שמוקצה להוכחת הערך, או גישה לדאטה.", "example_en": "A team member assigned to the Proof of Value, or access to data."},
+    {"id": "reputation", "he": "מוניטין", "en": "Reputation",
+     "example_he": "היכרות עם מנהל או עם עמית, או הסכמה לשמש רפרנס.", "example_en": "An introduction to a manager or a peer, or agreeing to serve as a reference."},
+    {"id": "money", "he": "כסף", "en": "Money",
+     "example_he": "תשלום על הוכחת הערך, מכתב כוונות, או שורת תקציב.", "example_en": "Payment for the Proof of Value, a letter of intent, or a budget line."}
+  ],
+  "action_kinds": [
+    {"id": "research", "he": "מחקר על הליד", "en": "Lead research"},
+    {"id": "outreach", "he": "פנייה", "en": "Outreach"},
+    {"id": "prep", "he": "הכנה לשיחה", "en": "Call preparation"},
+    {"id": "call", "he": "שיחה או פגישה", "en": "Call or meeting"},
+    {"id": "followup", "he": "מעקב וסיכום", "en": "Follow-up and summary"},
+    {"id": "proposal", "he": "הצעה והסכם", "en": "Proposal and agreement"},
+    {"id": "pov", "he": "הוכחת ערך", "en": "Proof of Value"},
+    {"id": "onboarding", "he": "הטמעה", "en": "Onboarding"},
+    {"id": "other", "he": "פעולה אחרת", "en": "Another action"}
+  ],
+  "records": {
+    "lead": {"shape": "list", "path": "leads", "prefix": "L", "fields": {
+      "name": {"required": true},
+      "customer_type": {"choice": "customer_types", "required": true},
+      "channel": {"choice": "channels", "required": true},
+      "source": {"choice": "sources", "required": true},
+      "segment": {},
+      "contact": {},
+      "note": {}
+    }},
+    "conversation": {"shape": "list", "path": "conversations", "prefix": "C", "stdin": "said", "fields": {
+      "lead": {"ref": "leads"},
+      "date": {"date": true, "required": true},
+      "with": {"required": true},
+      "channel": {"choice": "channels"},
+      "source": {"choice": "sources"},
+      "said": {},
+      "did": {},
+      "signs": {"choices": "currencies"},
+      "supports": {"list": true},
+      "minutes": {"number": true}
+    }},
+    "action": {"shape": "list", "path": "actions", "prefix": "A", "stdin": "note", "fields": {
+      "date": {"date": true, "required": true},
+      "kind": {"choice": "action_kinds", "required": true},
+      "lead": {"ref": "leads"},
+      "phase": {"choice": "phases"},
+      "who": {},
+      "minutes": {"number": true},
+      "cost": {"number": true},
+      "note": {}
+    }}
+  }
+}

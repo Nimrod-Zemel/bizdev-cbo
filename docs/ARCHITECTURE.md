@@ -19,6 +19,7 @@ bizdev-cbo/                         the plugin
     scripts/pincer_engine/          the engine
       _core/                        the shared core, copied in by the build
 core/bizdev_core/                   the shared core, the one place it is edited
+core/shared.json                    the shared tables, the one place they are edited
 tools/                              build.py, guide.py, mutate.py
 tests/                              the suite and example ventures
 docs/                               this file, assumptions, specification, guides
@@ -36,6 +37,28 @@ A skill folder works on its own. That is why the shared core is copied into each
 | `interview` | Which questions to ask next: mandatory first, a few a round, conditions |
 | `text` | Findings (note, ask, stop), exit codes and the string table |
 | `provenance` | Whether a number was stated by the founder as such |
+| `rules` | Rules as data: conditions over a record, and the findings they raise |
+| `ledger` | Leads, conversations, the effort log, and records described by a table |
+| `kit` | The command line every later skill shares |
+
+## The shared command line
+
+Every skill built after pricing-pincer runs on `kit`. The skill describes itself: its name, its section in the venture file, the tables it lists and the commands it adds. What the skills have in common is written once.
+
+| Part | What `kit` does |
+| --- | --- |
+| Frame | `init`, `interview`, `answer`, `set`, `doctor`, exit codes, `--write`, `--out`, `--lang`, `--today` |
+| Leads and effort | `lead`, `move`, `next`, `stop`, `log`, `talk`. A skill takes the ones it needs |
+| Records | A command for every record spec in the skill's tables: a list, one record per lead, or a mapping |
+| Rules | A rule table in JSON names a finding, its severity and the conditions under which it is raised |
+| Documents | A command returns blocks, and `kit` writes them as Markdown to the screen or to `--out` |
+| Self-check | The data files are checked for shape and for both languages, and the source for what it imports and calls |
+
+What counts as a problem is written in the skill's rule tables, where the author can read it and change it. The code only works out the facts the rules ask about, such as how many days a lead has been in its stage.
+
+## The shared tables
+
+`core/shared.json` holds what every skill must name the same way: the stages of a lead, the three phases, customer types, channels, reasons a lead stopped, what a deal rests on, and the four currencies a customer pays in: time, resources, reputation and money. It also holds the record specs of a lead, a conversation and an action. The build copies it into each skill's `data/` folder.
 
 ## The venture file
 
@@ -55,6 +78,17 @@ pricing
 ```
 
 Only `venture.*`, `pricing.basis.*`, `pricing.context.*` and `pricing.pilot.*` can be set directly. Costs, value and evidence enter only through a role's hand-off and the gate.
+
+Beside the sections, three lists are shared by all skills. A list is created when it is first needed.
+
+```
+leads          id, name, customer_type, channel, source, stage, history of stages with dates,
+               next_step (text, due), stopped (kind, reason, at_stage, revisit), deal_basis
+conversations  id, lead, date, with, channel, source, said, did, signs, supports, minutes
+actions        id, date, kind, lead, stage and phase at that moment, who, minutes, cost, note
+```
+
+A lead is entered once and every skill sees it. A deal counts only when it rests on a signature or a payment. A letter of intent or a verbal promise is recorded and not counted.
 
 ## Findings and exit codes
 
@@ -90,8 +124,10 @@ Decimal throughout. Every conversion multiplies first and divides once, so whole
 
 ## Adding a skill
 
-1. Create `bizdev-cbo/skills/<name>/` with `SKILL.md`, `data/`, `references/` and `scripts/<name>_engine/`.
-2. Add it to `SKILLS` in `tools/build.py`, and its roles to `ROLES` if it has any.
-3. Put its guide under `docs/guides/<name>/` with a `coverage.json`.
+1. Create `bizdev-cbo/skills/<name>/` with `SKILL.md`, `data/`, `references/` and `scripts/<package>/engine.py`. The engine builds a `kit.Skill` and its `main` hands the arguments to `kit.main`.
+2. Add it to `SKILLS` and `PROGRAMS` in `tools/build.py`, and its roles to `ROLES` if it has any. The build writes the entry script, the core and the shared tables into the skill.
+3. Put its guide under `docs/guides/` with a `coverage.json`. One guide may feed several skills.
 4. Write its questions in `data/interview.json`. Every skill interviews first.
-5. Read and write the same venture file under its own section.
+5. Write its checks as rule tables and its records as record specs in `data/tables.json`, and every text a person reads in `data/i18n.json`, in Hebrew and in English.
+6. Read and write the same venture file under its own section.
+7. Add the engine to `TESTS` in `tools/mutate.py`, with the tests that are about it.

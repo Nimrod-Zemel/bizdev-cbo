@@ -37,12 +37,16 @@ jobs:
         run: python tools/guide.py --check
       - name: Tests
         run: python -B -m unittest discover -s tests -t tests
-      - name: Self-check
-        run: python -I -B bizdev-cbo/skills/pricing-pincer/scripts/pincer.py doctor
+      - name: Self-check of every skill
+        shell: bash
+        run: |
+          for script in bizdev-cbo/skills/*/scripts/*.py; do
+            python -I -B "$script" doctor > /dev/null || { echo "self-check failed: $script"; exit 1; }
+          done
 
   mutation:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
