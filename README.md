@@ -11,7 +11,7 @@ One plugin holds nine skills, a tenth that routes between them, and one venture 
 | Skill | What it does | Built from |
 | --- | --- | --- |
 | [bizdev-cbo](bizdev-cbo/skills/bizdev-cbo/SKILL.md) | The way in. Asks who the main customer is and which stage the venture is at, reads the route from a table and names the skill that comes next | Chapter 1 of the sales guide and the author's routing table |
-| [icp-friction](bizdev-cbo/skills/icp-friction/SKILL.md) | The ideal customer profile as a living document: criteria with a source and a date, conversations, the signs a customer gives, and the channels to the first conversations | The author's conversations and notes |
+| [icp-friction](bizdev-cbo/skills/icp-friction/SKILL.md) | The ideal customer profile as a living document: criteria with a source and a date, conversations, the signs a customer gives, and the channels to the first conversations | The author's conversations guide |
 | [direct-sales](bizdev-cbo/skills/direct-sales/SKILL.md) | The state of every lead and its next step, the checks of the direct process, what is due this week, and the effort log | The author's rulings and four of his guides |
 | [sales-call](bizdev-cbo/skills/sales-call/SKILL.md) | A lead sheet from research, the BANT questions by customer type, the layout of the call, and a post-mortem with the signs for a fast no as questions | The sales guide and the BANT page |
 | [coalition-selling](bizdev-cbo/skills/coalition-selling/SKILL.md) | The map of seven figures behind a deal with an organization, the colour of the deal by fifteen conditions, the objections, and the plan to signature | The coalition selling guide |
