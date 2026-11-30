@@ -34,5 +34,6 @@ Additions from outside sources are not in any skill. Each waits for the author's
 
 ## Repository
 
+- An entry in the marketplace for every skill, so that one skill installs on its own. Today the marketplace installs the whole plugin, and a single skill is taken by copying its folder.
 - An icon, for a submission to a plugin directory.
 - Windows in CI.
