@@ -7,11 +7,13 @@
   "questions": 50,
   "skill_md_lines": 165,
   "skills": [
+    "direct-sales",
+    "icp-friction",
     "pricing-pincer",
     "proof-of-value",
     "sales-call"
   ],
   "strings": 172,
-  "tests": 440,
+  "tests": 499,
   "value_kinds": 4
 }

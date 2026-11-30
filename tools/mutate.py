@@ -58,6 +58,8 @@ TESTS = {
     os.path.join(CORE, "kit.py"): (["test_kit"], []),
     os.path.join(engine_of("sales-call"), "engine.py"): (["test_call"], []),
     os.path.join(engine_of("proof-of-value"), "engine.py"): (["test_pov"], []),
+    os.path.join(engine_of("direct-sales"), "engine.py"): (["test_direct"], []),
+    os.path.join(engine_of("icp-friction"), "engine.py"): (["test_icp"], []),
 }
 TARGETS = list(TESTS)
 

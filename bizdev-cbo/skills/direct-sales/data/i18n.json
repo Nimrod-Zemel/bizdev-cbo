@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "strings": {
+    "finding.lead_no_next": {"he": "לליד {name} אין צעד הבא עם תאריך. מה הצעד הבא, ומתי?", "en": "The lead {name} has no next step with a date. What is the next step, and when?"},
+    "finding.lead_overdue": {"he": "הצעד הבא מול {name} היה אמור לקרות ב-{due}: {step}. האם הוא קרה?", "en": "The next step with {name} was due on {due}: {step}. Did it happen?"},
+    "finding.lead_stuck": {"he": "הליד {name} נמצא {days} ימים בשלב \"{stage}\", יותר מ-{limit} הימים שקבעתם. ממשיכים, משחררים או דוחים?", "en": "The lead {name} has been {days} days at the stage \"{stage}\", more than the {limit} days you set. Go on, release or defer?"},
+    "finding.pitch_before_discovery": {"he": "מול {name} נרשמה הצגת פתרון לפני שיחת גילוי. זה קורה כשהלקוח מבקש לראות את הפתרון קודם. שווה לוודא שהכאב שלו נשמע.", "en": "With {name} a solution pitch was logged before a discovery call. That happens when the customer asks to see the solution first. It is worth making sure their pain was heard."},
+    "finding.pov_without_measure": {"he": "הליד {name} בהוכחת ערך בלי מדד הצלחה. מה המדד שסוכם עם הלקוח?", "en": "The lead {name} is in a Proof of Value with no success measure. What is the measure agreed with the customer?"},
+    "finding.pov_without_end": {"he": "הליד {name} בהוכחת ערך בלי תאריך סיום. מתי היא נגמרת?", "en": "The lead {name} is in a Proof of Value with no end date. When does it end?"},
+    "finding.pov_without_consideration": {"he": "הליד {name} בהוכחת ערך בלי תמורה רשומה. מה התמורה: תשלום, מחיר סמלי או חינם?", "en": "The lead {name} is in a Proof of Value with no consideration recorded. What is it: payment, a symbolic price or free?"},
+    "finding.free_no_return": {"he": "הוכחת הערך מול {name} בחינם או במחיר סמלי, ולא נרשם מה המיזם מקבל בתמורה. זה התנאי הראשון מהשלושה.", "en": "The Proof of Value with {name} is free or at a symbolic price, and nothing is recorded as coming back to the venture. That is the first of the three conditions."},
+    "finding.free_not_recorded": {"he": "הוכחת הערך מול {name} בחינם או במחיר סמלי, וההנחה לא רשומה מול מחירון. את זה ואת התנאי השלישי, שהקופה מחזיקה, בודקים בסקיל pricing-pincer, בפקודה pilot.", "en": "The Proof of Value with {name} is free or at a symbolic price, and the discount is not recorded against a list price. That, and the third condition, that the cash carries it, are checked by the pricing-pincer skill, in its pilot command."},
+    "finding.deal_without_basis": {"he": "הליד {name} רשום כעסקה. על מה היא נשענת: חוזה חתום, תשלום, מכתב כוונות או הבטחה בעל פה?", "en": "The lead {name} is recorded as a deal. What does it rest on: a signed contract, a payment, a letter of intent or a verbal promise?"},
+    "finding.deal_not_counted": {"he": "הליד {name} רשום כעסקה, והיא נשענת על: {basis}. זו עוד לא עסקה. מה צריך לקרות כדי שייחתם חוזה או יתקבל תשלום?", "en": "The lead {name} is recorded as a deal, and it rests on: {basis}. That is not a deal yet. What has to happen for a contract to be signed or a payment to arrive?"},
+    "finding.no_stage_limit": {"he": "כמה ימים ליד יכול להישאר באותו שלב לפני שעוצרים לבדוק אותו? בלי המספר הזה הקוד לא מזכיר על לידים שנתקעו.", "en": "How many days may a lead stay in the same stage before you stop to check on it? Without that number the code does not remind you of leads that got stuck."},
+    "finding.one_customer": {"he": "הצינור נשען כרגע על ליד אחד בשלב המכירה: {name}.", "en": "The pipeline rests at the moment on one lead in the sale: {name}."},
+    "finding.actions_without_effort": {"he": "פעולות שנרשמו בלי משך: {count}. כמה זמן לקחה כל אחת?", "en": "Actions logged with no duration: {count}. How long did each take?"},
+    "finding.pov_needs_measure_and_end": {"he": "הליד {name} לא עובר להוכחת ערך בלי מדד הצלחה ותאריך סיום. רשמו אותם קודם, בפקודה proof.", "en": "The lead {name} does not move to a Proof of Value without a success measure and an end date. Record them first, with the proof command."},
+    "finding.path_repeats": {"he": "הרצף הזה חזר ב-{deals} עסקאות: {path}. האם הוא קבוע מספיק כדי לתעד אותו כתהליך?", "en": "This path repeated in {deals} deals: {path}. Is it steady enough to document as a process?"}
+  }
+}

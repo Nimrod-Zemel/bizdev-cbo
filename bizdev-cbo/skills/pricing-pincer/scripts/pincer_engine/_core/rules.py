@@ -2,7 +2,9 @@
 """Rules as data: conditions over a record, and the findings they raise.
 
 A skill keeps its checks in a JSON table. Each rule names a finding, its
-severity and the conditions under which it is raised. The code only evaluates.
+severity and the conditions under which it is raised. A condition compares a
+field of the record with a value, or with another field of the same record
+("value_path"). The code only evaluates.
 What counts as a problem is written in the table, where the author can read it
 and change it without touching code.
 """
@@ -38,7 +40,7 @@ def holds(condition, record, today=None):
         return value not in _EMPTY
     if operator == "missing":
         return value in _EMPTY
-    expected = condition.get("value")
+    expected = st.get(record, condition["value_path"]) if "value_path" in condition else condition.get("value")
     if operator == "eq":
         return value == expected
     if operator == "ne":
@@ -89,6 +91,6 @@ def problems(table, name):
         for condition in rule.get("when", []):
             if condition.get("op") not in OPERATORS or not condition.get("path"):
                 found.append("rule %s in %s has a broken condition" % (code, name))
-            elif condition["op"] not in PRESENCE + DATES and "value" not in condition:
+            elif condition["op"] not in PRESENCE + DATES and "value" not in condition and "value_path" not in condition:
                 found.append("rule %s in %s compares with nothing" % (code, name))
     return found

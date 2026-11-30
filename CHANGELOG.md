@@ -18,6 +18,13 @@ Two skills, 30 November 2026.
 - A lead can be marked as beyond what this version covers: a government body, a defense customer or an organization of more than 5,000 employees. Every skill notes it and goes on.
 - Reading copies of the sales guide, the BANT page and the traffic-light guide, each with a coverage map.
 
+Two more skills, 30 November 2026.
+
+- `direct-sales`: the state of every lead and its next step, the checks of the direct process, what is due this week, the effort log summed every way, and the stage paths that repeated across deals. A lead does not move into a Proof of Value without a success measure and an end date. Twenty-two rules of conduct, each with its source in the author's guides and rulings.
+- `icp-friction`: the customer profile as a living document. Every criterion with its source and date, every conversation with what the customer did, the signs by currency, and the channels to the first conversations with the people and the next step in each.
+- Rules can compare one field of a record with another, so a founder's own number can be the limit a check uses.
+- Channels have a short name and a one-line description. Offset points to the skill that holds its content.
+
 Documentation, 28 November 2026.
 
 - Nine skills. Direct sales is a skill of its own, beside the sales call and coalition selling.

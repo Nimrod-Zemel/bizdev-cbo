@@ -126,6 +126,12 @@ class SharedListsTest(unittest.TestCase):
         self.assertIsNone(state.days_between("soon", "2026-12-01"))
         self.assertIsNone(state.days_between(None, None))
 
+    def test_a_date_some_days_away(self):
+        self.assertEqual(state.shift("2026-12-01", 7), "2026-12-08")
+        self.assertEqual(state.shift("2026-12-28", 7), "2027-01-04")
+        self.assertEqual(state.shift("2026-12-01", 0), "2026-12-01")
+        self.assertEqual(state.shift("2026-12-01", -1), "2026-11-30")
+
 
 class InterviewTest(unittest.TestCase):
     BANK = [

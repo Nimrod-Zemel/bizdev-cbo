@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "strings": {
+    "finding.no_criteria": {"he": "בפרופיל עוד אין קריטריונים. איך נראה הלקוח כפי שאתם רואים אותו היום?", "en": "The profile has no criteria yet. What does the customer look like as you see them today?"},
+    "finding.criteria_unsupported": {"he": "קריטריונים שאף שיחה עוד לא תומכת בהם: {ids}. מה בשיחות תומך בהם, או שהם עדיין השערה?", "en": "Criteria no conversation supports yet: {ids}. What in the conversations supports them, or are they still a hypothesis?"},
+    "finding.profile_stale": {"he": "הפרופיל לא עודכן אחרי השיחה האחרונה, מ-{date}. מה להוסיף, מה למחוק ומה השתנה?", "en": "The profile was not updated after the last conversation, of {date}. What is added, what is removed and what changed?"},
+    "finding.network_first": {"he": "הבדיקה הראשונה: האם רשת הקשרים הפרטית של המייסדים מגיעה לשיחות הראשונות? מי האנשים, ומה הצעד הבא?", "en": "The first check: does the founders' own network reach the first conversations? Who are the people, and what is the next step?"},
+    "finding.channels_unplanned": {"he": "ערוצים שעוד לא נרשם בהם מי האנשים ומה הצעד הבא: {channels}.", "en": "Channels with no people and no next step recorded yet: {channels}."},
+    "finding.sign_to_pov": {"he": "אצל {name} הופיעו סימנים לנכונות לנסות או לשלם: {signs}. הצעד הבא הוא הוכחת ערך, ולא עסקה מלאה.", "en": "With {name} signs of willingness to try or to pay appeared: {signs}. The next step is a Proof of Value, not a full deal."},
+    "doc.title": {"he": "פרופיל הלקוח", "en": "The customer profile"},
+    "doc.living": {"he": "זה מסמך חי. הוא מתחדד אחרי כל שיחה עם השוק, והוא השערה עד שמעשים של לקוחות תומכים בו.", "en": "This is a living document. It sharpens after every conversation with the market, and it is a hypothesis until customers' deeds support it."},
+    "doc.as_of": {"he": "נכון ל-{date}. שיחות עד היום: {talks}. שינוי אחרון בפרופיל: {changed}.", "en": "As of {date}. Conversations so far: {talks}. Last change to the profile: {changed}."},
+    "doc.never": {"he": "עוד לא היה", "en": "none yet"},
+    "doc.criteria": {"he": "הקריטריונים", "en": "The criteria"},
+    "doc.col_id": {"he": "מספר", "en": "Id"},
+    "doc.col_criterion": {"he": "קריטריון", "en": "Criterion"},
+    "doc.col_source": {"he": "מקור", "en": "Source"},
+    "doc.col_date": {"he": "תאריך", "en": "Date"},
+    "doc.col_support": {"he": "שיחות שתומכות בו", "en": "Conversations that support it"},
+    "doc.none": {"he": "עוד אין קריטריונים.", "en": "There are no criteria yet."},
+    "doc.retired": {"he": "קריטריונים שירדו מהפרופיל", "en": "Criteria retired from the profile"},
+    "doc.by_segment": {"he": "שיחות לפי סגמנט", "en": "Conversations by segment"},
+    "doc.by_channel": {"he": "שיחות לפי ערוץ", "en": "Conversations by channel"},
+    "doc.col_segment": {"he": "סגמנט", "en": "Segment"},
+    "doc.col_channel": {"he": "ערוץ", "en": "Channel"},
+    "doc.col_talks": {"he": "שיחות", "en": "Conversations"},
+    "doc.unmarked": {"he": "לא סומן", "en": "Not marked"}
+  }
+}

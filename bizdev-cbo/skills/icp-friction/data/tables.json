@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "topics": [
+    {"id": "product", "he": "הרעיון והמוצר", "en": "The idea and the product",
+     "ask_he": "מה המוצר, ואיזו בעיה הוא פותר?", "ask_en": "What is the product, and which problem does it solve?"},
+    {"id": "market", "he": "השוק וסביבת הבעיה", "en": "The market and the problem space",
+     "ask_he": "מי חווה את הבעיה, ובאיזו סביבה?", "ask_en": "Who experiences the problem, and in which setting?"},
+    {"id": "fit", "he": "ההתאמה ביניהם", "en": "The fit between them",
+     "ask_he": "מה מחבר בין המוצר לבין הכאב של הלקוח הזה?", "ask_en": "What connects the product to this customer's pain?"},
+    {"id": "profile", "he": "הפרופיל עצמו", "en": "The profile itself",
+     "ask_he": "אילו קריטריונים מתארים את הלקוח, ומה המקור של כל אחד?", "ask_en": "Which criteria describe the customer, and what is the source of each?"}
+  ],
+  "criterion_statuses": [
+    {"id": "active", "he": "פעיל", "en": "Active"},
+    {"id": "retired", "he": "ירד מהפרופיל", "en": "Retired from the profile"}
+  ],
+  "rules": {
+    "profile": [
+      {"code": "no_criteria", "severity": "ask", "when": [{"path": "active", "op": "eq", "value": 0}]},
+      {"code": "criteria_unsupported", "severity": "ask", "params": {"ids": "unsupported"},
+       "when": [{"path": "unsupported", "op": "exists"}]},
+      {"code": "profile_stale", "severity": "ask", "params": {"date": "last_talk"},
+       "when": [{"path": "stale", "op": "eq", "value": true}]}
+    ],
+    "channels": [
+      {"code": "network_first", "severity": "ask", "when": [{"path": "network_planned", "op": "eq", "value": false}]},
+      {"code": "channels_unplanned", "severity": "note", "params": {"channels": "unplanned"},
+       "when": [{"path": "unplanned", "op": "exists"}]}
+    ],
+    "signs": [
+      {"code": "sign_to_pov", "severity": "note", "params": {"name": "name", "signs": "sign_names"},
+       "when": [{"path": "signs", "op": "exists"}, {"path": "before_pov", "op": "eq", "value": true}]}
+    ]
+  },
+  "records": {
+    "criterion": {"shape": "list", "path": "icp.criteria", "prefix": "K", "stdin": "text", "fields": {
+      "source": {"required": true},
+      "date": {"date": true, "required": true},
+      "status": {"choice": "criterion_statuses"},
+      "text": {"required": true}
+    }},
+    "plan": {"shape": "list", "path": "icp.plans", "prefix": "P", "fields": {
+      "channel": {"choice": "channels", "required": true},
+      "people": {"required": true},
+      "next": {},
+      "due": {"date": true}
+    }}
+  }
+}

@@ -48,7 +48,7 @@ class Skill:
     """What one skill is: where its data lives, what it may set and what it can do."""
 
     def __init__(self, name, prog, version, package_dir, section, settable=(), ledger_commands=(),
-                 lists=None, commands=(), check=None):
+                 lists=None, commands=(), check=None, on_move=None):
         self.name, self.prog, self.version = name, prog, version
         self.package_dir = package_dir
         self.scripts_dir = os.path.dirname(package_dir)
@@ -59,6 +59,7 @@ class Skill:
         self.lists = dict(lists or {})
         self.commands = list(commands)
         self.check = check
+        self.on_move = on_move
 
     def read(self, name):
         with open(os.path.join(self.data_dir, name), encoding="utf-8") as handle:
@@ -393,13 +394,17 @@ def _record(ctx, args, name, spec):
 
 def _ledger(ctx, args, name):
     lead = ctx.lead(args.lead)
+    found = []
     if name == "move":
-        ledger.move(lead, ctx.shared, args.stage, ctx.today, basis=args.basis)
+        if ctx.skill.on_move:
+            found = ctx.skill.on_move(ctx, lead, args.stage)
+        if status_of(found) != "stop":
+            ledger.move(lead, ctx.shared, args.stage, ctx.today, basis=args.basis)
     elif name == "next":
         ledger.set_next(lead, args.text, args.due)
     else:
         ledger.stop(lead, ctx.shared, args.kind, args.reason, ctx.today, revisit=args.revisit, note=args.note)
-    return {"lead": ledger.lead_view(ctx.data, ctx.shared, lead, ctx.today)}
+    return {"lead": ledger.lead_view(ctx.data, ctx.shared, lead, ctx.today), "findings": found}
 
 
 def run(skill, args, tables, shared, parser):
@@ -440,7 +445,7 @@ def run(skill, args, tables, shared, parser):
     elif name in specs:
         payload.update(_record(ctx, args, name, specs[name]), findings=[])
     elif name in ("move", "next", "stop"):
-        payload.update(_ledger(ctx, args, name), findings=[])
+        payload.update(_ledger(ctx, args, name))
     else:
         command = custom[name]
         payload.update(command.run(ctx, args))

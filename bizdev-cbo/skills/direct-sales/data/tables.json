@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "process": [
+    {"id": "pre", "he": "קדם מכירה", "en": "Before the sale",
+     "what_he": "פרופיל לקוח, רשימת יעד, מחקר על הליד, פנייה וקביעת שיחה.", "what_en": "The customer profile, a target list, research on the lead, the approach and setting a call.",
+     "skills": "icp-friction, direct-sales, sales-call"},
+    {"id": "sale", "he": "מכירה", "en": "The sale",
+     "what_he": "שיחת גילוי, הצגה ממוקדת, מיפוי מקבלי ההחלטות, הוכחת ערך, מחיר וסגירה.", "what_en": "A discovery call, a focused presentation, mapping the decision makers, a Proof of Value, the price and closing.",
+     "skills": "sales-call, coalition-selling, proof-of-value, pricing-pincer"},
+    {"id": "post", "he": "אחרי המכירה", "en": "After the sale",
+     "what_he": "הטמעה, מעקב מול מדדי ההצלחה, הרחבה וחידוש, לוגו, המלצה והפניות.", "what_en": "Onboarding, tracking against the success measures, expansion and renewal, a logo, a testimonial and referrals.",
+     "skills": "direct-sales, funnel-pipeline"}
+  ],
+  "conduct": [
+    {"id": "founders_sell", "phase": "pre", "he": "המייסדים מוכרים בעצמם. לא מעבירים את המכירה לשכיר או לגורם חיצוני לפני שלמדו למכור.", "en": "The founders sell themselves. The sale is not handed to an employee or an outside party before they have learned to sell.",
+     "source_he": "מדריך המכירות", "source_en": "The sales guide"},
+    {"id": "warm_first", "phase": "pre", "he": "מתחילים מהרשת האישית ומהקשרים החמים, וממשיכים לפנייה קרה.", "en": "Start from the personal network and the warm contacts, and go on to cold approaches.",
+     "source_he": "השיחות עם המחבר", "source_en": "Conversations with the author"},
+    {"id": "advice_tone", "phase": "pre", "he": "פונים בטון של התייעצות ולא של מכירה: מראים פיתוח חדש ומבקשים לשמוע דעה.", "en": "Approach in the tone of asking for advice, not of selling: show something new and ask for an opinion.",
+     "source_he": "השיחות עם המחבר", "source_en": "Conversations with the author"},
+    {"id": "research", "phase": "pre", "he": "לפני כל שיחה עושים מחקר על הליד: האנשים, החברה, המתחרים והשוק.", "en": "Before every call, research the lead: the people, the company, the competitors and the market.",
+     "source_he": "מדריך המכירות, והערת המחבר מ-28.11.2026", "source_en": "The sales guide, and the author's note of 28 November 2026"},
+    {"id": "small_or_large", "phase": "pre", "he": "לקוח קטן מחליט מהר ומלמד מהר. ארגון גדול נותן לוגו משמעותי ולוקח חודשים. המייסד מחליט ממי מתחילים.", "en": "A small customer decides fast and teaches fast. A large organization gives a meaningful logo and takes months. The founder decides where to start.",
+     "source_he": "מדריך המכירות, פרק 1", "source_en": "The sales guide, chapter 1"},
+    {"id": "events", "phase": "pre", "he": "הולכים לאירוע כשהלקוחות העתידיים נמצאים בו.", "en": "Go to an event when the future customers are there.",
+     "source_he": "השיחות עם המחבר", "source_en": "Conversations with the author"},
+    {"id": "discovery_first", "phase": "sale", "he": "גילוי לפני הצגה, והלקוח מדבר רוב הזמן.", "en": "Discovery before the pitch, and the customer talks most of the time.",
+     "source_he": "מדריך המכירות, פרק 6", "source_en": "The sales guide, chapter 6"},
+    {"id": "focused_pitch", "phase": "sale", "he": "לא רצים על כל המצגת. מציגים רק את מה שפותר את הכאב שעלה בשיחה.", "en": "Do not run through the whole deck. Show only what solves the pain that came up in the call.",
+     "source_he": "מדריך המכירות, פרק 6", "source_en": "The sales guide, chapter 6"},
+    {"id": "filter_fast", "phase": "sale", "he": "מסננים מהר: Fast No או Qualified Yes. אין כאן כללים קשיחים: הסימנים נמצאים בסקיל sales-call, והמייסד מחליט.", "en": "Filter fast: a fast no or a qualified yes. There are no hard rules here: the signs are in the sales-call skill, and the founder decides.",
+     "source_he": "מדריך המכירות, פרק 2", "source_en": "The sales guide, chapter 2"},
+    {"id": "map_deciders", "phase": "sale", "he": "ממפים מי מחליט, מי משתמש ומי חותם.", "en": "Map who decides, who uses and who signs.",
+     "source_he": "מדריך המכירות, פרקים 2 ו-4", "source_en": "The sales guide, chapters 2 and 4"},
+    {"id": "anchor", "phase": "sale", "he": "קובעים עוגן להמשך לפני שהשיחה נגמרת.", "en": "Set an anchor for what comes next before the call ends.",
+     "source_he": "מדריך המכירות, פרק 6", "source_en": "The sales guide, chapter 6"},
+    {"id": "payment_first", "phase": "sale", "he": "העדיפות היא תשלום. חינם או מחיר סמלי רק בשלושת התנאים שנקבעו בתמחור.", "en": "The preference is payment. Free or a symbolic price only under the three conditions set in pricing.",
+     "source_he": "החלטת המחבר מ-26.11.2026", "source_en": "The author's decision of 26 November 2026"},
+    {"id": "defined_pov", "phase": "sale", "he": "הוכחת ערך מוגדרת: היקף ולוח זמנים, מדדי הצלחה ותנאי יציאה.", "en": "A Proof of Value is defined: scope and timeline, success measures and exit terms.",
+     "source_he": "מדריך הרמזור", "source_en": "The traffic-light guide"},
+    {"id": "design_partner", "phase": "sale", "he": "עם ה-Design Partner בונים שותפות ולא יחסי ספק ולקוח רגילים, ומתקנים את פרופיל הלקוח לפי מה שהוולידציה מראה.", "en": "With a design partner, build a partnership and not a regular supplier relationship, and correct the customer profile by what the validation shows.",
+     "source_he": "מדריך המכירות, פרק 1", "source_en": "The sales guide, chapter 1"},
+    {"id": "no_early_channel", "phase": "sale", "he": "לא מחליפים מכירה ישירה במפיצים ובשותפים לפני שלמדו למכור לבד.", "en": "Direct sales are not replaced by distributors and partners before the founders have learned to sell alone.",
+     "source_he": "מדריך המכירה העקיפה", "source_en": "The indirect go-to-market guide"},
+    {"id": "call_backup", "phase": "sale", "he": "קוראים לחיזוק כשצריך: מנכ\"ל, CTO, יועץ או נציג התוכנית.", "en": "Call for backup when needed: the CEO, the CTO, an advisor or a program representative.",
+     "source_he": "מדריך המכירות, פרק 5", "source_en": "The sales guide, chapter 5"},
+    {"id": "security_ready", "phase": "sale", "he": "מול ארגון גדול מגיעים מוכנים עם מסמכי אבטחת מידע, תקנים רלוונטיים ותשובות ברורות על אחסון הדאטה.", "en": "Facing a large organization, arrive ready with information security documents, the relevant standards and clear answers on where the data is stored.",
+     "source_he": "מדריך המכירות, פרק 4", "source_en": "The sales guide, chapter 4"},
+    {"id": "proof_assets", "phase": "post", "he": "כל הצלחה הופכת ללוגו, להמלצה ולהפניה, והתמורה נסגרת מראש בהסכם.", "en": "Every success becomes a logo, a testimonial and a referral, and that return is settled in advance in the agreement.",
+     "source_he": "מדריך הרמזור, והשיחות עם המחבר", "source_en": "The traffic-light guide, and conversations with the author"},
+    {"id": "log_effort", "phase": "always", "he": "רושמים כל פעולה ואת המאמץ שלה, מהפעולה הראשונה.", "en": "Log every action and its effort, from the first action.",
+     "source_he": "הערת המחבר מ-28.11.2026", "source_en": "The author's note of 28 November 2026"},
+    {"id": "document_process", "phase": "always", "he": "מתעדים את התהליך כשהוא מתחיל לחזור על עצמו.", "en": "Document the process when it starts to repeat itself.",
+     "source_he": "מדריך המכירות, ה-Cookie Cutter", "source_en": "The sales guide, the cookie cutter"},
+    {"id": "automation_later", "phase": "always", "he": "נקודות האוטומציה נבחרות מתוך יומן המאמץ, אחרי שהתהליך מוגדר וקבוע.", "en": "The points of automation are chosen from the effort log, after the process is defined and steady.",
+     "source_he": "הערת המחבר מ-28.11.2026", "source_en": "The author's note of 28 November 2026"},
+    {"id": "currency", "phase": "always", "he": "מכתב כוונות והבטחה בעל פה אינם עסקה.", "en": "A letter of intent and a verbal promise are not a deal.",
+     "source_he": "המדריך למכירה קואליציונית: רק מטבע משנה צבע", "source_en": "The coalition selling guide: only currency changes the colour"}
+  ],
+  "conduct_phases": [
+    {"id": "pre", "he": "קדם מכירה", "en": "Before the sale"},
+    {"id": "sale", "he": "מכירה", "en": "The sale"},
+    {"id": "post", "he": "אחרי המכירה", "en": "After the sale"},
+    {"id": "always", "he": "לאורך הדרך", "en": "All along"}
+  ],
+  "rules": {
+    "lead": [
+      {"code": "lead_no_next", "severity": "ask", "params": {"name": "name"},
+       "when": [{"path": "open", "op": "eq", "value": true}, {"path": "has_next", "op": "eq", "value": false}]},
+      {"code": "lead_overdue", "severity": "ask", "params": {"name": "name", "due": "next_step.due", "step": "next_step.text"},
+       "when": [{"path": "open", "op": "eq", "value": true}, {"path": "overdue", "op": "eq", "value": true}]},
+      {"code": "lead_stuck", "severity": "ask", "params": {"name": "name", "days": "days_in_stage", "limit": "limit", "stage": "stage_name"},
+       "when": [{"path": "open", "op": "eq", "value": true}, {"path": "days_in_stage", "op": "gt", "value_path": "limit"}]},
+      {"code": "pitch_before_discovery", "severity": "note", "params": {"name": "name"},
+       "when": [{"path": "pitch_first", "op": "eq", "value": true}]},
+      {"code": "pov_without_measure", "severity": "ask", "params": {"name": "name"},
+       "when": [{"path": "stage", "op": "eq", "value": "pov"}, {"path": "proof.kpi", "op": "missing"}]},
+      {"code": "pov_without_end", "severity": "ask", "params": {"name": "name"},
+       "when": [{"path": "stage", "op": "eq", "value": "pov"}, {"path": "proof.end", "op": "missing"}]},
+      {"code": "pov_without_consideration", "severity": "ask", "params": {"name": "name"},
+       "when": [{"path": "stage", "op": "eq", "value": "pov"}, {"path": "proof.consideration", "op": "missing"}]},
+      {"code": "free_no_return", "severity": "ask", "params": {"name": "name"},
+       "when": [{"path": "proof.consideration", "op": "in", "value": ["free", "symbolic"]}, {"path": "return_named", "op": "eq", "value": false}]},
+      {"code": "free_not_recorded", "severity": "ask", "params": {"name": "name"},
+       "when": [{"path": "proof.consideration", "op": "in", "value": ["free", "symbolic"]}, {"path": "discount_recorded", "op": "eq", "value": false}]},
+      {"code": "deal_without_basis", "severity": "ask", "params": {"name": "name"},
+       "when": [{"path": "at_deal", "op": "eq", "value": true}, {"path": "deal_basis", "op": "missing"}]},
+      {"code": "deal_not_counted", "severity": "ask", "params": {"name": "name", "basis": "basis_name"},
+       "when": [{"path": "at_deal", "op": "eq", "value": true}, {"path": "deal_basis", "op": "in", "value": ["loi", "verbal"]}]}
+    ],
+    "pipeline": [
+      {"code": "no_stage_limit", "severity": "ask", "when": [{"path": "leads", "op": "gt", "value": 0}, {"path": "limit", "op": "missing"}]},
+      {"code": "one_customer", "severity": "note", "params": {"name": "only"},
+       "when": [{"path": "in_sale", "op": "eq", "value": 1}]}
+    ],
+    "effort": [
+      {"code": "actions_without_effort", "severity": "ask", "params": {"count": "unmeasured"},
+       "when": [{"path": "unmeasured", "op": "gt", "value": 0}]}
+    ],
+    "move": [
+      {"code": "pov_needs_measure_and_end", "severity": "stop", "params": {"name": "name"},
+       "when": [{"path": "to", "op": "eq", "value": "pov"}, {"path": "ready", "op": "eq", "value": false}]}
+    ]
+  },
+  "records": {
+    "proof": {"shape": "single", "path": "pov.engagements.{lead}", "fields": {
+      "kpi": {},
+      "end": {"date": true},
+      "consideration": {"choice": "considerations"},
+      "returns": {}
+    }}
+  },
+  "considerations": [
+    {"id": "paid", "he": "בתשלום", "en": "Paid"},
+    {"id": "symbolic", "he": "מחיר סמלי", "en": "A symbolic price"},
+    {"id": "free", "he": "בחינם", "en": "Free"}
+  ]
+}

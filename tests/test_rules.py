@@ -50,6 +50,16 @@ class HoldsTest(unittest.TestCase):
         self.assertFalse(holds("name", "has", "Acme"), "a word is not a list")
         self.assertFalse(holds("name", "has", "c"), "and a letter of it is not an item")
 
+    def test_a_field_is_compared_with_another_field_of_the_record(self):
+        record = {"days": 15, "limit": 14, "stage": "pov", "was": "pov"}
+        over = {"path": "days", "op": "gt", "value_path": "limit"}
+        self.assertTrue(rules.holds(over, record))
+        self.assertFalse(rules.holds(over, dict(record, days=14)))
+        self.assertFalse(rules.holds(over, {"days": 15}), "no limit was set, so nothing is over it")
+        self.assertTrue(rules.holds({"path": "stage", "op": "eq", "value_path": "was"}, record))
+        self.assertFalse(rules.holds({"path": "stage", "op": "ne", "value_path": "was"}, record))
+        self.assertEqual(rules.problems([{"code": "a", "severity": "ask", "when": [over]}], "t"), [])
+
     def test_order_at_the_boundary(self):
         self.assertFalse(holds("days", "lt", 10))
         self.assertTrue(holds("days", "lt", 11))

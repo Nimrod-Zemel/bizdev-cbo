@@ -131,6 +131,11 @@ def days_between(earlier, later):
     return (datetime.date.fromisoformat(later) - datetime.date.fromisoformat(earlier)).days
 
 
+def shift(date, days):
+    """The date a number of days after a YYYY-MM-DD date."""
+    return (datetime.date.fromisoformat(date) + datetime.timedelta(days=days)).isoformat()
+
+
 def is_date(text):
     """True for a real calendar date written YYYY-MM-DD, and for nothing else."""
     if not isinstance(text, str) or not _DATE.match(text):

@@ -81,6 +81,14 @@ def bump(ctx, args):
     return {"count": own["count"]}
 
 
+def guard(ctx, lead, stage):
+    if stage == "pov":
+        return [kit.finding("late", "stop", name=lead["name"], due="never")]
+    if stage == "deal":
+        return [kit.finding("no_next", "ask", name=lead["name"])]
+    return []
+
+
 def boom(ctx, args):
     raise RuntimeError("wires crossed")
 
@@ -334,6 +342,19 @@ class LedgerCommandsTest(Workspace):
                                                      "at_stage": "deal", "revisit": "2027-02-01", "note": "new budget year"})
         self.assertFalse(halted["lead"]["open"])
         self.assertEqual(self.saved()["leads"][0]["stopped"]["reason"], "timing")
+
+    def test_a_skill_may_guard_a_move(self):
+        self.start()
+        guarded = self.make(on_move=guard)
+        code, payload = self.run_json("move", "--state", self.state, "--write", "--lead", "L1", "--stage", "pov", skill=guarded)
+        self.assertEqual((code, payload["status"], payload["lead"]["stage"]), (2, "stop", "listed"))
+        self.assertEqual(self.saved()["leads"][0]["stage"], "listed", "a stopped move changes nothing")
+        code, payload = self.run_json("move", "--state", self.state, "--write", "--lead", "L1", "--stage", "deal", "--basis", "paid",
+                                      skill=guarded)
+        self.assertEqual((code, payload["lead"]["stage"], [entry["code"] for entry in payload["findings"]]), (1, "deal", ["no_next"]))
+        code, payload = self.run_json("move", "--state", self.state, "--write", "--lead", "L1", "--stage", "talked", skill=guarded)
+        self.assertEqual((code, payload["findings"], self.saved()["leads"][0]["stage"]), (0, [], "talked"))
+        self.assertEqual(self.ok("move", "--state", self.state, "--lead", "L1", "--stage", "pov")["lead"]["stage"], "pov")
 
     def test_refusals(self):
         self.start()
