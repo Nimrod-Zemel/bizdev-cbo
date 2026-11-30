@@ -64,6 +64,7 @@ TESTS = {
     os.path.join(engine_of("indirect-gtm"), "engine.py"): (["test_indirect"], []),
     os.path.join(engine_of("funnel-pipeline"), "engine.py"): (["test_funnel"], []),
     os.path.join(engine_of("advisory-board"), "engine.py"): (["test_advisory"], []),
+    os.path.join(engine_of("bizdev-cbo"), "engine.py"): (["test_cbo"], []),
 }
 TARGETS = list(TESTS)
 

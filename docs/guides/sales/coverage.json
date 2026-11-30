@@ -17,9 +17,14 @@
         "shared:customer_types",
         "table:sheet_parts",
         "command:questions",
-        "file:references/method.md"
+        "file:references/method.md",
+        "bizdev-cbo/table:approach",
+        "bizdev-cbo/command:approach",
+        "bizdev-cbo/table:routes",
+        "bizdev-cbo/command:route",
+        "bizdev-cbo/shared:venture_stages"
       ],
-      "note": "The customer type picks the depth of the lead sheet and the version of the questions. The stage of the venture, the second axis of this chapter, belongs to the orchestrator."
+      "note": "The customer type picks the depth of the lead sheet and the version of the questions in sales-call. The chapter as a whole, the approach by the kind of customer and by the stage of the venture, is held line by line in the bizdev-cbo skill, which routes by its two questions."
     },
     {
       "heading": "פרק 2: מסגרת העבודה – B.A.N.T",
@@ -93,6 +98,14 @@
       "fields": [
         "objection_he",
         "response_he"
+      ]
+    },
+    {
+      "skill": "bizdev-cbo",
+      "table": "approach",
+      "fields": [
+        "label_he",
+        "he"
       ]
     }
   ]

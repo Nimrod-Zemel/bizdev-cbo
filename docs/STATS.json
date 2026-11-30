@@ -8,6 +8,7 @@
   "skill_md_lines": 165,
   "skills": [
     "advisory-board",
+    "bizdev-cbo",
     "coalition-selling",
     "direct-sales",
     "funnel-pipeline",
@@ -18,6 +19,6 @@
     "sales-call"
   ],
   "strings": 172,
-  "tests": 648,
+  "tests": 676,
   "value_kinds": 4
 }

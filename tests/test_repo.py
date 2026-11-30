@@ -186,6 +186,21 @@ class ManifestTest(unittest.TestCase):
         self.assertEqual({plugin["version"], market["metadata"]["version"], first.group(1)}, {__version__})
         self.assertTrue(state.is_date(first.group(2)))
 
+    def test_frontmatter_reads_the_same_in_a_strict_yaml_parser(self):
+        """A value that holds a colon and a space, or a space and a hash, is refused or cut short by a strict parser."""
+        paths = [os.path.join(PLUGIN, "skills", name, "SKILL.md") for name in sorted(os.listdir(os.path.join(PLUGIN, "skills")))]
+        paths += [os.path.join(PLUGIN, "agents", name) for name in sorted(os.listdir(os.path.join(PLUGIN, "agents")))]
+        self.assertGreaterEqual(len(paths), 10)
+        for path in paths:
+            meta, _ = frontmatter(read_text(path))
+            for key, value in meta.items():
+                where = "%s: %s" % (os.path.relpath(path, ROOT), key)
+                self.assertRegex(key, r"^[a-z]+$", where)
+                self.assertRegex(value, r"^[A-Za-z0-9]", where)
+                self.assertFalse(value.endswith(":"), where)
+                for mark in (": ", " #"):
+                    self.assertNotIn(mark, value, where + " is not a plain YAML value")
+
     def test_manifests(self):
         plugin = read_json(os.path.join(PLUGIN, ".claude-plugin", "plugin.json"))
         market = read_json(os.path.join(ROOT, ".claude-plugin", "marketplace.json"))

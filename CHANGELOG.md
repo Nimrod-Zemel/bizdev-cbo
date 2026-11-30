@@ -35,6 +35,13 @@ Four more skills, 30 November 2026.
 - A lead can name the customer that referred it.
 - Reading copies of the coalition selling guide in Hebrew and English, of the indirect go-to-market guide and of the Advisory Board guide, each with a coverage map.
 
+The routing skill, 30 November 2026.
+
+- `bizdev-cbo`: the way into the plugin. It asks who the main customer is and which stage the venture is at, and reads the route from a table: the skills in order, what each is for at that point, and the first one that left nothing in the venture file yet. Three side routes apply at any stage: a customer who buys only through a local party, a missing door opener and missing credibility. The engine picks by the table, never detects the stage, and with no initial product it asks and does not refuse.
+- The first chapter of the sales guide, the approach by the kind of customer and by the stage of the venture, is held line by line and checked against the guide.
+- The self-check of the routing table fails when a situation has no route or two, when a route names a skill that is not listed, and when a listed skill is on no route.
+- Fixed: the description of `advisory-board` held a colon followed by a space, which a strict YAML parser refuses. A test now reads the frontmatter of every skill and role the way such a parser does.
+
 Documentation, 28 November 2026.
 
 - Nine skills. Direct sales is a skill of its own, beside the sales call and coalition selling.

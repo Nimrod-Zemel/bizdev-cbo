@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "sides": [
+    "route",
+    "side",
+    "effort"
+  ],
+  "questions": [
+    {"id": "CB01", "side": "route", "level": 1, "feeds": "venture.customer_type", "he": "מי הלקוח העיקרי שלכם: לקוח קטן או לקוח גדול?", "en": "Who is your main customer: a small customer or a large one?", "set": "venture.customer_type=sme|enterprise", "why_he": "סוג הלקוח הוא הציר הראשון של הניתוב. מול לקוח קטן המכירה ישירה ומהירה, ומול ארגון גדול מוכרים לקואליציה.", "why_en": "The kind of customer is the first axis of the routing. With a small customer the sale is direct and fast, and with a large organization you sell to a coalition."},
+    {"id": "CB02", "side": "route", "level": 1, "feeds": "venture.stage", "he": "באיזה שלב המיזם: לקוחות ראשוניים, תשתית לצמיחה או צמיחה?", "en": "Which stage is the venture at: first customers, growth infrastructure or growth?", "set": "venture.stage=first|infra|growth", "why_he": "שלב המיזם הוא הציר השני. בהתחלה מחפשים Design Partner ולומדים, אחר כך הופכים את הלמידה לתהליך קבוע, ורק אז מגדילים.", "why_en": "The stage of the venture is the second axis. First you look for a design partner and learn, then you turn the learning into a fixed process, and only then do you scale."},
+    {"id": "CB03", "side": "route", "level": 1, "feeds": "cbo.start", "he": "יש כבר מוצר ראשוני שלקוח יכול לנסות?", "en": "Is there already an initial product a customer can try?", "why_he": "כל המסלולים מניחים מוצר ראשוני. כשאין מוצר אין מה למכור.", "why_en": "Every route assumes an initial product. With no product there is nothing to sell."},
+    {"id": "CB04", "side": "side", "level": 2, "feeds": "cbo.start", "he": "האם הלקוחות שלכם קונים רק דרך גורם מקומי או ספק מאושר?", "en": "Do your customers buy only through a local party or an approved supplier?", "why_he": "אם כן, נכנסת מכירה עקיפה, בכל שלב.", "why_en": "If so, indirect selling comes in, at any stage."},
+    {"id": "CB05", "side": "side", "level": 2, "feeds": "cbo.start", "he": "חסר לכם מי שיפתח דלתות?", "en": "Are you missing someone who opens doors?", "why_he": "אם כן, נכנס בורד היועצים, בכל שלב.", "why_en": "If so, the Advisory Board comes in, at any stage."},
+    {"id": "CB06", "side": "side", "level": 2, "feeds": "cbo.start", "he": "חסרה לכם אמינות מול השוק?", "en": "Are you missing credibility in your market?", "why_he": "אם כן, נכנס בורד היועצים, בכל שלב.", "why_en": "If so, the Advisory Board comes in, at any stage."},
+    {"id": "CB07", "side": "effort", "level": 2, "feeds": "actions", "he": "האם כל פעולת מכירה נרשמת עם הזמן שלקחה?", "en": "Is every sales action logged with the time it took?", "why_he": "המאמץ נרשם מהפעולה הראשונה. ממנו בונים בהמשך תהליך קבוע ומחליטים מה להפוך לאוטומטי.", "why_en": "Effort is logged from the first action. From it a fixed process is built later, and what to automate is decided."}
+  ]
+}

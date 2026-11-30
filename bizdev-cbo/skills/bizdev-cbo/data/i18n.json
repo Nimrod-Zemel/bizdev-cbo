@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "strings": {
+    "finding.no_customer_type": {"he": "מי הלקוח העיקרי: לקוח קטן או לקוח גדול? זו השאלה הראשונה של הניתוב.", "en": "Who is the main customer: a small customer or a large one? This is the first question of the routing."},
+    "finding.no_stage": {"he": "באיזה שלב המיזם: לקוחות ראשוניים, תשתית לצמיחה או צמיחה? זו השאלה השנייה של הניתוב.", "en": "Which stage is the venture at: first customers, growth infrastructure or growth? This is the second question of the routing."},
+    "finding.product_unknown": {"he": "האם יש מוצר ראשוני שלקוח יכול לנסות? כל המסלולים מניחים שיש.", "en": "Is there an initial product a customer can try? Every route assumes there is."},
+    "finding.no_product": {"he": "כשאין מוצר אין מה למכור. כל המסלולים מניחים מוצר ראשוני, ונרשם שעוד אין. מה לקוח יכול לנסות היום?", "en": "With no product there is nothing to sell. Every route assumes an initial product, and it is recorded that there is none yet. What can a customer try today?"},
+    "finding.next_step": {"he": "הצעד הבא במסלול \"{route}\": {what}. הסקיל הוא {skill}.", "en": "The next step on the route \"{route}\": {what}. The skill is {skill}."},
+    "finding.route_covered": {"he": "כל הסקילים במסלול \"{route}\" כבר השאירו משהו בתיק המיזם.", "en": "Every skill on the route \"{route}\" has already left something in the venture file."},
+    "finding.side_route": {"he": "מסלול נוסף, בכל שלב: {why}. הסקיל הוא {skill}.", "en": "One more route, at any stage: {why}. The skill is {skill}."},
+    "finding.nothing_on_file": {"he": "אף סקיל עוד לא השאיר דבר בתיק המיזם.", "en": "No skill has left anything in the venture file yet."},
+    "finding.effort_not_logged": {"he": "בתיק יש {leads} לידים ואין אף פעולה ביומן המאמץ. המאמץ נרשם מהפעולה הראשונה. אילו פעולות כבר נעשו, וכמה זמן לקחה כל אחת?", "en": "The file holds {leads} leads and not one action in the effort log. Effort is logged from the first action. Which actions were already done, and how long did each take?"}
+  }
+}

@@ -12,14 +12,17 @@ The order follows the specification, section "תוכנית בנייה".
 4. **Direct sales, and ICP and market friction.** The stages of the direct process, its checks, the effort log and the list of what to do and what to avoid. The ICP as a living document, the signs a customer gives, and the channels to the first conversations, offset included, pointing to the offset guide of grants-inkind-support-il. Both are built from the author's own material.
 
 5. **Coalition selling, indirect go-to-market, funnel and pipeline, and the Advisory Board.** The coalition map of seven figures, the colour of a deal by the guide's traffic light, the objections and the plan to signature. The readiness gate before a distributor, the scorecard of a partner, the twenty agreement clauses by tier, a trial period and the running channel. The funnel in counts, the reasons leads stop, the channel behind every deal and the cost of winning a customer. The kind of advisor a need leads to, and the frame of the engagement.
+6. **The routing skill, bizdev-cbo.** Two questions, the kind of customer and the stage of the venture, and a table that turns the answers into a route through the nine skills, with the stage between the first customers and growth. Three side routes at any stage, the first chapter of the sales guide line by line, and what the venture file already holds.
+
+Every skill reads and writes the same venture file, so a number is defined once.
 
 ## Next
 
 Additions from outside sources are not in any skill. Each waits for the author's approval, row by row, in the specification.
 
-1. **The orchestrating agent**, with the stage between the first customers and growth.
-
-Every skill reads and writes the same venture file, so a number is defined once.
+1. **The author's rulings on what was built by default.** Where a guide or a ruling left room, the build chose a default and each skill's `references/method.md` says which.
+2. **Real cases.** Three to five anonymized cases from the author, as tests of the engines.
+3. **A run with a model.** The scenarios in `evals/`, and one session from the routing skill through a full route.
 
 ## pricing-pincer
 

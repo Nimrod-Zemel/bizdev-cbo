@@ -2,7 +2,7 @@
 
 Business development skills for early-stage founders, built from Dan Launchpad's guides. Each skill interviews the founder first, computes in code whatever can be computed, and leaves the business decision to the founder.
 
-The repository holds the shared core and nine skills: `pricing-pincer`, `icp-friction`, `direct-sales`, `sales-call`, `coalition-selling`, `proof-of-value`, `funnel-pipeline`, `indirect-gtm` and `advisory-board`. What comes next is listed in [ROADMAP.md](ROADMAP.md).
+The repository holds the shared core, nine skills and the skill that routes between them: `pricing-pincer`, `icp-friction`, `direct-sales`, `sales-call`, `coalition-selling`, `proof-of-value`, `funnel-pipeline`, `indirect-gtm`, `advisory-board`, and `bizdev-cbo`, the way in. What comes next is listed in [ROADMAP.md](ROADMAP.md).
 
 עברית: [README.he.md](README.he.md)
 
@@ -44,7 +44,7 @@ In numbers, measured by the build:
 - 50 interview questions: 16 mandatory, 13 for hardware.
 - 16 cost groups, 10 of them for hardware.
 - 23 engine commands.
-- 648 tests.
+- 676 tests.
 <!-- stats:end -->
 
 ## Install
