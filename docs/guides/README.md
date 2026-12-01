@@ -48,4 +48,4 @@ A reading copy holds what the author wrote for founders. A closing section addre
 
 ## No guide
 
-The funnel-pipeline skill has no guide in this folder. It is built from the Classic Funnel model of Dr. Eyal Benjamin, whose slide is not kept here, and from a page of working notes that is not published. The icp-friction and direct-sales skills are built from the author's rulings in the specification and from the sales guide. The routing skill has no guide of its own: it is built from chapter 1 of the sales guide and from the routing table in the specification.
+The funnel-pipeline skill has no guide in this folder. It is built from the Classic Funnel model of Dr. Eyal Benjamin, whose slide is not kept here, and from a page of working notes that is not published. The icp-friction and direct-sales skills have no guide of their own: they rest on the combined knowledge and experience of several managers in the field, and on the guides named in `docs/SOURCES.md`. The routing skill has no guide of its own: it is built from chapter 1 of the sales guide and from the routing table in the specification.

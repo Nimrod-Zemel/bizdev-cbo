@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0E1830"/><stop offset="1" stop-color="#18284D"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M1 1 L11 6 L1 11" fill="none" stroke="#F7F4EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<rect width="1280" height="640" fill="url(#bg)"/>
+<circle cx="82" cy="150" r="9" fill="#3FB27F" fill-opacity="1.0"/>
+<circle cx="111" cy="150" r="9" fill="#F2B134" fill-opacity="1.0"/>
+<circle cx="140" cy="150" r="9" fill="#E5534B" fill-opacity="1.0"/>
+<text x="72" y="210" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="600" fill="#93A3C4" fill-opacity="1.0" text-anchor="start" letter-spacing="3">SKILLS FOR EARLY-STAGE FOUNDERS</text>
+<text x="68" y="303" font-family="'Inter Display', Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="88" font-weight="800" fill="#F7F4EC" fill-opacity="1.0" text-anchor="start" letter-spacing="-3">BizDev</text>
+<text x="68" y="393" font-family="'Inter Display', Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="88" font-weight="800" fill="#F7F4EC" fill-opacity="1.0" text-anchor="start" letter-spacing="-3">CBO</text>
+<text x="72" y="451" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="29" font-weight="500" fill="#F7F4EC" fill-opacity="0.92" text-anchor="start" letter-spacing="0">From the first conversation to a signed deal.</text>
+<text x="72" y="493" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#93A3C4" fill-opacity="1.0" text-anchor="start" letter-spacing="0">Interviews first. Computes in code. The founder decides.</text>
+<path d="M766 96 H1104 A22 22 0 0 1 1126 118 V144 A22 22 0 0 1 1104 166 H810 L774 192 L782 166 H766 A22 22 0 0 1 744 144 V118 A22 22 0 0 1 766 96 Z" fill="#F7F4EC" fill-opacity="0.06" stroke="#F7F4EC" stroke-opacity="0.55" stroke-width="2" stroke-linejoin="round"/>
+<text x="774" y="141" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="500" fill="#F7F4EC" fill-opacity="1.0" text-anchor="start" letter-spacing="0">“Where do we start selling?”</text>
+<path d="M840 178 v26 h30" fill="none" stroke="#F7F4EC" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="896" cy="204" r="10" fill="#3FB27F" fill-opacity="1.0"/>
+<text x="918" y="212" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#F7F4EC" fill-opacity="0.95" text-anchor="start" letter-spacing="0">a route, read from a table</text>
+<path d="M766 260 H1090 A22 22 0 0 1 1112 282 V308 A22 22 0 0 1 1090 330 H810 L774 356 L782 330 H766 A22 22 0 0 1 744 308 V282 A22 22 0 0 1 766 260 Z" fill="#F7F4EC" fill-opacity="0.06" stroke="#F7F4EC" stroke-opacity="0.55" stroke-width="2" stroke-linejoin="round"/>
+<text x="774" y="305" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="500" fill="#F7F4EC" fill-opacity="1.0" text-anchor="start" letter-spacing="0">“Is 1,500 a month too low?”</text>
+<path d="M840 342 v26 h30" fill="none" stroke="#F7F4EC" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="896" cy="368" r="10" fill="#F2B134" fill-opacity="1.0"/>
+<text x="918" y="376" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#F7F4EC" fill-opacity="0.95" text-anchor="start" letter-spacing="0">a floor, a ceiling, a corridor</text>
+<path d="M766 424 H1186 A22 22 0 0 1 1208 446 V472 A22 22 0 0 1 1186 494 H810 L774 520 L782 494 H766 A22 22 0 0 1 744 472 V446 A22 22 0 0 1 766 424 Z" fill="#F7F4EC" fill-opacity="0.06" stroke="#F7F4EC" stroke-opacity="0.55" stroke-width="2" stroke-linejoin="round"/>
+<text x="774" y="469" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="500" fill="#F7F4EC" fill-opacity="1.0" text-anchor="start" letter-spacing="0">“Great meeting. Is the deal closed?”</text>
+<path d="M840 506 v26 h30" fill="none" stroke="#F7F4EC" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="896" cy="532" r="10" fill="#E5534B" fill-opacity="1.0"/>
+<text x="918" y="540" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#F7F4EC" fill-opacity="0.95" text-anchor="start" letter-spacing="0">judged by the map, not the mood</text>
+</svg>

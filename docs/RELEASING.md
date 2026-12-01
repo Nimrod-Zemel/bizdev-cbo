@@ -19,6 +19,13 @@ The version is written in these places, and tests check that they agree:
 - `.claude-plugin/marketplace.json`
 - the `__init__.py` of every engine, under `bizdev-cbo/skills/<name>/scripts/<package>/`
 - the first entry of `CHANGELOG.md`
+- the version line near the top of `README.md` and of `README.he.md`
+
+The first entry of `CHANGELOG.md` also holds the lists of what was checked for the version and what was not. The README points to it, and a test reads it.
+
+## The pictures
+
+`python3 tools/make_assets.py` writes the SVG sources of the README pictures to `assets/src/` and renders them to PNG in `assets/`. Rendering needs `rsvg-convert` and the Inter typeface on the machine. Neither is needed for anything else. A test compares the SVG sources with what the tool draws, so run the tool after any change to a drawing, and look at the pictures before the commit.
 
 ## Commits
 

@@ -110,7 +110,7 @@ Move the lead with what the deal rests on: `move --lead L1 --stage deal --basis 
 
 ### 8. What to do and what to avoid
 
-Run `conduct` and use the rules of the phase the founder is in. When the pipeline shows a rule was broken, say which, where it comes from, and why it matters. Every rule there comes from the author's guides or rulings.
+Run `conduct` and use the rules of the phase the founder is in. When the pipeline shows a rule was broken, say which, where it comes from, and why it matters. Every rule there names its source: a guide, a ruling of the author, or the experience of managers in the field.
 
 ## Boundaries
 

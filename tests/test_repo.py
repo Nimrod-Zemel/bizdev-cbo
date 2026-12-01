@@ -6,11 +6,13 @@ import os
 import re
 import unittest
 
-from helpers import FIXTURES, ROOT, SKILL, read_json, read_text, state
+from helpers import FIXTURES, ROOT, SKILL, STRINGS, TABLES, fixture, read_json, read_text, report, state
 from pincer_engine import __version__
 from test_guide import load_tool
 
 build = load_tool("build")
+make_assets = load_tool("make_assets")
+READMES = ("README.md", "README.he.md")
 PLUGIN = os.path.join(ROOT, "bizdev-cbo")
 HEBREW = re.compile("[%s-%s]" % (chr(0x0590), chr(0x05FF)))
 DASHES = tuple(chr(code) for code in (0x2013, 0x2014, 0x2015))
@@ -235,6 +237,7 @@ class HouseRulesTest(unittest.TestCase):
                     continue
                 cells = line.strip().strip("|").split("|") if line.lstrip().startswith("|") else [line]
                 for cell in cells:
+                    cell = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", re.sub(r"<[^>]*>", "", cell))
                     letters = [char for char in re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", cell) if char.isalpha()]
                     if letters:
                         self.assertTrue(HEBREW.match(letters[0]), "%s: %s" % (path, cell.strip()[:60]))
@@ -275,7 +278,8 @@ class HouseRulesTest(unittest.TestCase):
         root = sorted(name for name in os.listdir(ROOT) if name not in SKIP_FOLDERS)
         self.assertEqual(root, sorted([".claude-plugin", ".github", ".gitattributes", ".gitignore", "ACKNOWLEDGEMENTS.md", "CHANGELOG.md",
                                        "LICENSE", "README.he.md", "README.md", "ROADMAP.md", "SECURITY.md",
-                                       "THIRD_PARTY_NOTICES.md", "bizdev-cbo", "core", "docs", "evals", "tests", "tools"]))
+                                       "THIRD_PARTY_NOTICES.md", "assets", "bizdev-cbo", "core", "docs", "evals", "licenses",
+                                       "tests", "tools"]))
 
     def test_example_ventures_are_valid_and_invented(self):
         names = sorted(os.listdir(FIXTURES))
@@ -301,17 +305,26 @@ class DocumentationTest(unittest.TestCase):
                     self.assertTrue(os.path.exists(os.path.join(folder, target)), "%s -> %s" % (path, target))
 
     def test_every_path_the_readme_lays_out_exists(self):
-        for name in ("README.md", "README.he.md"):
+        for name in READMES:
             text = read_text(os.path.join(ROOT, name))
-            rows = [line for line in text.split("\n") if line.startswith("| ") and "`" in line.split("|")[1]]
-            self.assertEqual(len(rows), 7, name)
-            for row in rows:
-                path = re.search(r"`([^`]+)`", row).group(1)
-                self.assertTrue(os.path.isdir(os.path.join(ROOT, path)), path)
-            for command in re.findall(r"^python3 (\S+\.py)", text, re.M):
+            tree = re.search(r"```text\n(bizdev-cbo/ .*?)```", text, re.S).group(1).rstrip("\n").split("\n")
+            self.assertEqual(len(tree), 15, name)
+            trail, seen = [], []
+            for line in tree:
+                depth = (len(line) - len(line.lstrip(" "))) // 2
+                trail = trail[:depth] + [line.split()[0].replace("<name>", "pricing-pincer")]
+                path = "".join(trail) if depth else trail[0]
+                seen.append(path)
+                self.assertTrue(os.path.exists(os.path.join(ROOT, path)), "%s lays out %s" % (name, path))
+            top = sorted(path.rstrip("/") for path in seen if path.count("/") == 1 and path.endswith("/"))
+            self.assertEqual(top, sorted(leaf for leaf in os.listdir(ROOT) if os.path.isdir(os.path.join(ROOT, leaf))
+                                         and not leaf.startswith(".") and leaf not in SKIP_FOLDERS), name)
+            commands = re.findall(r"^(?:\$ )?python3 (?:-B )?(\S+\.py)", text, re.M)
+            self.assertGreaterEqual(len(commands), 6, name)
+            for command in commands:
                 self.assertTrue(os.path.isfile(os.path.join(ROOT, command)), command)
-            for fixture in re.findall(r"--state (\S+)", text):
-                self.assertTrue(os.path.isfile(os.path.join(ROOT, fixture)), fixture)
+            for venture in re.findall(r"--state (\S+)", text):
+                self.assertTrue(os.path.isfile(os.path.join(ROOT, venture)), venture)
 
     def test_what_the_readme_says_ci_runs_is_what_ci_runs(self):
         workflow = read_text(os.path.join(ROOT, ".github", "workflows", "ci.yml"))
@@ -331,11 +344,19 @@ class DocumentationTest(unittest.TestCase):
         self.assertIn("permissions:\n  contents: read", workflow)
         self.assertIn("persist-credentials: false", workflow)
 
-    def test_the_readme_does_not_claim_what_was_not_run(self):
-        text = read_text(os.path.join(ROOT, "README.md"))
-        not_checked = text.split("Not checked:")[1].split("## Layout")[0]
+    def test_what_was_not_run_is_said(self):
+        """The README says it in one line. The list is in the changelog, under the version it is true of."""
+        newest = read_text(os.path.join(ROOT, "CHANGELOG.md")).split("\n## ")[1]
+        self.assertTrue(newest.startswith(__version__ + " ("))
+        self.assertIn("Checked on every push:", newest)
+        not_checked = newest.split("Not checked:")[1]
         for item in ("A full run with a model", "Installing the plugin", "Founders reading", "not run", "Windows"):
             self.assertIn(item, not_checked)
+        english = read_text(os.path.join(ROOT, "README.md"))
+        self.assertIn("A full session with a model is still ahead", english)
+        self.assertIn("written and not run", english)
+        self.assertIn("[CHANGELOG.md](CHANGELOG.md)", english)
+        self.assertIn("not been tried in other agents", english)
         self.assertEqual(read_json(os.path.join(ROOT, "evals", "pricing-pincer.json"))["status"], "written, not run")
 
     def test_every_skill_has_scenarios_for_a_run_with_a_model_and_none_claims_a_result(self):
@@ -362,6 +383,175 @@ class DocumentationTest(unittest.TestCase):
         hebrew = read_text(os.path.join(ROOT, "README.he.md")).split("\n")
         shape = lambda lines: [re.match(r"^(#+|- |\| |```|\d+\. )?", line).group(0) for line in lines if line.strip()]
         self.assertEqual(shape(hebrew), shape(english))
+
+
+class ReadmeTest(unittest.TestCase):
+    """What the two READMEs show a visitor: the pictures, the parts, the links and the engine's own output."""
+
+    LABELS = {"README.md": ("**What it does:**", "**What to provide:**", "**What you get back:**", "**Example prompts:**"),
+              "README.he.md": ("**מה הוא עושה:**", "**מה נותנים:**", "**מה מקבלים:**", "**דוגמאות לבקשות:**")}
+
+    def text(self, name):
+        return read_text(os.path.join(ROOT, name))
+
+    def test_every_picture_exists_in_a_dark_and_a_light_version(self):
+        for name in READMES:
+            text = self.text(name)
+            pictures = set(re.findall(r'srcset="(assets/[\w-]+\.png)"', text) + re.findall(r'<img [^>]*src="(assets/[\w-]+\.png)"', text))
+            self.assertEqual(len(pictures), 1 + 2 * len(make_assets.STRIPS), name)
+            for path in pictures:
+                self.assertTrue(os.path.isfile(os.path.join(ROOT, *path.split("/"))), path)
+            for strip, _maker in make_assets.STRIPS:
+                self.assertIn('srcset="assets/%s.png"' % strip, text)
+                self.assertIn('srcset="assets/%s-light.png"' % strip, text)
+        self.assertTrue(os.path.isfile(os.path.join(ROOT, "assets", "social-preview.png")))
+
+    def test_the_pictures_are_the_ones_the_generator_draws(self):
+        drawn = make_assets.drawings()
+        self.assertEqual(len(drawn), 2 + 2 * len(make_assets.STRIPS))
+        for name, svg in drawn:
+            self.assertEqual(read_text(os.path.join(ROOT, "assets", "src", name + ".svg")), svg, "run python3 tools/make_assets.py")
+            self.assertTrue(os.path.isfile(os.path.join(ROOT, "assets", name + ".png")), name)
+        self.assertEqual(sorted(os.listdir(os.path.join(ROOT, "assets"))), sorted([name + ".png" for name, _svg in drawn] + ["src"]))
+        self.assertEqual(sorted(os.listdir(os.path.join(ROOT, "assets", "src"))), sorted(name + ".svg" for name, _svg in drawn))
+
+    def test_the_numbers_in_the_pictures_are_the_example_ventures_numbers(self):
+        """The price picture shows the corridor of the venture whose report the README prints."""
+        english = report.render(fixture("saas"), TABLES, STRINGS, "en")
+        for line in ("- Floor: 2,000", "- Ceiling, all value: 12,000", "- Ceiling, proven value only: 7,500",
+                     "| 1,500 | below the floor |", "| 3,000 | inside the corridor |"):
+            self.assertIn(line, english)
+        picture = dict(make_assets.drawings())["proof-and-price"]
+        for words in ("floor 2,000", "ceiling 12,000", "proven 7,500", ">1,500<", ">3,000<"):
+            self.assertIn(words, picture)
+        self.assertIn("Is 1,500 a month too low?", dict(make_assets.drawings())["header"])
+
+    def test_no_picture_names_a_real_company(self):
+        words = " ".join(svg for _name, svg in make_assets.drawings())
+        for name in ("Dan Launchpad", "Claimly", "Siemens", "Y Combinator", "Tel Aviv"):
+            self.assertNotIn(name, words, name)
+
+    def test_each_part_has_the_same_four_labels(self):
+        for name in READMES:
+            text = self.text(name)
+            for label in self.LABELS[name]:
+                self.assertEqual(text.count(label), len(make_assets.STRIPS), "%s: %s" % (name, label))
+        for title in ("### The Route", "### Whom to reach, and how", "### The conversation and the organization",
+                      "### Proof and price", "### Complementary routes", "### What every skill holds to"):
+            self.assertIn("\n%s\n" % title, self.text("README.md"))
+
+    def test_every_skill_is_named_in_a_part(self):
+        for name in READMES:
+            parts = self.text(name).split("\n## ")[2]
+            for skill in build.SKILLS:
+                self.assertIn("`%s`" % skill, parts, "%s does not say where %s belongs" % (name, skill))
+
+    def test_every_link_in_the_contents_lands_on_a_heading(self):
+        slug = lambda heading: re.sub(r"[^\w\- ]", "", heading.lower()).strip().replace(" ", "-")
+        for name in READMES:
+            text = self.text(name)
+            slugs = set(slug(heading) for heading in re.findall(r"^#{2,3} (.+)$", "\n".join(prose(text)), re.M))
+            anchors = re.findall(r"\]\(#([^)]+)\)", text)
+            self.assertEqual(len(anchors), 17, name)
+            for anchor in anchors:
+                self.assertIn(anchor, slugs, "%s: %s" % (name, anchor))
+
+    def test_the_install_lines_are_the_marketplace_and_the_plugin(self):
+        market = read_json(os.path.join(ROOT, ".claude-plugin", "marketplace.json"))
+        plugin = read_json(os.path.join(PLUGIN, ".claude-plugin", "plugin.json"))
+        self.assertEqual(plugin["repository"], "https://github.com/Nimrod-Zemel/bizdev-cbo")
+        for name in READMES:
+            text = self.text(name)
+            self.assertIn("/plugin marketplace add Nimrod-Zemel/bizdev-cbo\n/plugin install %s@%s\n" % (plugin["name"], market["name"]), text)
+            self.assertIn("git clone %s\ncd bizdev-cbo/%s\nzip -r ../../bizdev-cbo.plugin .\n" % (plugin["repository"], market["plugins"][0]["source"][2:]), text)
+            self.assertIn(plugin["repository"] + "/actions/workflows/ci.yml/badge.svg", text)
+
+    def test_the_report_in_the_readme_is_what_the_engine_prints(self):
+        for name, lang in zip(READMES, ("en", "he")):
+            shown = re.search(r"```console\n\$ python3 (\S+) report --state (\S+) --lang (\w+)\n(.*?)```", self.text(name), re.S)
+            self.assertEqual(shown.group(1, 2, 3), ("bizdev-cbo/skills/pricing-pincer/scripts/pincer.py", "tests/fixtures/saas.json", lang))
+            self.assertEqual(shown.group(4), report.render(fixture("saas"), TABLES, STRINGS, lang), name)
+
+    def test_the_version_in_the_readmes_is_the_version(self):
+        self.assertIn("\nVersion %s. " % __version__, self.text("README.md"))
+        self.assertEqual(re.findall(r"\d+\.\d+\.\d+", self.text("README.he.md").split("## ")[0]), [__version__])
+
+    def test_the_badges_claim_what_the_security_page_states(self):
+        """No badge says the skills stay off the network: the model researches a lead with the tools it has. The engines do stay off it."""
+        security = read_text(os.path.join(ROOT, "SECURITY.md"))
+        self.assertIn("Python, standard library only", security)
+        self.assertIn("It opens no network connection", security)
+        for name in READMES:
+            text = self.text(name)
+            self.assertEqual(len(re.findall(r"^\[!\[", text, re.M)), 6, name)
+            self.assertIn("[![Python packages: none](https://img.shields.io/badge/python_packages-none-3FB27F.svg)](SECURITY.md)", text)
+            self.assertNotIn("network-none", text)
+
+    def test_no_source_is_named_as_a_conversation(self):
+        """By the owner's decision of 1 December 2026: what did not come from a written guide is the combined knowledge and experience of several managers in the field."""
+        phrases = ("conversations with the author", "the author's conversations", "author's conversations",
+                   "\u05d4\u05e9\u05d9\u05d7\u05d5\u05ea \u05e2\u05dd \u05d4\u05de\u05d7\u05d1\u05e8",
+                   "\u05d4\u05e9\u05d9\u05d7\u05d5\u05ea \u05d5\u05d4\u05d4\u05e2\u05e8\u05d5\u05ea \u05e9\u05dc \u05d4\u05de\u05d7\u05d1\u05e8")
+        for path in files(*TEXT):
+            if path == os.path.join("tests", "test_repo.py") or path.startswith(AUTHORS_OWN + os.sep):
+                continue
+            text = read_text(os.path.join(ROOT, path)).lower()
+            for phrase in phrases:
+                self.assertNotIn(phrase, text, path)
+        self.assertIn("the combined knowledge and experience of several managers in the field", self.text("README.md"))
+        self.assertIn("\u05d9\u05d3\u05e2 \u05de\u05e6\u05e8\u05e4\u05d9 \u05d5\u05e0\u05d9\u05e1\u05d9\u05d5\u05df \u05e9\u05dc \u05de\u05e1\u05e4\u05e8 \u05de\u05e0\u05d4\u05dc\u05d9\u05dd \u05d1\u05ea\u05d7\u05d5\u05dd", self.text("README.he.md"))
+
+
+class CreditsTest(unittest.TestCase):
+    """Every file that follows someone else's work says so, and is listed with its source and its license."""
+
+    MARK = re.compile(r"^(?:#|<!--) THIRD-PARTY: ([\w-]+)", re.M)
+
+    def sections(self):
+        found = {}
+        for block in re.split(r"^## ", read_text(os.path.join(ROOT, "THIRD_PARTY_NOTICES.md")), flags=re.M)[1:]:
+            marker = re.search(r"^- Marker: `THIRD-PARTY: ([\w-]+)`", block, re.M)
+            if marker:
+                found[marker.group(1)] = block
+        return found
+
+    def test_the_first_line_credits_the_page_structure(self):
+        for name in READMES:
+            self.assertTrue(read_text(os.path.join(ROOT, name)).startswith(
+                "<!-- THIRD-PARTY: founder-skills (page structure, rewritten). See THIRD_PARTY_NOTICES.md. -->\n"), name)
+
+    def test_every_marked_file_is_listed(self):
+        sections = self.sections()
+        marked = []
+        for path in files(*TEXT):
+            if path.startswith("licenses" + os.sep):
+                continue
+            for source in self.MARK.findall(read_text(os.path.join(ROOT, path))):
+                marked.append(path)
+                self.assertIn(source, sections, "%s is marked %s, and the notices have no such source" % (path, source))
+                self.assertIn("- `%s`:" % path.replace(os.sep, "/"), sections[source], "%s is marked and not listed" % path)
+        self.assertEqual(marked, ["README.he.md", "README.md"])
+
+    def test_every_listed_file_exists_and_is_marked(self):
+        for source, block in self.sections().items():
+            listed = re.findall(r"^- `([\w./-]+)`:", block, re.M)
+            self.assertTrue(listed, source)
+            for path in listed:
+                self.assertIn("THIRD-PARTY: %s" % source, read_text(os.path.join(ROOT, *path.split("/"))), path)
+
+    def test_every_source_has_a_full_commit_and_its_license_text(self):
+        sections = self.sections()
+        self.assertEqual(sorted(sections), ["founder-skills"])
+        for source, block in sections.items():
+            self.assertRegex(block, r"- Commit: `[0-9a-f]{40}`", source)
+            self.assertRegex(block, r"- Source: https://github\.com/\S+", source)
+            text = re.search(r"- License text: `(licenses/[\w.-]+)`", block).group(1)
+            self.assertGreater(len(read_text(os.path.join(ROOT, *text.split("/")))), 5000, text)
+        self.assertEqual(sorted(os.listdir(os.path.join(ROOT, "licenses"))),
+                         sorted(os.path.basename(re.search(r"`(licenses/[\w.-]+)`", block).group(1)) for block in sections.values()))
+        license_text = read_text(os.path.join(ROOT, "licenses", "Apache-2.0-lool-ventures.txt"))
+        self.assertIn("Copyright 2026 lool ventures", license_text)
+        self.assertIn("END OF TERMS AND CONDITIONS", license_text)
 
 
 class MutationToolTest(unittest.TestCase):
@@ -413,7 +603,6 @@ class LicenceTest(unittest.TestCase):
     def test_no_third_party_code_and_the_notice_says_so(self):
         notice = read_text(os.path.join(ROOT, "THIRD_PARTY_NOTICES.md"))
         self.assertIn("No third-party code is distributed in this repository.", notice)
-        self.assertFalse(os.path.exists(os.path.join(ROOT, "licenses")))
         markers = re.compile(r"(adapted from|copied from|derived from|vendored from|SPDX-License-Identifier|\(c\) 20|©)", re.I)
         for path in files(".py"):
             if path == os.path.join("tests", "test_repo.py"):

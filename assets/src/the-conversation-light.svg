@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="400" viewBox="0 0 1600 400" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F7F4EC"/><stop offset="1" stop-color="#EFEADD"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M1 1 L11 6 L1 11" fill="none" stroke="#14213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<rect width="1600" height="400" fill="url(#bg)"/>
+<rect x="96" y="44" width="470" height="280" rx="18" fill="#FFFFFF" fill-opacity="0.9" stroke="#14213D" stroke-opacity="0.55" stroke-width="2"/>
+<text x="126" y="88" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#14213D" fill-opacity="1.0" text-anchor="start" letter-spacing="0">the lead sheet</text>
+<circle cx="142" cy="140" r="15" fill="#3FB27F" fill-opacity="1.0"/>
+<path d="M135 141 l5 6 l10 -12" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="178" y="144" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="600" fill="#14213D" fill-opacity="1.0" text-anchor="start" letter-spacing="0">opened three branches this year</text>
+<text x="178" y="172" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#5C6B8A" fill-opacity="1.0" text-anchor="start" letter-spacing="0">a fact: their own announcement</text>
+<circle cx="142" cy="224" r="15" fill="#F2B134" fill-opacity="1.0"/>
+<text x="142" y="231" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">?</text>
+<text x="178" y="228" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="600" fill="#14213D" fill-opacity="1.0" text-anchor="start" letter-spacing="0">claims are still keyed by hand</text>
+<text x="178" y="256" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#5C6B8A" fill-opacity="1.0" text-anchor="start" letter-spacing="0">a hypothesis: to check in the call</text>
+<text x="331" y="362" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="400" fill="#5C6B8A" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">research before the call</text>
+<rect x="626" y="44" width="380" height="280" rx="18" fill="#FFFFFF" fill-opacity="0.9" stroke="#14213D" stroke-opacity="0.55" stroke-width="2"/>
+<text x="656" y="88" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#14213D" fill-opacity="1.0" text-anchor="start" letter-spacing="0">after the call</text>
+<rect x="656" y="116" width="68" height="96" rx="12" fill="#FFFFFF" fill-opacity="0.9" stroke="#14213D" stroke-opacity="0.55" stroke-width="2"/>
+<text x="690" y="178" font-family="'Inter Display', Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="46" font-weight="800" fill="#14213D" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">B</text>
+<circle cx="690" cy="252" r="15" fill="#3FB27F" fill-opacity="1.0"/>
+<path d="M683 253 l5 6 l10 -12" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="740" y="116" width="68" height="96" rx="12" fill="#FFFFFF" fill-opacity="0.9" stroke="#14213D" stroke-opacity="0.55" stroke-width="2"/>
+<text x="774" y="178" font-family="'Inter Display', Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="46" font-weight="800" fill="#14213D" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">A</text>
+<circle cx="774" cy="252" r="15" fill="#F2B134" fill-opacity="1.0"/>
+<text x="774" y="259" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">?</text>
+<rect x="824" y="116" width="68" height="96" rx="12" fill="#FFFFFF" fill-opacity="0.9" stroke="#14213D" stroke-opacity="0.55" stroke-width="2"/>
+<text x="858" y="178" font-family="'Inter Display', Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="46" font-weight="800" fill="#14213D" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">N</text>
+<circle cx="858" cy="252" r="15" fill="#3FB27F" fill-opacity="1.0"/>
+<path d="M851 253 l5 6 l10 -12" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="908" y="116" width="68" height="96" rx="12" fill="#FFFFFF" fill-opacity="0.9" stroke="#14213D" stroke-opacity="0.55" stroke-width="2"/>
+<text x="942" y="178" font-family="'Inter Display', Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="46" font-weight="800" fill="#14213D" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">T</text>
+<circle cx="942" cy="252" r="14" fill="none" stroke="#14213D" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="816" y="362" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="400" fill="#5C6B8A" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">four letters, from what was said</text>
+<rect x="1066" y="44" width="466" height="280" rx="18" fill="#FFFFFF" fill-opacity="0.9" stroke="#14213D" stroke-opacity="0.55" stroke-width="2"/>
+<text x="1096" y="88" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#14213D" fill-opacity="1.0" text-anchor="start" letter-spacing="0">who has to say yes</text>
+<rect x="1410" y="62" width="96" height="36" rx="18" fill="#F2B134" fill-opacity="0.16" stroke="#F2B134" stroke-width="2"/>
+<text x="1458.0" y="86" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#14213D" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">yellow</text>
+<circle cx="1108" cy="126" r="10" fill="#3FB27F" fill-opacity="1.0"/>
+<text x="1130" y="133" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500" fill="#14213D" fill-opacity="1.0" text-anchor="start" letter-spacing="0">the champion</text>
+<circle cx="1108" cy="172" r="10" fill="none" stroke="#14213D" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="1130" y="179" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500" fill="#14213D" fill-opacity="0.6" text-anchor="start" letter-spacing="0">the economic buyer</text>
+<circle cx="1108" cy="218" r="10" fill="#3FB27F" fill-opacity="1.0"/>
+<text x="1130" y="225" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500" fill="#14213D" fill-opacity="1.0" text-anchor="start" letter-spacing="0">the end user</text>
+<circle cx="1108" cy="264" r="10" fill="#F2B134" fill-opacity="1.0"/>
+<text x="1130" y="271" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500" fill="#14213D" fill-opacity="1.0" text-anchor="start" letter-spacing="0">IT and security</text>
+<circle cx="1322" cy="126" r="10" fill="none" stroke="#14213D" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="1344" y="133" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500" fill="#14213D" fill-opacity="0.6" text-anchor="start" letter-spacing="0">procurement &amp; legal</text>
+<circle cx="1322" cy="172" r="10" fill="#F2B134" fill-opacity="1.0"/>
+<text x="1344" y="179" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500" fill="#14213D" fill-opacity="1.0" text-anchor="start" letter-spacing="0">finance</text>
+<circle cx="1322" cy="218" r="10" fill="#E5534B" fill-opacity="1.0"/>
+<text x="1344" y="225" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500" fill="#14213D" fill-opacity="1.0" text-anchor="start" letter-spacing="0">the blocker</text>
+<text x="1299" y="362" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="400" fill="#5C6B8A" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">the colour of the deal, by the map</text>
+</svg>

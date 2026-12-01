@@ -20,10 +20,12 @@ bizdev-cbo/                         the plugin
       _core/                        the shared core, copied in by the build
 core/bizdev_core/                   the shared core, the one place it is edited
 core/shared.json                    the shared tables, the one place they are edited
-tools/                              build.py, guide.py, mutate.py
+tools/                              build.py, guide.py, mutate.py, make_assets.py
 tests/                              the suite and example ventures
 docs/                               this file, assumptions, specification, guides
 evals/                              scenarios for a run with a model
+assets/                             the README pictures and their SVG sources, drawn by tools/make_assets.py
+licenses/                           the license text of every source listed in THIRD_PARTY_NOTICES.md
 ```
 
 A skill folder works on its own. That is why the shared core is copied into each skill by `tools/build.py` and not imported from outside it, and why the agents are generated from files inside the skill.

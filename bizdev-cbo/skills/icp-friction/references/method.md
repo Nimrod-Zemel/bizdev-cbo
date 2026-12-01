@@ -1,6 +1,6 @@
 # ICP and market friction: the method in one page
 
-Source: the author's conversations of 26 November 2026 and his notes of 28 November 2026, chapter 1 of Dan Launchpad's sales guide (V3), and the coalition selling guide for the rule that only currency counts. This skill has no written guide of its own.
+Source: the combined knowledge and experience of several managers in the field, chapter 1 of Dan Launchpad's sales guide (V3), and the coalition selling guide for the rule that only currency counts. This skill has no written guide of its own.
 
 ## The ICP is a process
 

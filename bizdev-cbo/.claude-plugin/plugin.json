@@ -1,6 +1,6 @@
 {
   "name": "bizdev-cbo",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Business development skills for early-stage founders, built on Dan Launchpad's guides. Nine skills and one that routes between them: the customer profile, direct sales, the sales call, coalition selling, Proof of Value, pricing, the funnel, indirect go-to-market and the Advisory Board. Each interviews first, computes in code and leaves the decision to the founder.",
   "author": {
     "name": "Nimrod Zemel",

@@ -9,4 +9,4 @@ skill folder works on its own. Edit it here, never in a skill's copy.
 Standard library only. No network, no subprocess, no environment reads.
 """
 
-CORE_VERSION = "0.2.0"
+CORE_VERSION = "0.2.1"

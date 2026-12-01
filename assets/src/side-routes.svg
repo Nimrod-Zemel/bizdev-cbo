@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="400" viewBox="0 0 1600 400" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0E1830"/><stop offset="1" stop-color="#18284D"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M1 1 L11 6 L1 11" fill="none" stroke="#F7F4EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<rect width="1600" height="400" fill="url(#bg)"/>
+<rect x="96" y="44" width="690" height="280" rx="18" fill="#F7F4EC" fill-opacity="0.06" stroke="#F7F4EC" stroke-opacity="0.55" stroke-width="2"/>
+<text x="126" y="88" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#F7F4EC" fill-opacity="1.0" text-anchor="start" letter-spacing="0">before a distributor</text>
+<rect x="576" y="62" width="184" height="36" rx="18" fill="#E5534B" fill-opacity="0.16" stroke="#E5534B" stroke-width="2"/>
+<text x="668.0" y="86" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#F7F4EC" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">the gate is closed</text>
+<circle cx="142" cy="132" r="15" fill="#3FB27F" fill-opacity="1.0"/>
+<path d="M135 133 l5 6 l10 -12" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="172" y="139" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500" fill="#F7F4EC" fill-opacity="1.0" text-anchor="start" letter-spacing="0">sold it yourself, twice or more</text>
+<circle cx="142" cy="192" r="15" fill="#3FB27F" fill-opacity="1.0"/>
+<path d="M135 193 l5 6 l10 -12" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="172" y="199" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500" fill="#F7F4EC" fill-opacity="1.0" text-anchor="start" letter-spacing="0">a written case study</text>
+<circle cx="142" cy="252" r="15" fill="#3FB27F" fill-opacity="1.0"/>
+<path d="M135 253 l5 6 l10 -12" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="172" y="259" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500" fill="#F7F4EC" fill-opacity="1.0" text-anchor="start" letter-spacing="0">the sales cycle, described</text>
+<circle cx="480" cy="132" r="15" fill="#E5534B" fill-opacity="1.0"/>
+<path d="M475 127 l10 10 M485 127 l-10 10" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+<text x="510" y="139" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500" fill="#F7F4EC" fill-opacity="1.0" text-anchor="start" letter-spacing="0">a price list and the margin</text>
+<circle cx="480" cy="192" r="15" fill="#3FB27F" fill-opacity="1.0"/>
+<path d="M473 193 l5 6 l10 -12" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="510" y="199" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500" fill="#F7F4EC" fill-opacity="1.0" text-anchor="start" letter-spacing="0">installs without a founder</text>
+<circle cx="480" cy="252" r="15" fill="#E5534B" fill-opacity="1.0"/>
+<path d="M475 247 l10 10 M485 247 l-10 10" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+<text x="510" y="259" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500" fill="#F7F4EC" fill-opacity="1.0" text-anchor="start" letter-spacing="0">the kit for the partner</text>
+<text x="441" y="362" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="400" fill="#93A3C4" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">a gate of six, before you approach one</text>
+<rect x="846" y="44" width="686" height="280" rx="18" fill="#F7F4EC" fill-opacity="0.06" stroke="#F7F4EC" stroke-opacity="0.55" stroke-width="2"/>
+<text x="876" y="88" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#F7F4EC" fill-opacity="1.0" text-anchor="start" letter-spacing="0">what the venture needs most</text>
+<circle cx="892" cy="132" r="10" fill="none" stroke="#F7F4EC" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="916" y="139" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="500" fill="#F7F4EC" fill-opacity="0.6" text-anchor="start" letter-spacing="0">the management challenge</text>
+<line x1="1206" y1="132" x2="1266" y2="132" stroke="#F7F4EC" stroke-opacity="0.8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1292" y="139" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="500" fill="#F7F4EC" fill-opacity="0.6" text-anchor="start" letter-spacing="0">a CEO Mentor</text>
+<circle cx="892" cy="194" r="10" fill="#3FB27F" fill-opacity="1.0"/>
+<text x="916" y="201" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#F7F4EC" fill-opacity="1.0" text-anchor="start" letter-spacing="0">the business breakthrough</text>
+<line x1="1206" y1="194" x2="1266" y2="194" stroke="#F7F4EC" stroke-opacity="0.8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1292" y="201" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#F7F4EC" fill-opacity="1.0" text-anchor="start" letter-spacing="0">a Rainmaker</text>
+<circle cx="892" cy="256" r="10" fill="none" stroke="#F7F4EC" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="916" y="263" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="500" fill="#F7F4EC" fill-opacity="0.6" text-anchor="start" letter-spacing="0">building trust</text>
+<line x1="1206" y1="256" x2="1266" y2="256" stroke="#F7F4EC" stroke-opacity="0.8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1292" y="263" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="500" fill="#F7F4EC" fill-opacity="0.6" text-anchor="start" letter-spacing="0">a Domain Expert</text>
+<text x="1189" y="362" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="400" fill="#93A3C4" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">the need picks the kind of advisor</text>
+</svg>

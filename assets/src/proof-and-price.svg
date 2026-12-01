@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="400" viewBox="0 0 1600 400" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0E1830"/><stop offset="1" stop-color="#18284D"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M1 1 L11 6 L1 11" fill="none" stroke="#F7F4EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<rect width="1600" height="400" fill="url(#bg)"/>
+<rect x="96" y="44" width="470" height="280" rx="18" fill="#F7F4EC" fill-opacity="0.06" stroke="#F7F4EC" stroke-opacity="0.55" stroke-width="2"/>
+<text x="126" y="88" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#F7F4EC" fill-opacity="1.0" text-anchor="start" letter-spacing="0">the agreement, clause by clause</text>
+<rect x="126" y="116" width="124" height="36" rx="18" fill="#E5534B" fill-opacity="0.16" stroke="#E5534B" stroke-width="2"/>
+<text x="188.0" y="140" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#F7F4EC" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">must</text>
+<circle cx="286" cy="134" r="11" fill="#E5534B" fill-opacity="1.0"/>
+<circle cx="320" cy="134" r="11" fill="#E5534B" fill-opacity="1.0"/>
+<circle cx="354" cy="134" r="11" fill="#E5534B" fill-opacity="1.0"/>
+<circle cx="388" cy="134" r="11" fill="#E5534B" fill-opacity="1.0"/>
+<circle cx="422" cy="134" r="11" fill="#E5534B" fill-opacity="1.0"/>
+<text x="476" y="141" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="19" font-weight="400" fill="#F7F4EC" fill-opacity="0.9" text-anchor="start" letter-spacing="0">5 of 5</text>
+<rect x="126" y="180" width="124" height="36" rx="18" fill="#F2B134" fill-opacity="0.16" stroke="#F2B134" stroke-width="2"/>
+<text x="188.0" y="204" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#F7F4EC" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">wanted</text>
+<circle cx="286" cy="198" r="11" fill="#F2B134" fill-opacity="1.0"/>
+<circle cx="320" cy="198" r="11" fill="#F2B134" fill-opacity="1.0"/>
+<circle cx="354" cy="198" r="11" fill="#F2B134" fill-opacity="1.0"/>
+<circle cx="388" cy="198" r="11" fill="none" stroke="#F7F4EC" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 5"/>
+<circle cx="422" cy="198" r="11" fill="none" stroke="#F7F4EC" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="476" y="205" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="19" font-weight="400" fill="#F7F4EC" fill-opacity="0.9" text-anchor="start" letter-spacing="0">3 of 5</text>
+<rect x="126" y="244" width="124" height="36" rx="18" fill="#3FB27F" fill-opacity="0.16" stroke="#3FB27F" stroke-width="2"/>
+<text x="188.0" y="268" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#F7F4EC" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">jackpot</text>
+<circle cx="286" cy="262" r="11" fill="#3FB27F" fill-opacity="1.0"/>
+<circle cx="320" cy="262" r="11" fill="none" stroke="#F7F4EC" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 5"/>
+<circle cx="354" cy="262" r="11" fill="none" stroke="#F7F4EC" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 5"/>
+<circle cx="388" cy="262" r="11" fill="none" stroke="#F7F4EC" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="476" y="269" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="19" font-weight="400" fill="#F7F4EC" fill-opacity="0.9" text-anchor="start" letter-spacing="0">1 of 4</text>
+<text x="331" y="362" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="400" fill="#93A3C4" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">fourteen clauses, in three tiers</text>
+<rect x="788.0" y="150" width="352.0" height="64" rx="5" fill="#3FB27F" fill-opacity="0.34"/>
+<rect x="1140.0" y="150" width="288.0" height="64" rx="5" fill="#3FB27F" fill-opacity="0.14"/>
+<line x1="788.0" y1="112" x2="788.0" y2="252" stroke="#F7F4EC" stroke-width="3" stroke-linecap="round"/>
+<line x1="1428.0" y1="112" x2="1428.0" y2="252" stroke="#F7F4EC" stroke-width="3" stroke-linecap="round"/>
+<line x1="1140.0" y1="150" x2="1140.0" y2="214" stroke="#F7F4EC" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="4 6"/>
+<text x="788.0" y="92" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#F7F4EC" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">floor 2,000</text>
+<text x="788.0" y="282" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#93A3C4" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">from the full cost</text>
+<text x="1428.0" y="92" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#F7F4EC" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">ceiling 12,000</text>
+<text x="1428.0" y="282" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#93A3C4" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">from the customer's value</text>
+<text x="1140.0" y="138" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#93A3C4" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">proven 7,500</text>
+<circle cx="756.0" cy="182" r="11" fill="#E5534B" fill-opacity="1.0"/>
+<text x="738.0" y="189" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#F7F4EC" fill-opacity="1.0" text-anchor="end" letter-spacing="0">1,500</text>
+<circle cx="852.0" cy="182" r="11" fill="#3FB27F" fill-opacity="1.0"/>
+<text x="872.0" y="189" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#F7F4EC" fill-opacity="1.0" text-anchor="start" letter-spacing="0">3,000</text>
+<text x="1034" y="189" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#F7F4EC" fill-opacity="0.9" text-anchor="middle" letter-spacing="0">the corridor</text>
+<text x="1108.0" y="362" font-family="Inter, 'Inter Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="400" fill="#93A3C4" fill-opacity="1.0" text-anchor="middle" letter-spacing="0">a floor, a ceiling, and what each price leaves</text>
+</svg>

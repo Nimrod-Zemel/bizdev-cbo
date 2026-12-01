@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.2.1 (2026-12-01)
+
+Documentation, and the wording of sources. No engine code changed.
+
+### The READMEs
+
+- Rebuilt in the page design of the author's other repositories: a header picture, a strip for the route and for each of the four lanes, one block for each under the same four labels, getting started, how it works, development, acknowledgments and contact. `README.he.md` mirrors `README.md` line for line.
+- `tools/make_assets.py` draws the pictures. The SVG sources are in `assets/src/`, and a test compares them with what the tool draws. The rendered files are in `assets/`.
+- The page structure is credited where it came from: a marker line at the top of both READMEs, an entry in `THIRD_PARTY_NOTICES.md`, and the license text in `licenses/`.
+- The report shown in the READMEs is the pricing engine's own output for an example venture. A test compares the two.
+- The lists of what was checked and what was not moved from the README to this file.
+
+### Sources
+
+- What does not come from a written guide is named as the combined knowledge and experience of several managers in the field: in the READMEs, in `docs/SOURCES.md`, and in the source lines of `direct-sales` and `icp-friction`.
+- In `direct-sales`, seven rules of conduct show that source beside them.
+
+### Checked, and not checked
+
+Checked on every push:
+
+- The test suite, on Linux and on macOS, with Python 3.9 and with Python 3.13.
+- Every generated file is fresh: the shared core and the shared tables copied into every skill, the entry scripts, the agents, and the numbers in the READMEs.
+- Every section of every guide is accounted for in a skill, and what is quoted from a guide is verbatim.
+- The self-check of every engine.
+- Mutation tests: every engine and the shared core are changed in one small way at a time, and a test must notice. The changes that make no real difference are listed, with the reason, in `tools/mutants_accepted.json`.
+
+Checked by hand for this version: `claude plugin validate` on the marketplace and on the plugin, and the suite on Python 3.9 to 3.14.
+
+Not checked:
+
+- A full run with a model: the interviews, the hand-over from the routing skill to the others, the three pricing roles as sub-agents and the gate. The pieces are tested one by one. No flow was ever run in a live session.
+- Installing the plugin from this repository, in Claude Code or as a plugin file.
+- Founders reading a report, a brief or a plan.
+- The scenarios in `evals/` are written and not run.
+- Real cases. Every venture in the tests is invented.
+- Windows.
+- The page as GitHub renders it, in dark and in light. The pictures were looked at as files.
+
 ## 0.2.0 (2026-11-30)
 
 The whole plugin: nine skills, the skill that routes between them, and the ground they share. Everything is built from the author's own guides and rulings. Additions from outside sources wait for his approval and none is in a skill.

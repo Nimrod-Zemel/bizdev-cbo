@@ -1,6 +1,6 @@
 # Direct sales: the method in one page
 
-Source: the author's conversations and rulings of 26 and 28 November 2026, Dan Launchpad's sales guide (V3), the traffic-light guide, the indirect go-to-market guide and the coalition selling guide. This is the direct go-to-market guide the author marked as missing on 26 November 2026. It has no written guide of its own yet.
+Source: the combined knowledge and experience of several managers in the field, the author's rulings of 26 and 28 November 2026, Dan Launchpad's sales guide (V3), the traffic-light guide, the indirect go-to-market guide and the coalition selling guide. This is the direct go-to-market guide the author marked as missing on 26 November 2026. It has no written guide of its own yet.
 
 ## The idea
 
