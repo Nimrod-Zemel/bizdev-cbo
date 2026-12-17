@@ -440,9 +440,38 @@ class ReadmeTest(unittest.TestCase):
                       "### Proof and price", "### Complementary routes", "### What every skill holds to"):
             self.assertIn("\n%s\n" % title, self.text("README.md"))
 
+    def test_the_list_near_the_top_is_what_the_folders_hold(self):
+        """By the owner's request of 17 December 2026: a short list of the skills and the agents, early in both READMEs."""
+        skills = sorted(os.listdir(os.path.join(PLUGIN, "skills")))
+        agents = sorted(leaf[:-3] for leaf in os.listdir(os.path.join(PLUGIN, "agents")))
+        self.assertEqual((len(skills), len(agents)), (10, 3))
+        named = read_json(os.path.join(PLUGIN, "skills", "bizdev-cbo", "data", "tables.json"))["skills"]
+        order = []
+        for name, lang, heading, count in (("README.md", "en", "## What is inside", "Ten skills and three agents"),
+                                           ("README.he.md", "he", "## \u05de\u05d4 \u05d9\u05e9 \u05d1\u05e4\u05e0\u05d9\u05dd",
+                                            "\u05e2\u05e9\u05e8\u05d4 \u05e1\u05e7\u05d9\u05dc\u05d9\u05dd \u05d5\u05e9\u05dc\u05d5\u05e9\u05d4 \u05e1\u05d5\u05db\u05e0\u05d9\u05dd")):
+            text = self.text(name)
+            sections = text.split("\n## ")
+            self.assertTrue(sections[1].startswith(heading[3:] + "\n"), "%s: the list is the first section" % name)
+            self.assertLess(text.index(heading), text.index("<picture>"), name)
+            listed = re.findall(r"^- \*\*(.+?)\*\* \(\[`([\w-]+)`\]\(([^)]+)\)\): \S", sections[1], re.M)
+            self.assertEqual(len(listed), len(sections[1].split("\n- ")) - 1, "%s: a line of the list has another form" % name)
+            self.assertIn(count, sections[1])
+            self.assertEqual(sorted(leaf for _label, leaf, link in listed if link == "bizdev-cbo/skills/" + leaf), skills, name)
+            self.assertEqual(sorted(leaf for _label, leaf, link in listed if link == "bizdev-cbo/agents/%s.md" % leaf), agents, name)
+            self.assertEqual(len(listed), len(skills) + len(agents), name)
+            self.assertEqual([leaf for _label, leaf, _link in listed][:len(skills)][0], "bizdev-cbo", name)
+            labels = dict((leaf, label) for label, leaf, _link in listed)
+            for row in named:
+                self.assertEqual(labels[row["id"]], row[lang], "%s names %s differently from the routing skill" % (name, row["id"]))
+            order.append([leaf for _label, leaf, _link in listed])
+        self.assertEqual(order[0], order[1])
+
     def test_every_skill_is_named_in_a_part(self):
         for name in READMES:
-            parts = self.text(name).split("\n## ")[2]
+            parts = [section for section in self.text(name).split("\n## ") if "<picture>" in section]
+            self.assertEqual(len(parts), 1, name)
+            parts = parts[0]
             for skill in build.SKILLS:
                 self.assertIn("`%s`" % skill, parts, "%s does not say where %s belongs" % (name, skill))
 
@@ -452,7 +481,7 @@ class ReadmeTest(unittest.TestCase):
             text = self.text(name)
             slugs = set(slug(heading) for heading in re.findall(r"^#{2,3} (.+)$", "\n".join(prose(text)), re.M))
             anchors = re.findall(r"\]\(#([^)]+)\)", text)
-            self.assertEqual(len(anchors), 17, name)
+            self.assertEqual(len(anchors), 18, name)
             for anchor in anchors:
                 self.assertIn(anchor, slugs, "%s: %s" % (name, anchor))
 

@@ -20,8 +20,32 @@ Version 0.2.1. The engines are tested on every push. A full session with a model
 
 [עברית: README.he.md](README.he.md)
 
+## What is inside
+
+Ten skills and three agents, in one plugin. Every skill is a folder that also works on its own.
+
+**Skills**, in [`bizdev-cbo/skills/`](bizdev-cbo/skills):
+
+- **The routing skill** ([`bizdev-cbo`](bizdev-cbo/skills/bizdev-cbo)): where to start, and which skill comes next.
+- **ICP and market friction** ([`icp-friction`](bizdev-cbo/skills/icp-friction)): the customer profile as a living document, and the signs customers give.
+- **Funnel and pipeline** ([`funnel-pipeline`](bizdev-cbo/skills/funnel-pipeline)): where leads stop, and what a customer costs to win in each channel.
+- **Sales call** ([`sales-call`](bizdev-cbo/skills/sales-call)): research on the lead, the BANT questions, and the review after the call.
+- **Direct sales** ([`direct-sales`](bizdev-cbo/skills/direct-sales)): every lead with its next step, the list for the week, and the effort log.
+- **Coalition selling** ([`coalition-selling`](bizdev-cbo/skills/coalition-selling)): the seven figures behind a deal with an organization, and the colour of the deal.
+- **Proof of Value** ([`proof-of-value`](bizdev-cbo/skills/proof-of-value)): the agreement with a design partner, clause by clause, and a brief for the lawyer.
+- **Pricing pincer** ([`pricing-pincer`](bizdev-cbo/skills/pricing-pincer)): a floor from the cost, a ceiling from the customer's value, and the corridor between them.
+- **Indirect go-to-market** ([`indirect-gtm`](bizdev-cbo/skills/indirect-gtm)): the readiness gate before a distributor, screening a partner, and the agreement.
+- **Advisory Board** ([`advisory-board`](bizdev-cbo/skills/advisory-board)): the kind of advisor the venture needs now, and what is expected of each.
+
+**Agents**, in [`bizdev-cbo/agents/`](bizdev-cbo/agents). Three roles the pricing skill works through:
+
+- **Cost role** ([`pricing-cost`](bizdev-cbo/agents/pricing-cost.md)): builds the full cost picture. It never sees the customer's value.
+- **Value role** ([`pricing-value`](bizdev-cbo/agents/pricing-value.md)): builds the customer's economic value. It never sees the venture's costs.
+- **Evidence role** ([`pricing-evidence`](bizdev-cbo/agents/pricing-evidence.md)): reads both, and says how far the proof carries each price.
+
 ## Contents
 
+- [What is inside](#what-is-inside)
 - [What it does](#what-it-does)
   - [The Route](#the-route)
   - [Whom to reach, and how](#whom-to-reach-and-how)
@@ -336,7 +360,7 @@ In numbers, measured by the build:
 - 145 interview questions, 51 of them asked before anything is computed.
 - 179 rules written as data, where the author can read and change them.
 - 7 source guides, with 61 sections accounted for one by one.
-- 694 tests.
+- 695 tests.
 <!-- stats:end -->
 
 The design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). What each skill rests on: [docs/SOURCES.md](docs/SOURCES.md). What the engines do with your files, and their limits: [SECURITY.md](SECURITY.md). What was checked for each version, and what was not: [CHANGELOG.md](CHANGELOG.md).

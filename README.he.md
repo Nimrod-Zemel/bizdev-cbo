@@ -20,8 +20,32 @@
 
 לקריאה באנגלית: [README.md](README.md)
 
+## מה יש בפנים
+
+עשרה סקילים ושלושה סוכנים, בפלאגין אחד. כל סקיל הוא תיקייה שעובדת גם לבדה.
+
+**הסקילים**, בתיקייה [`bizdev-cbo/skills`](bizdev-cbo/skills):
+
+- **סקיל הניתוב** ([`bizdev-cbo`](bizdev-cbo/skills/bizdev-cbo)): מאיפה מתחילים, ואיזה סקיל בא אחר כך.
+- **חידוד ICP וחיכוך שוק** ([`icp-friction`](bizdev-cbo/skills/icp-friction)): פרופיל הלקוח כמסמך חי, והסימנים שלקוחות נותנים.
+- **משפך ופייפליין** ([`funnel-pipeline`](bizdev-cbo/skills/funnel-pipeline)): איפה לידים נעצרים, וכמה עולה לרכוש לקוח בכל ערוץ.
+- **שיחת מכירה** ([`sales-call`](bizdev-cbo/skills/sales-call)): מחקר על הליד, שאלות ה-BANT, והסיכום שאחרי השיחה.
+- **מכירה ישירה** ([`direct-sales`](bizdev-cbo/skills/direct-sales)): כל ליד עם הצעד הבא שלו, הרשימה לשבוע, ויומן המאמץ.
+- **מכירה קואליציונית** ([`coalition-selling`](bizdev-cbo/skills/coalition-selling)): שבע הפיגורות שמאחורי עסקה מול ארגון, וצבע העסקה.
+- **הוכחת ערך ורמזור ההסכם** ([`proof-of-value`](bizdev-cbo/skills/proof-of-value)): ההסכם עם Design Partner, סעיף אחרי סעיף, ודף הנחיות לעורך הדין.
+- **תמחור במלקחיים** ([`pricing-pincer`](bizdev-cbo/skills/pricing-pincer)): רצפה מהעלות, תקרה מהערך ללקוח, והמסדרון שביניהן.
+- **מכירה עקיפה** ([`indirect-gtm`](bizdev-cbo/skills/indirect-gtm)): שער המוכנות לפני מפיץ, סינון של שותף, וההסכם איתו.
+- **בורד יועצים** ([`advisory-board`](bizdev-cbo/skills/advisory-board)): סוג היועץ שהמיזם צריך עכשיו, ומה מצופה מכל יועץ.
+
+**הסוכנים**, בתיקייה [`bizdev-cbo/agents`](bizdev-cbo/agents). שלושה תפקידים שסקיל התמחור עובד דרכם:
+
+- **תפקיד העלות** ([`pricing-cost`](bizdev-cbo/agents/pricing-cost.md)): בונה את התמונה המלאה של העלות. הוא לא רואה את הערך ללקוח.
+- **תפקיד הערך** ([`pricing-value`](bizdev-cbo/agents/pricing-value.md)): בונה את הערך הכלכלי ללקוח. הוא לא רואה את העלויות של המיזם.
+- **תפקיד הראיות** ([`pricing-evidence`](bizdev-cbo/agents/pricing-evidence.md)): קורא את שני הצדדים, ואומר עד איזה גובה הראיות מחזיקות כל מחיר.
+
 ## תוכן
 
+- [מה יש בפנים](#מה-יש-בפנים)
 - [מה זה עושה](#מה-זה-עושה)
   - [המסלול](#המסלול)
   - [למי ואיך מגיעים](#למי-ואיך-מגיעים)
@@ -201,7 +225,7 @@
 - **מאמץ מהפעולה הראשונה.** כל פעולה נרשמת עם הזמן שלקחה, כדי שאפשר יהיה לבנות בהמשך תהליך קבוע ממה שנמדד.
 - **תיק מיזם אחד.** כל הסקילים קוראים וכותבים את אותו `venture.json`. ליד נרשם פעם אחת, וכל הסקילים רואים אותו.
 
-> ההוראות של הסוכן עצמו נמצאות בתיקייה [`bizdev-cbo/skills/`](bizdev-cbo/skills), קובץ `SKILL.md` לכל סקיל, למי שסקרן.
+> ההוראות של הסוכן עצמו נמצאות בתיקייה [`bizdev-cbo/skills`](bizdev-cbo/skills), קובץ `SKILL.md` לכל סקיל, למי שסקרן.
 
 ## איך מתחילים
 
@@ -228,7 +252,7 @@ zip -r ../../bizdev-cbo.plugin .
 
 ### סקיל אחד לבדו
 
-כל תיקייה תחת [`bizdev-cbo/skills/`](bizdev-cbo/skills) היא גם סקיל רגיל בפורמט הפתוח [Agent Skills](https://agentskills.io), והמנוע והנתונים שלו בתוכה. אפשר להעתיק תיקייה כזאת לכל סוכן שטוען סקילים ומריץ Python. הסקילים נבנו ל-Claude ועוד לא נוסו בסוכנים אחרים.
+כל תיקייה תחת [`bizdev-cbo/skills`](bizdev-cbo/skills) היא גם סקיל רגיל בפורמט הפתוח [Agent Skills](https://agentskills.io), והמנוע והנתונים שלו בתוכה. אפשר להעתיק תיקייה כזאת לכל סוכן שטוען סקילים ומריץ Python. הסקילים נבנו ל-Claude ועוד לא נוסו בסוכנים אחרים.
 
 ### למה לצפות בפעם הראשונה
 
@@ -336,7 +360,7 @@ $ python3 bizdev-cbo/skills/pricing-pincer/scripts/pincer.py report --state test
 - בבנקים 145 שאלות ראיון, מתוכן 51 נשאלות לפני כל חישוב.
 - נכתבו 179 כללים כנתונים, במקום שבו המחבר יכול לקרוא ולשנות אותם.
 - נקראו 7 מדריכי מקור, ולכל אחד מ-61 הסעיפים שלהם יש מקום.
-- נכתבו 694 טסטים.
+- נכתבו 695 טסטים.
 <!-- stats:end -->
 
 התכנון: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). על מה כל סקיל נשען: [docs/SOURCES.md](docs/SOURCES.md). מה המנועים עושים עם הקבצים שלכם, והמגבלות שלהם: [SECURITY.md](SECURITY.md). מה נבדק בכל גרסה ומה לא: [CHANGELOG.md](CHANGELOG.md).
@@ -355,7 +379,7 @@ python3 -B -m unittest discover -s tests -t tests   # הטסטים
 
 רוב השינויים הם שינוי בכלל או בשאלה, ואלה קובצי JSON:
 
-1. עורכים טבלה תחת `bizdev-cbo/skills/<name>/data/`, או טבלה משותפת תחת `core/`.
+1. עורכים טבלה תחת `bizdev-cbo/skills/<name>/data`, או טבלה משותפת תחת `core`.
 2. מריצים את שלוש הפקודות.
 3. עושים commit. ה-CI חוזר עליהן על Linux ועל macOS, עם Python 3.9 ועם Python 3.13, מריץ את הבדיקה העצמית של כל מנוע, ומריץ את בדיקות המוטציה.
 
@@ -403,4 +427,4 @@ licenses/                   טקסט הרישיון של כל מקור, כלשו
 
 ## רישיון
 
-הקוד והתיעוד ברישיון [Apache 2.0](LICENSE). המדריכים בתיקייה [`docs/guides/`](docs/guides/README.md) אינם קוד פתוח: כל הזכויות שמורות.
+הקוד והתיעוד ברישיון [Apache 2.0](LICENSE). המדריכים בתיקייה [`docs/guides`](docs/guides/README.md) אינם קוד פתוח: כל הזכויות שמורות.
