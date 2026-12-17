@@ -45,10 +45,14 @@ class Command:
 
 
 class Skill:
-    """What one skill is: where its data lives, what it may set and what it can do."""
+    """What one skill is: where its data lives, what it may set and what it can do.
+
+    "refer" says which of its findings another skill handles. "visits" is False for a skill no
+    referral can point to: when it writes the venture file, nothing is noted on what the others referred.
+    """
 
     def __init__(self, name, prog, version, package_dir, section, settable=(), ledger_commands=(),
-                 lists=None, commands=(), check=None, on_move=None, refer=None):
+                 lists=None, commands=(), check=None, on_move=None, refer=None, visits=True):
         self.name, self.prog, self.version = name, prog, version
         self.package_dir = package_dir
         self.scripts_dir = os.path.dirname(package_dir)
@@ -61,6 +65,7 @@ class Skill:
         self.check = check
         self.on_move = on_move
         self.refer = refer
+        self.visits = visits
 
     def read(self, name):
         with open(os.path.join(self.data_dir, name), encoding="utf-8") as handle:
@@ -465,7 +470,8 @@ def run(skill, args, tables, shared, parser):
             payload["out"] = args.out
         if not command.write:
             return _emit(payload, strings, lang)
-    referrals.record(data, skill.name, skill.refer(ctx) if skill.refer else [], today)
+    if skill.visits:
+        referrals.record(data, skill.name, skill.refer(ctx) if skill.refer else [], today)
     return _emit(_persist(args, data, payload), strings, lang)
 
 
@@ -559,6 +565,8 @@ def check_data(skill, tables, shared, bank, strings):
             problems.append("the refers table names a finding no rule raises: %s" % row.get("code"))
     if bool(tables.get("refers")) != bool(skill.refer):
         problems.append("a skill refers onward with a refers table and a refer function, both or neither")
+    if skill.refer and not skill.visits:
+        problems.append("a skill that refers onward also records its visits")
     for path, key in sorted(fixed_choices(tables, shared).items()):
         if key not in vocab:
             problems.append("%s takes its values from a table that does not exist: %s" % (path, key))

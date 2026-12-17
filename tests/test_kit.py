@@ -753,6 +753,14 @@ class ReferTest(Workspace):
         self.assertEqual(self.run_json("bump", "--state", self.state, "--write", skill=self.make(name="third-skill"))[0], 0)
         self.assertEqual(self.kept()["demo-skill"]["since"], ["quiet-skill", "third-skill"])
 
+    def test_a_skill_no_referral_points_to_leaves_no_trace_of_its_visit(self):
+        aside = self.make(name="aside-skill", visits=False)
+        before = self.kept()
+        code, payload = self.run_json("bump", "--state", self.state, "--write", skill=aside)
+        self.assertEqual((code, payload["count"], payload["written"]), (0, 1, self.state))
+        self.assertEqual(self.kept(), before)
+        self.assertEqual(self.saved()["demo"]["count"], 1)
+
     def test_a_venture_file_with_broken_referrals_is_refused(self):
         data = self.saved()
         data["referrals"] = ["x"]
@@ -774,6 +782,8 @@ class ReferDataTest(DataCheckTest):
         self.assertEqual(self.problems(tables=unknown, refer=refer), ["the refers table names a finding no rule raises: nowhere"])
         empty = self.change(TABLES, lambda tables: tables.update(refers=[]))
         self.assertEqual(self.problems(tables=empty), [])
+        self.assertEqual(self.problems(tables=refers, refer=refer, visits=False), ["a skill that refers onward also records its visits"])
+        self.assertEqual(self.problems(visits=False), [])
 
 
 if __name__ == "__main__":

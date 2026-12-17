@@ -36,6 +36,8 @@ python3 <skill>/scripts/call.py <command> --state venture.json --lang he
 
 Exit codes: 0 ok, 1 there are questions for the founder, 2 stop, 10 error. Output is JSON, except `sheet` and `prep`, which print Markdown, or write it with `--out`. The venture file is written only with `--write`.
 
+The commands and what they print are the whole interface. A field or a value a command does not take is refused, and the message lists what it does take. There is no need to read the source or the data files.
+
 | Command | What it does |
 | --- | --- |
 | `init` | Create a new venture file |
@@ -64,7 +66,7 @@ Exit codes: 0 ok, 1 there are questions for the founder, 2 stop, 10 error. Outpu
 
 ### 1. The venture file and the lead
 
-If the founder has a `venture.json`, use it. Otherwise `init --state venture.json --write`. Ask before writing a file into a folder the founder did not name. Run `lead --state venture.json` and use the lead if it is there. Otherwise add it:
+If the founder has a `venture.json`, use it. Otherwise `init --state venture.json --write`. Ask before writing a file into a folder the founder did not name. Until the file exists, `interview` runs with no `--state`: ask its questions as they are, and ask about the file beside them, never in place of one. Run `lead --state venture.json` and use the lead if it is there. Otherwise add it:
 
 ```
 python3 <skill>/scripts/call.py lead --state venture.json --write --add name="Acme Insurance" customer_type=enterprise channel=event source=cold

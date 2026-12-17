@@ -1,5 +1,47 @@
 # Changelog
 
+## 0.4.1 (2026-12-17)
+
+What four short sessions with a model showed, fixed. `docs/LIVE_RUN.md` is the record of the sessions: how they were run, what they showed and what they do not show. The sessions ran on the ten skills of version 0.3.0. The guest skill of version 0.4.0 was not part of them, and its folder is not changed here.
+
+### Each of the ten skills
+
+- Says that `interview` runs before a venture file exists, so the first questions do not wait for the founder's word on where the file goes, and that the question about the file never takes the place of one of the engine's questions.
+- Says that the commands and what they print are the whole interface: a field or a value a command does not take is refused, and the message lists what it does take. In the first sessions the model read the source and the data files to learn both.
+
+### Pricing
+
+- Says that the answers to the diagnosis of a negative corridor are a conversation that no command records, and that the work on the profile belongs to another skill.
+
+### Referrals
+
+- What the super agent writes to the venture file is no longer noted on the other skills' referrals as a visit. No referral points to the super agent.
+
+### Checked, and not checked
+
+Checked on every push:
+
+- The test suite, on Linux and on macOS, with Python 3.9 and with Python 3.13.
+- Every generated file is fresh: the shared core and the shared tables copied into every skill, the entry scripts, the agents, and the numbers in the READMEs.
+- Every section of every guide is accounted for in a skill, and what is quoted from a guide is verbatim.
+- The self-check of every engine.
+- Mutation tests: every engine and the shared core are changed in one small way at a time, and a test must notice. The changes that make no real difference are listed, with the reason, in `tools/mutants_accepted.json`.
+- Every twin is the folder its lock records: a change to a guest skill that is made here only fails the tests.
+- The two sides of a referral agree: every row of the super agent's table is a finding the skill it comes from really refers, and every finding a skill refers is in the table.
+- What each of the ten skills now says of its engine is true of it: the interview runs with no venture file, and a wrong field or value is refused with the list of the right ones.
+
+Checked by hand for this version: `claude plugin validate` on the marketplace and on the plugin, the suite on Python 3.9 to 3.14, and the four sessions with a model. In them a model played the host on a copy of the plugin folder, and the builder wrote the founder's side.
+
+Not checked:
+
+- A full run with a model through the installed plugin: a whole route from end to end, the three pricing roles as sub-agents and the gate. The sessions that were run covered the way in, three hand-overs, the way back to the super agent and two referrals, with one model that was handed the list of skills.
+- The guest skill with a model, and the guest skill against the copy in its own repository for this version. Its folder was not touched, and the lock agrees.
+- Installing the plugin from this repository, in Claude Code or as a plugin file.
+- Founders reading a report, a brief or a plan.
+- The scenarios in `evals/` are written and not run.
+- Real cases. Every venture in the tests is invented.
+- Windows.
+
 ## 0.4.0 (2026-12-17)
 
 A guest skill joins the package: Traffic-Light Pilot Agreements, the twin of a folder in a repository of its own.

@@ -354,6 +354,11 @@ class DocumentationTest(unittest.TestCase):
             self.assertIn(item, not_checked)
         english = read_text(os.path.join(ROOT, "README.md"))
         self.assertIn("A full session with a model is still ahead", english)
+        self.assertIn("[docs/LIVE_RUN.md](docs/LIVE_RUN.md)", english)
+        record = read_text(os.path.join(ROOT, "docs", "LIVE_RUN.md"))
+        for must in ("Not through an installed plugin.", "The founder's side was written by the builder",
+                     "That list is the host's own report.", "### What the sessions do not show", "That the plugin installs"):
+            self.assertIn(must, record)
         self.assertIn("written and not run", english)
         self.assertIn("[CHANGELOG.md](CHANGELOG.md)", english)
         self.assertIn("not been tried in other agents", english)
@@ -500,6 +505,18 @@ class ReadmeTest(unittest.TestCase):
         own = read_text(os.path.join(PLUGIN, "skills", "bizdev-cbo", "SKILL.md"))
         self.assertNotIn("## Back to the super agent", own)
         self.assertIn("Every one of the nine ends by sending the founder back here.", own)
+
+    def test_every_skill_says_what_the_first_live_sessions_showed_was_missing(self):
+        """Two sessions with a model on 17 December 2026: the model read the source to learn what the page did not say."""
+        whole = ("The commands and what they print are the whole interface. A field or a value a command does not take is refused, "
+                 "and the message lists what it does take. There is no need to read the source or the data files.")
+        first = ("Ask before writing a file into a folder the founder did not name. Until the file exists, `interview` runs with no "
+                 "`--state`: ask its questions as they are, and ask about the file beside them, never in place of one.")
+        for name in sorted(build.SKILLS):
+            text = read_text(os.path.join(PLUGIN, "skills", name, "SKILL.md"))
+            engine = text.split("\n## The engine\n")[1].split("\n## ")[0]
+            self.assertEqual(engine.count("\n" + whole + "\n"), 1, name)
+            self.assertEqual(text.count(first), 1, name)
 
     def test_every_skill_is_named_in_a_part(self):
         for name in READMES:

@@ -178,7 +178,7 @@ def data_problems(tables, shared, strings):
 
 SKILL = kit.Skill(
     name="bizdev-cbo", prog="cbo", version=__version__, package_dir=HERE, section="cbo", settable=("cbo.",),
-    ledger_commands=("log",), check=data_problems, lists={"skills": "skills"},
+    ledger_commands=("log",), check=data_problems, lists={"skills": "skills"}, visits=False,
     commands=[
         kit.Command("route", route),
         kit.Command("matrix", matrix),

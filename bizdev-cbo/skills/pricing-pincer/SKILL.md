@@ -35,6 +35,8 @@ python3 <skill>/scripts/pincer.py <command> --state venture.json --lang he
 
 Exit codes: 0 ok, 1 there are questions for the founder, 2 stop, 10 error. Output is JSON, except `report` and `equation`, which print Markdown. The venture file is written only with `--write`. Use `--lang en` for English.
 
+The commands and what they print are the whole interface. A field or a value a command does not take is refused, and the message lists what it does take. There is no need to read the source or the data files.
+
 | Command | What it does |
 | --- | --- |
 | `init` | Create a new venture file |
@@ -65,7 +67,7 @@ Exit codes: 0 ok, 1 there are questions for the founder, 2 stop, 10 error. Outpu
 
 ### 1. Open or create the venture file
 
-If the founder has a `venture.json`, use it. Otherwise `init --state venture.json --write`. Ask before writing a file into a folder the founder did not name.
+If the founder has a `venture.json`, use it. Otherwise `init --state venture.json --write`. Ask before writing a file into a folder the founder did not name. Until the file exists, `interview` runs with no `--state`: ask its questions as they are, and ask about the file beside them, never in place of one.
 
 ### 2. Interview
 
@@ -109,7 +111,7 @@ Ask the founder every `challenges` question the roles raised.
 
 Run `corridor --state venture.json`.
 
-- **Exit 2, negative corridor:** stop. Present the three diagnosis questions from the output and work through them with the founder. Do not run `roi`, do not suggest lowering the price.
+- **Exit 2, negative corridor:** stop. Present the three diagnosis questions from the output and work through them with the founder. Do not run `roi`, do not suggest lowering the price. The answers to the three questions are a conversation: no command records them. The work on the profile itself belongs to another skill, and the super agent points to it.
 - **Exit 1:** something is missing or unproven. Ask the founder the findings. `corridor_unproven` means the corridor exists only on value nobody has proven yet: say so plainly.
 
 ### 5. The founder's prices and the evidence role

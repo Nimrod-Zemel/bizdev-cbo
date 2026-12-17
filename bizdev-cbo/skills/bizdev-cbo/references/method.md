@@ -65,7 +65,7 @@ A referral is a pointer and a question, never a ruling, and it never changes the
 - Routing stays in this skill alone. The other skills name each other in their boundaries, and none of them picks a route. Each of the nine ends by sending the founder back here.
 - By the author's ruling of 17 December 2026 this skill is called the super agent, the other skills record what they find for another skill in the venture file, and one table here turns a finding into a skill. The rows of that table are a proposal that waits for his ruling.
 - Three skills refer nothing onward in this version: the sales call, coalition selling and the Advisory Board.
-- A referral that points to a skill is not removed when the founder goes there. It turns into a note when that skill writes the file, and it goes when the skill that raised it writes again and the finding is gone.
+- A referral that points to a skill is not removed when the founder goes there. It turns into a note when that skill writes the file, and it goes when the skill that raised it writes again and the finding is gone. What the super agent itself writes is not a visit: no referral points to it.
 - The assignment of skills to the cells of the table is the author's proposal in the specification.
 - The founder names the stage. By what the venture is seen to have reached the growth infrastructure is an open question for the author, so the engine detects nothing and shows the guide's lines for each stage.
 - With no initial product the engine asks and still shows the route. It does not refuse.

@@ -15,7 +15,7 @@ import sys
 import tempfile
 import unittest
 
-from helpers import ROOT, SHARED, call_json, engine_of, kit, read_json, read_text, skill_folder
+from helpers import ROOT, SHARED, call, call_json, engine_of, kit, read_json, read_text, skill_folder
 from test_guide import load_tool
 
 build = load_tool("build")
@@ -210,6 +210,34 @@ class EverySkillTest(unittest.TestCase):
         for node in ast.walk(skill.tree):
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "form":
                 self.assertIn(node.args[0].value, skill.tables.get("forms", {}))
+
+    @per_skill
+    def test_the_interview_runs_before_a_venture_file_exists(self, skill):
+        """SKILL.md says so: the first questions do not wait for the founder's word on where the file goes."""
+        code, payload = call_json(skill.engine.main, ["interview", "--lang", "en"])
+        self.assertEqual((code, payload["status"]), (1, "ask"))
+        self.assertEqual(len(payload["next"]), 3)
+        self.assertTrue(all(question["why"] for question in payload["next"]))
+        refused = call_json(skill.engine.main, ["interview", "--lang", "en", "--write"])
+        self.assertEqual(refused[0], 10, "nothing is written without a place to write it")
+
+    @per_skill
+    def test_a_wrong_field_or_value_is_refused_with_what_is_taken(self, skill):
+        """SKILL.md says so, so that nobody has to read the source to learn the fields of a record."""
+        folder = tempfile.mkdtemp(prefix="skill-")
+        self.addCleanup(shutil.rmtree, folder, True)
+        path = os.path.join(folder, "venture.json")
+        self.assertEqual(call_json(skill.engine.main, ["init", "--state", path, "--write"])[0], 0)
+        code, out, err = call(skill.engine.main, ["set", "--state", path, "venture.customer_type=huge"])
+        self.assertEqual((code, out), (10, ""))
+        self.assertIn("venture.customer_type must be one of: sme, enterprise", err)
+        if "log" in skill.parser.command_names:
+            code, out, err = call(skill.engine.main, ["log", "--state", path, "--add", "date=2026-12-01", "kind=research", "nope=1"])
+            self.assertEqual((code, out), (10, ""))
+            self.assertIn("unknown field: nope. The fields are: ", err)
+            code, out, err = call(skill.engine.main, ["log", "--state", path, "--add", "date=2026-12-01", "kind=nothing"])
+            self.assertEqual((code, out), (10, ""))
+            self.assertIn("kind must be one of: research, ", err)
 
     @per_skill
     def test_skill_md_frontmatter(self, skill):

@@ -73,7 +73,7 @@ Every skill built after pricing-pincer runs on `kit`. The skill describes itself
 | Rules | A rule table in JSON names a finding, its severity and the conditions under which it is raised |
 | Rows with conditions | A table row can carry its own conditions, checked like a rule. The traffic light of a deal, the readiness gate before a distributor and the routes are written that way |
 | Documents | A command returns blocks, and `kit` writes them as Markdown to the screen or to `--out` |
-| Referrals | After every command that writes, `kit` records what the skill refers onward, and notes the skill's visit on what the others referred |
+| Referrals | After every command that writes, `kit` records what the skill refers onward, and notes the skill's visit on what the others referred. The super agent is the one skill no referral points to, so its own writes are not noted |
 | Self-check | The data files are checked for shape and for both languages, and the source for what it imports and calls |
 
 What counts as a problem is written in the skill's rule tables, where the author can read it and change it. The code only works out the facts the rules ask about, such as how many days a lead has been in its stage.

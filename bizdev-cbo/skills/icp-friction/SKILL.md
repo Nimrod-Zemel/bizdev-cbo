@@ -34,6 +34,8 @@ python3 <skill>/scripts/icp.py <command> --state venture.json --lang he
 
 Exit codes: 0 ok, 1 there are questions for the founder, 2 stop, 10 error. Output is JSON, except `profile`, which prints Markdown, or writes it with `--out`. The venture file is written only with `--write`.
 
+The commands and what they print are the whole interface. A field or a value a command does not take is refused, and the message lists what it does take. There is no need to read the source or the data files.
+
 | Command | What it does |
 | --- | --- |
 | `init` | Create a new venture file |
@@ -58,7 +60,7 @@ Exit codes: 0 ok, 1 there are questions for the founder, 2 stop, 10 error. Outpu
 
 ### 1. The venture file and the interview
 
-If the founder has a `venture.json`, use it. Otherwise `init --state venture.json --write`. Ask before writing a file into a folder the founder did not name. Run `interview --state venture.json` and ask the questions in `next`, each with its `why`. The interview walks through four topics (`topics`): the idea and the product, the market and the problem space, the fit between them, and the profile itself. Record each answer verbatim with `answer --id I02 --write --stdin`.
+If the founder has a `venture.json`, use it. Otherwise `init --state venture.json --write`. Ask before writing a file into a folder the founder did not name. Until the file exists, `interview` runs with no `--state`: ask its questions as they are, and ask about the file beside them, never in place of one. Run `interview --state venture.json` and ask the questions in `next`, each with its `why`. The interview walks through four topics (`topics`): the idea and the product, the market and the problem space, the fit between them, and the profile itself. Record each answer verbatim with `answer --id I02 --write --stdin`.
 
 ### 2. The profile
 

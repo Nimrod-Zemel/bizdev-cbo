@@ -16,7 +16,7 @@ Ask an AI how to sell and it answers before it asks. You get a price it made up,
 
 It covers five things: the route (where to start, and what comes next), whom to reach and how, the conversation and the organization, proof and price, and two complementary routes, partners and advisors.
 
-Version 0.4.0. The engines are tested on every push. A full session with a model is still ahead: [the roadmap](ROADMAP.md) says what is built and what is next.
+Version 0.4.1. The engines are tested on every push. Four short sessions with a model were run on 17 December 2026, and [docs/LIVE_RUN.md](docs/LIVE_RUN.md) says what they showed. A full session with a model is still ahead: [the roadmap](ROADMAP.md) says what is built and what is next.
 
 [עברית: README.he.md](README.he.md)
 
@@ -366,7 +366,7 @@ In numbers, measured by the build:
 - 145 interview questions, 51 of them asked before anything is computed.
 - 183 rules written as data, where the author can read and change them.
 - 7 source guides, with 61 sections accounted for one by one.
-- 764 tests.
+- 768 tests.
 <!-- stats:end -->
 
 The design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). What each skill rests on: [docs/SOURCES.md](docs/SOURCES.md). What the engines do with your files, and their limits: [SECURITY.md](SECURITY.md). What was checked for each version, and what was not: [CHANGELOG.md](CHANGELOG.md).
@@ -409,7 +409,7 @@ core/                       the code and the tables every skill shares, copied i
 tools/                      build, guide coverage, mutation tests, the picture generator
 tests/                      unittest suite, and invented example ventures
 evals/                      scenarios for a run with a model, written and not run
-docs/                       architecture, sources, assumptions, specification, releasing
+docs/                       architecture, sources, assumptions, specification, releasing, sessions with a model
 docs/guides/                reading copies of the guides, all rights reserved
 assets/                     the pictures of this page and their SVG sources
 licenses/                   the license text of every source, unmodified
