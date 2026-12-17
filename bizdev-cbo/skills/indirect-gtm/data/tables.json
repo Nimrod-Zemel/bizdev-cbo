@@ -230,6 +230,9 @@
     {"id": "channel", "he": "אצל לקוחות מסווגים אין הקלטות. התחליף: תחקיר כתוב בפורמט קבוע בתוך 24 שעות מכל פגישה, כחובה חוזית.", "en": "With classified customers there are no recordings. The substitute: a written debrief in a fixed format within 24 hours of every meeting, as a contractual duty."}
   ],
   "settings": {"trial_days": 90, "weekly_days": 90, "cycles_to_first_deal": 2},
+  "refers": [
+    {"code": "gate_closed"}
+  ],
   "rules": {
     "gate": [
       {"code": "gate_open", "severity": "note", "params": {}, "when": [{"path": "closed", "op": "missing"}]},

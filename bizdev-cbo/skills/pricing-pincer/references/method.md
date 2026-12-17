@@ -96,6 +96,10 @@ Gross and net: every deal is recorded in two numbers, list and actual, with the 
 
 Why is this the price, what proves someone will pay it, what is the margin structure and where is it going, what is the discount discipline, and what happens when you raise the price. `investor` prints them with the command that answers each.
 
+## What it refers onward
+
+A skill never calls another skill. When a finding here stands on another skill's ground, the engine records it in the venture file, and the super agent asks the founder whether to go to the skill that handles it. This skill records three such findings: a negative corridor, a negative corridor where the customer's value is below even the full cost, and a corridor that rests on value nobody has proven yet. Which skill handles it is written in the super agent's table, not here. The record is renewed every time this skill writes the venture file.
+
 ## What the engine does not do
 
 It does not pick a price, does not give a capture range, does not draft contract clauses and does not verify that the numbers the founder gave are true.

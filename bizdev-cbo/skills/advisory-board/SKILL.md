@@ -106,6 +106,10 @@ The founder approaches an advisor only with this page in hand. Then draft the ou
 
 When an advisor joins, record `status=engaged`. The engagement letter and the advisor agreement go to the venture's lawyer: `tools` says who prepares what. Every quarter draft the update with the founder, what moved, what is stuck and one ask of each advisor, and record its date with `last_update`. The engine asks when an active advisor went more than a quarter without one.
 
+## Back to the super agent
+
+When this skill's part is done, or the founder asks what comes next, go back to the super agent: load the skill `bizdev-cbo` (the host lists it as `bizdev-cbo:bizdev-cbo`, and its file is `<skill>/../bizdev-cbo/SKILL.md`) and run its `route` on the same `venture.json`. It names the next step, and it puts to the founder what this skill found that another skill handles. If it is not installed, say what was done and what stays open.
+
 ## Boundaries
 
 - An agent or a finder paid by commission belongs to `indirect-gtm`. The same person is not paid in equity and in commission for the same work, and the engine asks when both are recorded.

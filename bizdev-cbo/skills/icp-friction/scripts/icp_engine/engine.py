@@ -9,7 +9,7 @@ profile is a process, and the founder decides when it is sharp enough.
 import os
 
 from . import __version__
-from ._core import kit, ledger, state as st
+from ._core import kit, ledger, referrals, state as st
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -100,6 +100,11 @@ def signs(ctx, args):
             "without_a_sign": sum(1 for talk in talks_of(ctx) if not talk.get("signs")), "findings": found}
 
 
+def refer(ctx):
+    """What this skill refers onward: a lead that gave a sign and is not yet in a Proof of Value."""
+    return referrals.from_findings(ctx.tables["refers"], signs(ctx, None)["findings"])
+
+
 def channels(ctx, args):
     """The channels to the first conversations: who the people are in each, and what was done through it."""
     plans = st.get(ctx.data, "icp.plans") or []
@@ -132,7 +137,7 @@ def outreach(ctx, args):
 
 SKILL = kit.Skill(
     name="icp-friction", prog="icp", version=__version__, package_dir=HERE, section="icp", settable=("icp.",),
-    ledger_commands=("lead", "talk", "next", "log"),
+    ledger_commands=("lead", "talk", "next", "log"), refer=refer,
     lists={"topics": "topics", "currencies": "currencies"},
     commands=[
         kit.Command("profile", profile, document=True),

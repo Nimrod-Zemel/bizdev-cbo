@@ -50,6 +50,20 @@
     {"id": "infra_built", "of": "infra", "label_he": "מה בונים", "label_en": "What is built", "he": "תהליך מוגדר, קבוע ואוטומטי ככל האפשר: ה-Cookie Cutter.", "en": "A defined, fixed process, automated as far as possible: the Cookie Cutter."},
     {"id": "infra_decision", "of": "infra", "label_he": "ההחלטה", "label_en": "The decision", "he": "באילו נקודות בתהליך הכי נכון להכניס אוטומציה.", "en": "At which points of the process automation fits best."}
   ],
+  "referrals": [
+    {"id": "pricing_negative", "from": "pricing-pincer", "code": "negative_corridor", "to": "icp-friction", "when": [], "he": "התקרה נמוכה מהרצפה. השאלה היא פרופיל הלקוח וההתאמה, ולא המחיר.", "en": "The ceiling is below the floor. The question is the customer profile and the fit, not the price."},
+    {"id": "pricing_below_cost", "from": "pricing-pincer", "code": "negative_corridor_below_cost", "to": "icp-friction", "when": [], "he": "הערך ללקוח נמוך אפילו מהעלות המלאה. השאלה היא פרופיל הלקוח וההתאמה, ולא המחיר.", "en": "The customer's value is below even the full cost. The question is the customer profile and the fit, not the price."},
+    {"id": "pricing_unproven", "from": "pricing-pincer", "code": "corridor_unproven", "to": "proof-of-value", "when": [], "he": "המסדרון נשען על ערך שעוד לא הוכח. הוכחת ערך היא המקום להוכיח אותו.", "en": "The corridor rests on value that is not proven yet. A Proof of Value is where it gets proven."},
+    {"id": "icp_sign", "from": "icp-friction", "code": "sign_to_pov", "to": "proof-of-value", "when": [], "he": "הופיעו סימני נכונות לנסות או לשלם. הצעד שאחרי סימן הוא הוכחת ערך, ולא עסקה מלאה.", "en": "Signs of willingness to try or to pay appeared. The step after a sign is a Proof of Value, not a full deal."},
+    {"id": "sales_no_measure", "from": "direct-sales", "code": "pov_without_measure", "to": "proof-of-value", "when": [], "he": "הליד נמצא בהוכחת ערך בלי מדד הצלחה.", "en": "The lead is in a Proof of Value with no success measure."},
+    {"id": "sales_no_end", "from": "direct-sales", "code": "pov_without_end", "to": "proof-of-value", "when": [], "he": "הליד נמצא בהוכחת ערך בלי תאריך סיום.", "en": "The lead is in a Proof of Value with no end date."},
+    {"id": "sales_free", "from": "direct-sales", "code": "free_not_recorded", "to": "pricing-pincer", "when": [], "he": "הוכחת הערך בחינם או במחיר סמלי, וההנחה לא רשומה מול מחיר מחירון.", "en": "The Proof of Value is free or at a symbolic price, and the discount is not recorded against a list price."},
+    {"id": "pov_champion", "from": "proof-of-value", "code": "champion_cannot_reach", "to": "coalition-selling", "when": [{"path": "customer_type", "op": "eq", "value": "enterprise"}], "he": "האלוף לא יכול להביא את התוצאות למי שמחליט על הכסף. בארגון גדול זו המפה של מי שצריך להגיד כן.", "en": "The champion cannot carry the results to whoever decides on the money. In a large organization that is the map of who has to say yes."},
+    {"id": "funnel_cost_price", "from": "funnel-pipeline", "code": "cost_above_value", "to": "pricing-pincer", "when": [], "he": "עלות רכישת לקוח בערוץ הזה גבוהה מערך חיי הלקוח שנתתם. צד אחד של זה הוא המחיר והערך ללקוח.", "en": "Winning a customer in this channel costs more than the lifetime value you gave. One side of that is the price and the customer's value."},
+    {"id": "funnel_cost_channel", "from": "funnel-pipeline", "code": "cost_above_value", "to": "icp-friction", "when": [], "he": "עלות רכישת לקוח בערוץ הזה גבוהה מערך חיי הלקוח שנתתם. הצד השני הוא הערוץ עצמו: מאיפה מגיעות השיחות הראשונות.", "en": "Winning a customer in this channel costs more than the lifetime value you gave. The other side is the channel itself: where the first conversations come from."},
+    {"id": "gate_sold", "from": "indirect-gtm", "code": "gate_closed", "detail": "sold", "to": "direct-sales", "when": [], "he": "השער לפני שותף סגור: עוד לא סגרתם בעצמכם שתי עסקאות או שני פיילוטים בתשלום. מה שהמייסד לא הצליח למכור, מפיץ לא ימכור.", "en": "The gate before a partner is closed: you have not closed two deals or paid pilots yourselves yet. What the founder could not sell, a distributor will not sell."},
+    {"id": "gate_price_list", "from": "indirect-gtm", "code": "gate_closed", "detail": "price_list", "to": "pricing-pincer", "when": [], "he": "השער לפני שותף סגור: אין מחירון ואין תמונה ברורה של המרווח שאפשר לתת.", "en": "The gate before a partner is closed: there is no price list and no clear picture of the margin you can give."}
+  ],
   "rules": {
     "route": [
       {"code": "no_customer_type", "severity": "ask", "params": {}, "when": [{"path": "customer_type", "op": "missing"}]},
@@ -61,6 +75,12 @@
     ],
     "side": [
       {"code": "side_route", "severity": "note", "params": {"why": "why", "skill": "skill"}, "when": []}
+    ],
+    "referral": [
+      {"code": "referred", "severity": "ask", "params": {"from": "from", "to": "to", "why": "why"}, "when": [{"path": "about", "op": "missing"}, {"path": "visited", "op": "eq", "value": false}]},
+      {"code": "referred_about", "severity": "ask", "params": {"from": "from", "to": "to", "why": "why", "about": "about"}, "when": [{"path": "about", "op": "exists"}, {"path": "visited", "op": "eq", "value": false}]},
+      {"code": "referred_visited", "severity": "note", "params": {"from": "from", "to": "to", "why": "why", "at": "at"}, "when": [{"path": "about", "op": "missing"}, {"path": "visited", "op": "eq", "value": true}]},
+      {"code": "referred_visited_about", "severity": "note", "params": {"from": "from", "to": "to", "why": "why", "at": "at", "about": "about"}, "when": [{"path": "about", "op": "exists"}, {"path": "visited", "op": "eq", "value": true}]}
     ],
     "status": [
       {"code": "nothing_on_file", "severity": "note", "params": {}, "when": [{"path": "anything", "op": "eq", "value": false}]},

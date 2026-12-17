@@ -1,5 +1,6 @@
 """The command line, run the way the skill runs it: a separate process, isolated mode."""
 
+import datetime
 import json
 import os
 import py_compile
@@ -430,6 +431,90 @@ class DocumentationTest(unittest.TestCase):
                  if line.startswith("| `")]
         self.assertEqual(sorted(table), sorted(listed))
         self.assertEqual(len(table), out("doctor")[1]["commands"])
+
+
+class ReferTest(Workspace):
+    """What pricing refers onward: recorded on every write, with the day it was written."""
+
+    def kept(self, state):
+        return json.loads(read_text(state)).get("referrals")
+
+    def change(self, fixture, change):
+        state = self.state(fixture)
+        document = json.loads(read_text(state))
+        change(document)
+        with open(state, "w", encoding="utf-8") as handle:
+            json.dump(document, handle, ensure_ascii=False)
+        return state
+
+    def written(self, state, *argv):
+        days = [datetime.date.today().isoformat()]
+        code, payload, _ = out(*(argv + ("--state", state, "--write")))
+        days.append(datetime.date.today().isoformat())
+        self.assertEqual(payload["written"], state, argv)
+        kept = self.kept(state)
+        if kept and "pricing-pincer" in kept:
+            self.assertIn(kept["pricing-pincer"]["at"], days)
+            self.assertEqual((sorted(kept["pricing-pincer"]), kept["pricing-pincer"]["since"]), (["at", "items", "since"], []))
+        return (kept or {}).get("pricing-pincer", {}).get("items")
+
+    def test_a_negative_corridor_is_referred_by_every_command_that_writes(self):
+        value = json.loads(read_text(self.state("negative")))["pricing"]["value"]
+        handoff = self.write("value.json", {"schema": "bizdev-cbo/handoff@1", "role": "value",
+                                            "alternative": value["alternative"], "components": value["components"]})
+        for argv in (("set", "venture.name=Other"), ("answer", "--id", "C01", "--text", "180 a month"),
+                     ("candidate", "--add", "high=5000"), ("intake", "value", "--handoff", handoff)):
+            state = self.state("negative")
+            self.assertIsNone(self.kept(state))
+            self.assertEqual(self.written(state, *argv), [{"code": "negative_corridor"}], argv)
+
+    def test_a_handoff_that_empties_the_cost_side_takes_the_referral_with_it(self):
+        state = self.state("negative")
+        self.assertEqual(self.written(state, "set", "venture.name=Other"), [{"code": "negative_corridor"}])
+        handoff = self.write("cost.json", {"schema": "bizdev-cbo/handoff@1", "role": "cost", "components": []})
+        self.assertIsNone(self.written(state, "intake", "cost", "--handoff", handoff))
+        self.assertNotIn("referrals", json.loads(read_text(state)))
+
+    def test_each_finding_of_the_corridor_that_is_referred(self):
+        def below_cost(document):
+            document["pricing"]["value"]["components"][0]["amount_annual"] = 6000
+
+        def unproven(document):
+            document["pricing"]["value"]["components"][0]["amount_annual"] = 23999
+
+        below = self.change("negative", below_cost)
+        self.assertEqual(self.written(below, "set", "venture.name=Other"), [{"code": "negative_corridor_below_cost"}])
+        thin = self.change("saas", unproven)
+        self.assertEqual(self.written(thin, "set", "venture.name=Other"), [{"code": "corridor_unproven"}])
+
+    def test_a_sound_corridor_refers_nothing_and_clears_what_was_referred(self):
+        def stale(document):
+            document["referrals"] = {"pricing-pincer": {"at": "2026-01-01", "items": [{"code": "negative_corridor"}]},
+                                     "icp-friction": {"at": "2026-01-02", "items": [{"code": "sign_to_pov", "about": "Acme"}]}}
+
+        state = self.state("saas")
+        self.assertIsNone(self.written(state, "set", "venture.name=Other"))
+        self.assertNotIn("referrals", json.loads(read_text(state)))
+        state = self.change("saas", stale)
+        self.assertIsNone(self.written(state, "set", "venture.name=Other"))
+        self.assertEqual(self.kept(state), {"icp-friction": {"at": "2026-01-02", "items": [{"code": "sign_to_pov", "about": "Acme"}],
+                                                             "since": ["pricing-pincer"]}})
+
+    def test_reading_the_corridor_records_nothing(self):
+        state = self.state("negative")
+        before = read_text(state)
+        self.assertEqual(out("corridor", "--state", state)[0], 2)
+        self.assertEqual(run("report", "--state", state)[0], 2)
+        self.assertEqual(read_text(state), before)
+
+    def test_a_venture_file_with_broken_referrals_is_refused(self):
+        def broken(document):
+            document["referrals"] = {"pricing-pincer": {"at": "2026-01-01", "items": [{}]}}
+
+        state = self.change("saas", broken)
+        code, stdout, stderr = run("corridor", "--state", state)
+        self.assertEqual((code, stdout), (10, ""))
+        self.assertIn("a referral of pricing-pincer has no code", stderr)
 
 
 if __name__ == "__main__":

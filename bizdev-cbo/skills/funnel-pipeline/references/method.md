@@ -42,6 +42,10 @@ Everything is a count. The engine prints no percentage.
 - A marketplace is counted one side at a time, by the segment recorded on each lead.
 - Additions from outside sources are not in this skill. Each waits for the author's approval.
 
+## What it refers onward
+
+A skill never calls another skill. When a finding here stands on another skill's ground, the engine records it in the venture file, and the super agent asks the founder whether to go to the skill that handles it. This skill records one such finding: a channel where winning a customer costs more than the lifetime value the founder gave. Which skill handles it is written in the super agent's table, not here. The record is renewed every time this skill writes the venture file.
+
 ## What the engine does not do
 
 It does not read a CRM, it does not forecast, and it holds no benchmark for a conversion or for a cost. It cannot see a lead, a stop or an action that nobody recorded, and it does not decide which channel to grow or what to automate.

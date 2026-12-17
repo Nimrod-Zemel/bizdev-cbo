@@ -9,7 +9,7 @@ guidelines and the risks to manage, and the lawyer does the drafting.
 import os
 
 from . import __version__
-from ._core import kit, ledger, state as st
+from ._core import kit, ledger, referrals, state as st
 from ._core.text import finding
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -65,6 +65,15 @@ def management(ctx, engagement):
     return [{"id": row["id"], "phase": ctx.name("manage_phases", row["phase"]), "text": row[ctx.lang],
              "done": all(engagement.get(field) is True for field in row["needs"])}
             for row in ctx.tables["manage"]]
+
+
+def refer(ctx):
+    """What this skill refers onward, over every lead that has a Proof of Value on file."""
+    found = []
+    for lead in ctx.data.get("leads", []):
+        if st.get(ctx.data, "pov.engagements.%s" % lead["id"]):
+            found += ctx.check("engagement", engagement_of(ctx, lead), name=lead["name"])
+    return referrals.from_findings(ctx.tables["refers"], found)
 
 
 def check(ctx, args):
@@ -125,7 +134,7 @@ def brief(ctx, args):
 LEAD = (("--lead",), {"required": True})
 SKILL = kit.Skill(
     name="proof-of-value", prog="pov", version=__version__, package_dir=HERE, section="pov", settable=("pov.",),
-    ledger_commands=("lead", "move", "next", "log"),
+    ledger_commands=("lead", "move", "next", "log"), refer=refer,
     lists={"clauses": "clauses", "tiers": "tiers", "manage": "manage", "risks": "risks"},
     commands=[
         kit.Command("check", check, options=[LEAD]),

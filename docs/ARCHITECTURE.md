@@ -34,7 +34,7 @@ A skill folder works on its own. That is why the shared core is copied into each
 
 | Skill | Program | Section of the venture file |
 | --- | --- | --- |
-| bizdev-cbo, the routing skill | `cbo.py` | `cbo` |
+| bizdev-cbo, the super agent | `cbo.py` | `cbo` |
 | icp-friction | `icp.py` | `icp` |
 | direct-sales | `direct.py` | `sales` |
 | sales-call | `call.py` | `calls` |
@@ -45,7 +45,7 @@ A skill folder works on its own. That is why the shared core is copied into each
 | indirect-gtm | `indirect.py` | `indirect` |
 | advisory-board | `advisory.py` | `advisory` |
 
-Nine skills do the work and one routes between them. No skill imports another. They meet in the venture file.
+Nine skills do the work and one, the super agent, connects them: it routes between them and reads what one of them found for another. No skill imports another. They meet in the venture file.
 
 ## The shared core
 
@@ -58,6 +58,7 @@ Nine skills do the work and one routes between them. No skill imports another. T
 | `provenance` | Whether a number was stated by the founder as such |
 | `rules` | Rules as data: conditions over a record, and the findings they raise |
 | `ledger` | Leads, conversations, the effort log, and records described by a table |
+| `referrals` | What one skill found that another skill handles: recorded in the venture file by the skill that found it |
 | `kit` | The command line every later skill shares |
 
 ## The shared command line
@@ -72,6 +73,7 @@ Every skill built after pricing-pincer runs on `kit`. The skill describes itself
 | Rules | A rule table in JSON names a finding, its severity and the conditions under which it is raised |
 | Rows with conditions | A table row can carry its own conditions, checked like a rule. The traffic light of a deal, the readiness gate before a distributor and the routes are written that way |
 | Documents | A command returns blocks, and `kit` writes them as Markdown to the screen or to `--out` |
+| Referrals | After every command that writes, `kit` records what the skill refers onward, and notes the skill's visit on what the others referred |
 | Self-check | The data files are checked for shape and for both languages, and the source for what it imports and calls |
 
 What counts as a problem is written in the skill's rule tables, where the author can read it and change it. The code only works out the facts the rules ask about, such as how many days a lead has been in its stage.
@@ -82,11 +84,31 @@ What counts as a problem is written in the skill's rule tables, where the author
 
 ## Routing
 
-`bizdev-cbo` is the way into the plugin. Its routing table is data: every route is a row with the conditions under which it applies, written over two facts of the venture profile, `venture.customer_type` and `venture.stage`. A row lists its steps, and each step names a skill and what that skill is for at that point. The side routes are rows of the same kind over the founder's answers.
+`bizdev-cbo` is the super agent: the way into the plugin, and the place the other nine skills send the founder back to. Its routing table is data: every route is a row with the conditions under which it applies, written over two facts of the venture profile, `venture.customer_type` and `venture.stage`. A row lists its steps, and each step names a skill and what that skill is for at that point. The side routes are rows of the same kind over the founder's answers.
 
 The engine picks the one route whose conditions hold, marks every step whose skill already has something in its section of the venture file, and names the first step that has nothing there. It runs no other skill: the model loads the skill the engine names.
 
-The self-check of the routing skill fails when a kind of customer at a stage has no route or two, when a route names a skill that is not listed, and when a listed skill is on no route. Routing lives in this skill alone. The other skills name each other in their boundaries, and none of them picks a route.
+The self-check of the super agent fails when a kind of customer at a stage has no route or two, when a route names a skill that is not listed, and when a listed skill is on no route. Routing lives in this skill alone. The other skills name each other in their boundaries, and none of them picks a route. The last section of every one of them sends the founder back to the super agent.
+
+## Referrals
+
+A skill never calls another skill. When one of its findings stands on another skill's ground, the skill names the finding in a `refers` table in its own data, and a `refer` function in its engine says which of those findings hold now. After every command that writes, `kit` records the result in the venture file under `referrals`, by skill:
+
+```
+referrals
+  <skill>   at (the date), items (code, about, detail), since (the skills that wrote the file afterwards)
+```
+
+The skill that finds something does not know who handles it. That is written once, in the `referrals` table of the super agent: a row maps a skill and a finding to the skill that handles it, with a reason in both languages and, when the row is only for one kind of customer or one stage, its conditions. One finding may point to two skills. `route` lists the referrals that apply in the order of that table and raises one finding for each.
+
+| State of a referral | What `route` raises |
+| --- | --- |
+| The skill it points to has not written the file since | A question for the founder, exit code 1 |
+| The skill it points to has written the file since | A note. The founder has been there |
+| The skill that raised it wrote again and the finding is gone | Nothing. The referral is removed |
+| The skill that raised it wrote again and the finding still holds | A question again |
+
+A referral is a pointer and a question, never a ruling, and it never changes the next step of the route. Only the skill that raised a finding can say it is gone, so a referral is as fresh as the last time that skill wrote the file. The self-check of a skill fails when its `refers` table names a finding no rule raises, and the self-check of the super agent fails for a referral row that names a skill that is not listed, sends a skill to itself, is listed twice, or is for a situation that does not exist. A test holds the two sides together: every row of the super agent's table is a finding the skill it comes from really refers, and every finding a skill refers is in the table.
 
 ## The venture file
 
@@ -104,6 +126,7 @@ funnel      setup (hour_cost, lifetime_value, sides), acquisition (the cost of a
 indirect    readiness, case, kit, partners, and clauses and reports by partner
 advisory    need, advisors
 cbo         start (has_product, local_buyer, missing_door, missing_trust)
+referrals   by skill: what it found that another skill handles (detailed above)
 ```
 
 Every section also holds `answers`: the founder's answers to that skill's interview, verbatim, by question id.
@@ -176,4 +199,5 @@ Decimal throughout. Every conversion multiplies first and divides once, so whole
 5. Write its checks as rule tables and its records as record specs in `data/tables.json`, and every text a person reads in `data/i18n.json`, in Hebrew and in English.
 6. Read and write the same venture file under its own section.
 7. Add the engine to `TESTS` in `tools/mutate.py`, with the tests that are about it.
-8. List it in the `skills` table of the routing skill, with its section, and put it on a route or a side route. The self-check of the routing skill fails for a listed skill that no route reaches.
+8. List it in the `skills` table of the super agent, with its section, and put it on a route or a side route. The self-check of the super agent fails for a listed skill that no route reaches.
+9. End its `SKILL.md` with the section that sends the founder back to the super agent. When one of its findings stands on another skill's ground, name it in a `refers` table, write the `refer` function, and add a row for it to the `referrals` table of the super agent.

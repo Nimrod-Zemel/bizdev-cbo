@@ -78,6 +78,9 @@
     {"id": "dependence", "field": "risk_dependence", "he": "תלות בלקוח אחד", "en": "Dependence on one customer",
      "ask_he": "כמה מהמיזם נשען על הלקוח הזה, ומה קורה אם הוא עוצר?", "ask_en": "How much of the venture rests on this customer, and what happens if they stop?"}
   ],
+  "refers": [
+    {"code": "champion_cannot_reach", "about": "name"}
+  ],
   "rules": {
     "engagement": [
       {"code": "no_scope", "severity": "ask", "when": [{"path": "give", "op": "missing"}]},

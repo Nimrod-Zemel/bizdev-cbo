@@ -42,5 +42,5 @@ What was required before that, and where each item stands:
 1. Consent to publish the method, the question lists and the guide: the owner states that all consents are in place and that he owns the content (28 November 2026).
 2. The rights-holder line in `LICENSE` reads "Nimrod Zemel".
 3. The lines in `ACKNOWLEDGEMENTS.md` are still to be reviewed by the owner.
-4. One full run with a model, from the routing skill through a route, and founders who read a report: not done yet.
+4. One full run with a model, from the super agent through a route, and founders who read a report: not done yet.
 5. No venture file, hand-off or report of a real venture may enter the history. The example ventures under `tests/` are invented.

@@ -9,7 +9,7 @@ customer to chase and when to let go stay with the founder.
 import os
 
 from . import __version__
-from ._core import kit, ledger, state as st
+from ._core import kit, ledger, referrals, state as st
 from ._core.money import ZERO, positive
 from ._core.text import finding
 
@@ -77,6 +77,11 @@ def pipeline(ctx, args):
             "open": sum(1 for view in views if view["open"]), "limit": summary["limit"], "findings": found}
 
 
+def refer(ctx):
+    """What this skill refers onward: a Proof of Value with no measure or no end, and a free one pricing has not recorded."""
+    return referrals.from_findings(ctx.tables["refers"], pipeline(ctx, None)["findings"])
+
+
 def week(ctx, args):
     """What is due in the coming seven days: next steps, leads to come back to, and leads with no step."""
     horizon = st.shift(ctx.today, 7)
@@ -140,7 +145,7 @@ SKILL = kit.Skill(
     name="direct-sales", prog="direct", version=__version__, package_dir=HERE, section="sales", settable=("sales.",),
     ledger_commands=("lead", "move", "next", "stop", "log", "talk"),
     lists={"conduct": "conduct", "process": "process", "stages": "stages"},
-    on_move=guard_move,
+    on_move=guard_move, refer=refer,
     commands=[
         kit.Command("pipeline", pipeline),
         kit.Command("week", week),

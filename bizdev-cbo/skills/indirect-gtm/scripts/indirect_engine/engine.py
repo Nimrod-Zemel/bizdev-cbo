@@ -49,6 +49,13 @@ def gate(ctx, args):
             "timing": ctx.rows("timing"), "findings": found + defense(ctx, "gate") + defense(ctx, "kit")}
 
 
+def refer(ctx):
+    """What this skill refers onward: every gate item that does not hold, once the founder has started on the gate."""
+    if not own(ctx, "readiness", {}):
+        return []
+    return [{"code": "gate_closed", "detail": item["id"]} for item in gate(ctx, None)["items"] if not item["holds"]]
+
+
 def fit(ctx, args):
     """Why indirect, what speaks against it, and which kinds of partner the three questions leave."""
     case, lang = own(ctx, "case", {}), ctx.lang
@@ -243,7 +250,7 @@ PARTNER = (("--partner",), {"required": True})
 PAIRS = (("pairs",), {"nargs": "*", "metavar": "field=value"})
 SKILL = kit.Skill(
     name="indirect-gtm", prog="indirect", version=__version__, package_dir=HERE, section="indirect",
-    settable=("indirect.",), ledger_commands=("log",), check=data_problems,
+    settable=("indirect.",), ledger_commands=("log",), check=data_problems, refer=refer,
     lists={"compare": "compare", "types": "types", "claims": "claims", "compliance": "compliance",
            "exclusivity": "exclusivity", "clauses": "clauses", "incentives": "incentives", "assets": "assets",
            "mechanisms": "mechanisms", "mistakes": "mistakes", "cheatsheet": "cheatsheet"},

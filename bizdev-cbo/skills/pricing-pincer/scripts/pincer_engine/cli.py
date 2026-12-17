@@ -11,10 +11,11 @@ import sys
 from decimal import Decimal
 
 from . import __version__, calc, doctor, handoff, report, tables as tb
-from ._core import interview, state as st
+from ._core import interview, referrals, state as st
 from ._core.money import out, positive
 from ._core.text import EXIT_ERROR, Strings, exit_code, status_of
 
+SKILL = "pricing-pincer"
 SETTABLE = doctor.SETTABLE
 LANGS = doctor.LANGS
 VIEWS = {"cost": calc.cost_picture, "value": calc.value_picture, "corridor": calc.corridor,
@@ -62,10 +63,16 @@ def _emit(payload, strings, tables, lang):
     return exit_code(payload["status"])
 
 
-def _persist(args, data, payload):
+def refer(data, tables):
+    """What pricing refers on to another skill: a negative corridor, and a corridor that rests on unproven value."""
+    return referrals.from_findings(tables["refers"], calc.corridor(data, tables)["findings"])
+
+
+def _persist(args, data, payload, tables):
     if getattr(args, "write", False):
         if not args.state:
             raise st.StateError("--write needs --state")
+        referrals.record(data, SKILL, refer(data, tables), st.today())
         st.save(args.state, data)
         payload["written"] = args.state
     else:
@@ -154,7 +161,7 @@ def run(args):
         return _emit(payload, strings, tables, lang)
     if name == "init":
         payload.update(findings=[])
-        return _emit(_persist(args, st.new_state(), payload), strings, tables, lang)
+        return _emit(_persist(args, st.new_state(), payload, tables), strings, tables, lang)
 
     data = _load(args.state)
     if name == "interview":
@@ -179,7 +186,7 @@ def run(args):
         else:
             answers[args.id] = {"text": text, "at": st.today()}
         payload.update(recorded=args.id, findings=[])
-        return _emit(_persist(args, data, payload), strings, tables, lang)
+        return _emit(_persist(args, data, payload, tables), strings, tables, lang)
     if name == "set":
         changed = []
         for pair in args.pairs:
@@ -194,7 +201,7 @@ def run(args):
             st.put(data, path, value)
             changed.append(path)
         payload.update(changed=changed, findings=[])
-        return _emit(_persist(args, data, payload), strings, tables, lang)
+        return _emit(_persist(args, data, payload, tables), strings, tables, lang)
     if name == "packet":
         body = handoff.packet(data, tables, bank, args.role)
         if args.out:
@@ -212,7 +219,7 @@ def run(args):
         findings, changed = handoff.intake(data, tables, bank, args.role, document)
         payload.update(accepted=changed, findings=findings)
         if changed:
-            _persist(args, data, payload)
+            _persist(args, data, payload, tables)
             view = {"cost": calc.cost_picture, "value": calc.value_picture,
                     "evidence": calc.evidence_view}[args.role](data, tables)
             payload["findings"] = findings + view["findings"]
@@ -236,7 +243,7 @@ def run(args):
             candidates.append({"id": "p%d" % (len(candidates) + 1), "label": label, "price": price})
         data["pricing"]["candidates"] = candidates
         payload.update(candidates=candidates, findings=[])
-        return _emit(_persist(args, data, payload), strings, tables, lang)
+        return _emit(_persist(args, data, payload, tables), strings, tables, lang)
     if name == "report":
         text = report.render(data, tables, strings, lang)
         if args.out:

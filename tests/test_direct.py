@@ -422,5 +422,41 @@ class ListsTest(DirectCase):
         self.assertEqual(stages[4]["enter"], "יש על הליד מספיק מידע, והוא תואם את פרופיל הלקוח.")
 
 
+class ReferTest(DirectCase):
+    def kept(self):
+        return self.saved().get("referrals")
+
+    def open_proof(self, lead):
+        """A Proof of Value that another skill opened: the guard of this skill never saw it."""
+        data = self.saved()
+        data["leads"][0]["stage"] = "pov"
+        data["leads"][0]["history"].append({"stage": "pov", "date": "2026-11-30"})
+        state.save(self.state, data)
+        self.step(lead, "2026-12-06")
+
+    def test_a_proof_of_value_with_no_measure_or_no_end_is_referred(self):
+        lead = self.add_lead()
+        self.settle(lead)
+        self.assertIsNone(self.kept())
+        self.open_proof(lead)
+        self.assertEqual(self.kept(), {"direct-sales": {"at": self.TODAY, "items": [
+            {"code": "pov_without_measure", "about": "Acme"}, {"code": "pov_without_end", "about": "Acme"}], "since": []}})
+        self.proof(lead, "kpi=Triage in 4 hours")
+        self.assertEqual(self.kept()["direct-sales"]["items"], [{"code": "pov_without_end", "about": "Acme"}])
+        self.proof(lead, "end=2027-02-15", "consideration=paid")
+        self.assertIsNone(self.kept())
+
+    def test_a_free_proof_of_value_that_pricing_has_not_recorded_is_referred(self):
+        lead = self.add_lead()
+        self.settle(lead)
+        self.proof(lead, "kpi=Triage in 4 hours", "end=2027-02-15", "consideration=free", "returns=A logo and a case study")
+        self.assertEqual(self.kept()["direct-sales"]["items"], [{"code": "free_not_recorded", "about": "Acme"}])
+        data = self.saved()
+        data["pricing"]["pilot"] = {"discount_documented": True, "list_price": 3000}
+        state.save(self.state, data)
+        self.step(lead, "2026-12-07")
+        self.assertIsNone(self.kept())
+
+
 if __name__ == "__main__":
     unittest.main()

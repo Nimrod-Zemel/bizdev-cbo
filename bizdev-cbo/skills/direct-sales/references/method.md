@@ -59,6 +59,10 @@ A deal counts when it rests on a signature or a payment. The principle comes fro
 - Routing between skills stays with the orchestrator. This skill names the skill that owns each step and does not run it.
 - The unit of the effort log is minutes, and one action is whatever the founder logs as one. Both are open with the author.
 
+## What it refers onward
+
+A skill never calls another skill. When a finding here stands on another skill's ground, the engine records it in the venture file, and the super agent asks the founder whether to go to the skill that handles it. This skill records three such findings: a lead in a Proof of Value with no success measure, a lead in one with no end date, and a free Proof of Value whose discount pricing has not recorded. Which skill handles it is written in the super agent's table, not here. The record is renewed every time this skill writes the venture file.
+
 ## What the engine does not do
 
 It does not decide whom to chase or when to let go, it does not know whether a lead will buy, and it does not verify what the founder reports. It keeps the state, sums the log and asks.

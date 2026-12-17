@@ -16,17 +16,17 @@ Ask an AI how to sell and it answers before it asks. You get a price it made up,
 
 It covers five things: the route (where to start, and what comes next), whom to reach and how, the conversation and the organization, proof and price, and two complementary routes, partners and advisors.
 
-Version 0.2.1. The engines are tested on every push. A full session with a model is still ahead: [the roadmap](ROADMAP.md) says what is built and what is next.
+Version 0.3.0. The engines are tested on every push. A full session with a model is still ahead: [the roadmap](ROADMAP.md) says what is built and what is next.
 
 [עברית: README.he.md](README.he.md)
 
 ## What is inside
 
-Ten skills and three agents, in one plugin. Every skill is a folder that also works on its own.
+Ten skills and three agents, in one plugin. One of the ten is the super agent, which connects the other nine. Every skill is a folder that also works on its own.
 
 **Skills**, in [`bizdev-cbo/skills/`](bizdev-cbo/skills):
 
-- **The routing skill** ([`bizdev-cbo`](bizdev-cbo/skills/bizdev-cbo)): where to start, and which skill comes next.
+- **The super agent** ([`bizdev-cbo`](bizdev-cbo/skills/bizdev-cbo)): where to start, which skill comes next, and what one skill found that another one handles.
 - **ICP and market friction** ([`icp-friction`](bizdev-cbo/skills/icp-friction)): the customer profile as a living document, and the signs customers give.
 - **Funnel and pipeline** ([`funnel-pipeline`](bizdev-cbo/skills/funnel-pipeline)): where leads stop, and what a customer costs to win in each channel.
 - **Sales call** ([`sales-call`](bizdev-cbo/skills/sales-call)): research on the lead, the BANT questions, and the review after the call.
@@ -74,19 +74,20 @@ Ten skills and three agents, in one plugin. Every skill is a folder that also wo
 
 ### The Route
 
-Where to start, and what comes next. For a founder who asks about sales as a whole and not about one thing. The skill: `bizdev-cbo`.
+Where to start, and what comes next. For a founder who asks about sales as a whole and not about one thing. The skill: `bizdev-cbo`, the super agent. Every other skill ends by sending you back to it.
 
 **What it does:**
 - Asks two questions: who the main customer is, a small customer or a large organization, and which stage the venture is at
 - Reads the route from a table, never from an impression: the skills in order, and what each one is for at that point
 - Names the next step: the first skill on the route that has nothing in the venture file yet
 - Adds a complementary route at any stage: a customer who buys only through a local party, a missing door opener, missing credibility
+- Picks up what one skill found that another one handles, and asks you whether to go there: a negative price corridor leads back to the customer profile, a sign of willingness to pay leads to a Proof of Value
 - Reads out what the sales guide says about your kind of customer and your stage, line by line
 - Takes your word for the stage. It does not detect it, and it does not move you to another one
 
 **What to provide:** Two answers, and whether there is a product a customer can try. With no product there is nothing to sell yet, and the skill says so.
 
-**What you get back:** The name of the route, its steps in order, the one that comes next, and what the venture file already holds. The order is a proposal. You may start anywhere.
+**What you get back:** The name of the route, its steps in order, the one that comes next, what the other skills referred onward, and what the venture file already holds. The order is a proposal. You may start anywhere.
 
 **Example prompts:**
 - "We have a first product and no customers. Where do we start?"
@@ -269,10 +270,11 @@ Every folder under [`bizdev-cbo/skills/`](bizdev-cbo/skills) is also a plain ski
 | Interviews you, in your language | Picks the next questions: the mandatory ones first, three a round |
 | Researches a lead, and reads what you paste as data | Keeps the venture file: leads, conversations, the effort log, and a section for every skill |
 | Hands over to the skill the table names | Reads the route from a table, by your two answers |
+| Asks you whether to follow what one skill found for another | Keeps that finding in the venture file, and reads the skill for it from a table |
 | Phrases the answer, and states no number of its own | Does the arithmetic in exact decimals: the floor, the ceiling, the corridor, the cost of a channel |
 | Asks you about what the code flagged | Runs the rules, written as data: what is missing, what contradicts, what stops |
 
-Every skill has an engine in Python, standard library only, with its rules, tables and questions in JSON beside it. The skills never call each other. They meet in the venture file. In pricing, the cost role and the value role each get a packet with their own side only, and a gate compares every number they hand back with what you said. A number you did not state comes back as a question.
+Every skill has an engine in Python, standard library only, with its rules, tables and questions in JSON beside it. The skills never call each other. They meet in the venture file. When one of them finds something another one handles, it leaves a referral there, and the super agent turns it into a question for you. In pricing, the cost role and the value role each get a packet with their own side only, and a gate compares every number they hand back with what you said. A number you did not state comes back as a question.
 
 <details>
 <summary><b>See what the engine actually prints</b></summary>
@@ -358,9 +360,9 @@ In numbers, measured by the build:
 
 - 10 skills with 205 engine commands between them.
 - 145 interview questions, 51 of them asked before anything is computed.
-- 179 rules written as data, where the author can read and change them.
+- 183 rules written as data, where the author can read and change them.
 - 7 source guides, with 61 sections accounted for one by one.
-- 695 tests.
+- 757 tests.
 <!-- stats:end -->
 
 The design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). What each skill rests on: [docs/SOURCES.md](docs/SOURCES.md). What the engines do with your files, and their limits: [SECURITY.md](SECURITY.md). What was checked for each version, and what was not: [CHANGELOG.md](CHANGELOG.md).

@@ -4,7 +4,7 @@
   "guides": 7,
   "mandatory_questions": 51,
   "questions": 145,
-  "rules": 179,
+  "rules": 183,
   "skill_count": 10,
   "skills": {
     "advisory-board": {
@@ -12,71 +12,71 @@
       "mandatory_questions": 3,
       "questions": 8,
       "rules": 19,
-      "skill_md_lines": 124
+      "skill_md_lines": 128
     },
     "bizdev-cbo": {
       "commands": 12,
       "mandatory_questions": 3,
       "questions": 7,
-      "rules": 9,
-      "skill_md_lines": 143
+      "rules": 13,
+      "skill_md_lines": 155
     },
     "coalition-selling": {
       "commands": 31,
       "mandatory_questions": 4,
       "questions": 13,
       "rules": 35,
-      "skill_md_lines": 164
+      "skill_md_lines": 168
     },
     "direct-sales": {
       "commands": 19,
       "mandatory_questions": 4,
       "questions": 10,
       "rules": 15,
-      "skill_md_lines": 130
+      "skill_md_lines": 134
     },
     "funnel-pipeline": {
       "commands": 20,
       "mandatory_questions": 3,
       "questions": 9,
       "rules": 18,
-      "skill_md_lines": 135
+      "skill_md_lines": 139
     },
     "icp-friction": {
       "commands": 17,
       "mandatory_questions": 5,
       "questions": 11,
       "rules": 6,
-      "skill_md_lines": 118
+      "skill_md_lines": 122
     },
     "indirect-gtm": {
       "commands": 30,
       "mandatory_questions": 3,
       "questions": 12,
       "rules": 47,
-      "skill_md_lines": 163
+      "skill_md_lines": 167
     },
     "pricing-pincer": {
       "commands": 23,
       "mandatory_questions": 16,
       "questions": 50,
       "rules": 0,
-      "skill_md_lines": 165
+      "skill_md_lines": 169
     },
     "proof-of-value": {
       "commands": 17,
       "mandatory_questions": 5,
       "questions": 12,
       "rules": 14,
-      "skill_md_lines": 127
+      "skill_md_lines": 131
     },
     "sales-call": {
       "commands": 21,
       "mandatory_questions": 5,
       "questions": 13,
       "rules": 15,
-      "skill_md_lines": 143
+      "skill_md_lines": 147
     }
   },
-  "tests": 695
+  "tests": 757
 }

@@ -116,6 +116,10 @@ The cost of a channel is the money paid out on its leads plus the founders' minu
 
 Run `repeats`. It lists actions of one kind that were done at least twice at one stage, with their minutes. Ask the founder which of them are steady enough to document as a fixed process, and which are worth automating. Both are the founder's call.
 
+## Back to the super agent
+
+When this skill's part is done, or the founder asks what comes next, go back to the super agent: load the skill `bizdev-cbo` (the host lists it as `bizdev-cbo:bizdev-cbo`, and its file is `<skill>/../bizdev-cbo/SKILL.md`) and run its `route` on the same `venture.json`. It names the next step, and it puts to the founder what this skill found that another skill handles. If it is not installed, say what was done and what stays open.
+
 ## Boundaries
 
 - Working one lead, its next step and the weekly view belong to `direct-sales`.

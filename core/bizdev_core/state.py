@@ -2,8 +2,8 @@
 
 One definition per number. A skill runs without a file too; with one, it skips
 what is already known. Every skill keeps its own section, and all of them share
-three lists: leads, conversations and actions. Nothing here writes to disk
-unless save() is called.
+three lists: leads, conversations and actions. A skill also leaves there what it
+refers on to another skill. Nothing here writes to disk unless save() is called.
 """
 
 import datetime
@@ -11,6 +11,8 @@ import json
 import os
 import re
 from decimal import Decimal
+
+from . import referrals
 
 SCHEMA = "bizdev-cbo/venture@1"
 LISTS = ("leads", "conversations", "actions")
@@ -40,6 +42,9 @@ def loads(text):
     for name in LISTS:
         if name in data and not isinstance(data[name], list):
             raise StateError("%r must be a list" % name)
+    flaw = referrals.flaw(data.get(referrals.KEY))
+    if flaw:
+        raise StateError(flaw)
     return data
 
 

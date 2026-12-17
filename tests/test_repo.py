@@ -463,9 +463,43 @@ class ReadmeTest(unittest.TestCase):
             self.assertEqual([leaf for _label, leaf, _link in listed][:len(skills)][0], "bizdev-cbo", name)
             labels = dict((leaf, label) for label, leaf, _link in listed)
             for row in named:
-                self.assertEqual(labels[row["id"]], row[lang], "%s names %s differently from the routing skill" % (name, row["id"]))
+                self.assertEqual(labels[row["id"]], row[lang], "%s names %s differently from the super agent" % (name, row["id"]))
             order.append([leaf for _label, leaf, _link in listed])
+            self.assertEqual(labels["bizdev-cbo"], {"en": "The super agent", "he": "\u05e1\u05d5\u05db\u05df-\u05d4\u05e2\u05dc"}[lang], name)
         self.assertEqual(order[0], order[1])
+
+    def test_the_skill_that_connects_the_others_is_called_the_super_agent(self):
+        """By the owner's ruling of 17 December 2026."""
+        old = ("routing skill", "the router", "\u05e1\u05e7\u05d9\u05dc \u05d4\u05e0\u05d9\u05ea\u05d5\u05d1")
+        history = read_text(os.path.join(ROOT, "CHANGELOG.md")).split("\n## ")
+        current = [name for name in files(".md", ".json", ".py") if name != "CHANGELOG.md" and not name.startswith("tests")]
+        for name in current:
+            text = read_text(os.path.join(ROOT, name)).lower()
+            for term in old:
+                self.assertNotIn(term, text, name)
+        self.assertIn("super agent", history[1], "the entry of this version says the name")
+        for name in READMES + ("docs/ARCHITECTURE.md", "SECURITY.md", "ROADMAP.md", "bizdev-cbo/skills/bizdev-cbo/SKILL.md"):
+            self.assertIn({"README.he.md": "\u05e1\u05d5\u05db\u05df-\u05d4\u05e2\u05dc"}.get(name, "super agent"), read_text(os.path.join(ROOT, name)), name)
+
+    def test_every_skill_ends_by_sending_the_founder_back_to_the_super_agent(self):
+        nine = sorted(name for name in build.SKILLS if name != "bizdev-cbo")
+        self.assertEqual(len(nine), 9)
+        sections = set()
+        for name in nine:
+            text = read_text(os.path.join(PLUGIN, "skills", name, "SKILL.md"))
+            self.assertEqual(text.count("\n## Back to the super agent\n"), 1, name)
+            section = text.split("\n## Back to the super agent\n")[1].split("\n## ")[0]
+            self.assertTrue(text.split("\n## Back to the super agent\n")[1].split("\n## ")[1].startswith("Boundaries\n"), name)
+            sections.add(section)
+        self.assertEqual(len(sections), 1, "the way back is worded the same in every skill")
+        section = sections.pop()
+        self.assertEqual(len(section.strip().split("\n")), 1, "one line")
+        for must in ("load the skill `bizdev-cbo`", "`bizdev-cbo:bizdev-cbo`", "`<skill>/../bizdev-cbo/SKILL.md`", "run its `route`",
+                     "the same `venture.json`", "If it is not installed"):
+            self.assertIn(must, section)
+        own = read_text(os.path.join(PLUGIN, "skills", "bizdev-cbo", "SKILL.md"))
+        self.assertNotIn("## Back to the super agent", own)
+        self.assertIn("Every one of the nine ends by sending the founder back here.", own)
 
     def test_every_skill_is_named_in_a_part(self):
         for name in READMES:

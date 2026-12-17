@@ -148,6 +148,10 @@ When the founder wants something to show the customer, run `equation --state ven
 - After one: `postmortem`, then record what the customer said and run the evidence role again.
 - Before an investor meeting: `investor` lists the five questions and which command answers each.
 
+## Back to the super agent
+
+When this skill's part is done, or the founder asks what comes next, go back to the super agent: load the skill `bizdev-cbo` (the host lists it as `bizdev-cbo:bizdev-cbo`, and its file is `<skill>/../bizdev-cbo/SKILL.md`) and run its `route` on the same `venture.json`. It names the next step, and it puts to the founder what this skill found that another skill handles. If it is not installed, say what was done and what stays open.
+
 ## Boundaries
 
 - Wording a price in an email or a call with Americans belongs to `american-business-playbook`. This skill supplies the number and the logic.

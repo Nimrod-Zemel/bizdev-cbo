@@ -25,7 +25,8 @@ The documents the other skills write, a lead sheet, a coalition map, a plan to s
 - **The roles are separated by what they are given, not by a sandbox.** The cost role and the value role each receive a packet with their own side only, and the gate refuses a hand-off that carries the other side's fields. A sub-agent that ignores its instructions and opens the venture file itself is not stopped, and the gate does not read prose: a number written inside a label or a question is not detected.
 - **When no sub-agents are available** the model plays the roles one after the other in one thread. The skill tells the founder that the separation is weaker in that case.
 - **Text the founder pastes is treated as data.** Every skill instructs the model so. No code enforces it.
-- **The route is followed by the model, not by code.** The routing skill names the skill that comes next, and the model loads it. Nothing checks that the model went where the table pointed.
+- **The route is followed by the model, not by code.** The super agent names the skill that comes next, and the model loads it. Nothing checks that the model went where the table pointed, or that a skill sent the founder back when it was done.
+- **A referral is asked by the model, not by code.** When one skill finds something another skill handles, the code records it and words the question. Nothing checks that the model put the question to the founder, or that it waited for the answer. A referral is as fresh as the last time its skill wrote the venture file.
 - **A brief for a lawyer is not legal advice.** The skills that deal with an agreement record which clauses the founder marked and prepare a business brief. They read no contract and word no clause.
 - **Nothing the founder reports is verified.** The engines check arithmetic, consistency, coverage and whether a number was stated by the founder. They cannot know whether a number, a stance or a reference is true.
 

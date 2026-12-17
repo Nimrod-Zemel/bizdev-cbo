@@ -14,6 +14,9 @@
     {"id": "active", "he": "פעיל", "en": "Active"},
     {"id": "retired", "he": "ירד מהפרופיל", "en": "Retired from the profile"}
   ],
+  "refers": [
+    {"code": "sign_to_pov", "about": "name"}
+  ],
   "rules": {
     "profile": [
       {"code": "no_criteria", "severity": "ask", "when": [{"path": "active", "op": "eq", "value": 0}]},

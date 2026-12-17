@@ -1,5 +1,48 @@
 # Changelog
 
+## 0.3.0 (2026-12-17)
+
+The skills are connected. A skill that finds something another skill handles records it in the venture file, the super agent turns it into a question for the founder, and every skill ends by sending the founder back to the super agent.
+
+### The super agent
+
+- `bizdev-cbo`, called the routing skill until now, is called the super agent, by the author's ruling of 17 December 2026. It is still a skill: it runs in the main conversation and hands over to the others.
+- A new table in it, `referrals`, maps a skill and one of its findings to the skill that handles that finding. It has twelve rows, each with its reason in Hebrew and in English. The rows are a proposal and wait for the author's ruling. `docs/ASSUMPTIONS.he.md` lists them.
+- `route` and `status` list the referrals that apply to the venture, and `matrix` shows the whole table beside the routes.
+- For every referral, `route` raises a question for the founder. Once the skill a referral points to has written the venture file, the question becomes a note. A referral never changes the next step of the route.
+
+### Referrals
+
+- A new module of the shared core, `referrals`. After every command that writes, what a skill refers onward is replaced by what holds now, and the skill's visit is noted on what the other skills referred.
+- Six skills refer onward, and each names the findings in a `refers` table in its own data. Pricing: a negative corridor, and a corridor that rests on unproven value. ICP and market friction: a lead that gave a sign. Direct sales: a Proof of Value with no measure or no end date, and a free one that pricing has not recorded. Proof of Value: a champion who cannot reach the money. The funnel: a channel that costs more than the lifetime value. Indirect go-to-market: an item of the gate that is closed.
+- The venture file has a new part, `referrals`. A file whose referrals cannot be read is refused, like any other part that is not well formed.
+
+### The way back
+
+- Each of the nine skills ends with one section, worded the same in all of them, that sends the founder back to the super agent when the skill's part is done.
+
+### Checked, and not checked
+
+Checked on every push:
+
+- The test suite, on Linux and on macOS, with Python 3.9 and with Python 3.13.
+- Every generated file is fresh: the shared core and the shared tables copied into every skill, the entry scripts, the agents, and the numbers in the READMEs.
+- Every section of every guide is accounted for in a skill, and what is quoted from a guide is verbatim.
+- The self-check of every engine.
+- Mutation tests: every engine and the shared core are changed in one small way at a time, and a test must notice. The changes that make no real difference are listed, with the reason, in `tools/mutants_accepted.json`.
+- The two sides of a referral agree: every row of the super agent's table is a finding the skill it comes from really refers, and every finding a skill refers is in the table.
+
+Checked by hand for this version: `claude plugin validate` on the marketplace and on the plugin, and the suite on Python 3.9 to 3.14.
+
+Not checked:
+
+- A full run with a model: the interviews, the hand-over from the super agent to the others and back, the three pricing roles as sub-agents and the gate. The pieces are tested one by one. No flow was ever run in a live session. In particular, nothing shows yet that a model puts a referral to the founder as it is worded, or that it goes back to the super agent when a skill is done.
+- Installing the plugin from this repository, in Claude Code or as a plugin file.
+- Founders reading a report, a brief or a plan.
+- The scenarios in `evals/` are written and not run.
+- Real cases. Every venture in the tests is invented.
+- Windows.
+
 ## 0.2.1 (2026-12-01)
 
 Documentation, and the wording of sources. No engine code changed.

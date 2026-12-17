@@ -1,10 +1,11 @@
 """bizdev-cbo: which skill runs when, by the kind of customer and the stage of the venture."""
 
 import copy
+import json
 import os
 import unittest
 
-from helpers import SHARED, SkillWorkspace, call_json, codes, engine_of, read_json, skill_folder
+from helpers import SHARED, SkillWorkspace, call_json, codes, engine_of, fixture, read_json, skill_folder, state
 from test_guide import load_tool
 
 build = load_tool("build")
@@ -410,6 +411,266 @@ class StatusTest(CboCase):
         self.ok("log", "--write", "--add", "date=2026-11-30", "kind=research", "minutes=45")
         code, payload = self.view("status")
         self.assertEqual((code, payload["counts"]["actions"], codes(payload["findings"])), (0, 1, ["nothing_on_file"]))
+
+
+NEGATIVE = "The ceiling is below the floor. The question is the customer profile and the fit, not the price."
+EVENTS = {"he": "אירועים ומפגשים", "en": "Events and meetups"}
+
+
+def entry(*items, at="2026-11-20", since=()):
+    return {"at": at, "items": list(items), "since": list(since)}
+
+
+class ReferralTest(CboCase):
+    """What one skill found that another skill handles: the super agent names the skill and asks the founder."""
+
+    def setUp(self):
+        super().setUp()
+        self.situation("sme", "first")
+        self.start("has_product=yes")
+
+    def plant(self, **entries):
+        """Referrals as other skills leave them in the venture file. A skill's name is written with underscores here."""
+        data = self.saved()
+        data["referrals"] = {name.replace("_", "-"): value for name, value in entries.items()}
+        state.save(self.state, data)
+
+    def pairs(self, command="route"):
+        return [(row["from"], row["to"]) for row in self.view(command)[1]["referrals"]]
+
+    def test_a_venture_with_no_referral_is_asked_nothing_more(self):
+        code, payload = self.view("route")
+        self.assertEqual((code, payload["referrals"], codes(payload["findings"])), (0, [], ["next_step"]))
+        self.assertEqual(self.view("status")[1]["referrals"], [])
+
+    def test_a_referral_names_the_skill_and_the_founder_is_asked(self):
+        self.plant(pricing_pincer=entry({"code": "negative_corridor"}))
+        code, payload = self.view("route")
+        self.assertEqual(code, 1)
+        self.assertEqual(payload["referrals"], [{
+            "from": "pricing-pincer", "from_name": "Pricing pincer", "to": "icp-friction", "to_name": "ICP and market friction",
+            "why": NEGATIVE, "about": None, "at": "2026-11-20", "visited": False, "on_file": False}])
+        self.assertEqual([(found["code"], found["severity"]) for found in payload["findings"]], [("next_step", "note"), ("referred", "ask")])
+        self.assertEqual(self.texts()["referred"], "The skill pricing-pincer found: " + NEGATIVE + " The skill that handles this is "
+                                                   "icp-friction. Do you want to go there now?")
+        self.assertEqual(self.texts(lang="he")["referred"],
+                         "הסקיל pricing-pincer מצא: התקרה נמוכה מהרצפה. השאלה היא פרופיל הלקוח וההתאמה, ולא המחיר. הסקיל שמטפל בזה הוא "
+                         "icp-friction. ללכת לשם עכשיו?")
+        hebrew = self.view("route", "he")[1]["referrals"][0]
+        self.assertEqual((hebrew["from_name"], hebrew["to_name"], hebrew["why"]),
+                         ("תמחור במלקחיים", "חידוד ICP וחיכוך שוק", "התקרה נמוכה מהרצפה. השאלה היא פרופיל הלקוח וההתאמה, ולא המחיר."))
+
+    def test_a_referral_does_not_change_the_next_step_of_the_route(self):
+        before = self.view("route")[1]
+        self.plant(pricing_pincer=entry({"code": "corridor_unproven"}))
+        after = self.view("route")[1]
+        self.assertEqual((after["next"], after["steps"], after["route"]), (before["next"], before["steps"], before["route"]))
+        self.assertEqual((after["next"]["skill"], self.pairs()), ("icp-friction", [("pricing-pincer", "proof-of-value")]))
+
+    def test_what_a_referral_is_about_is_said_with_it(self):
+        self.plant(icp_friction=entry({"code": "sign_to_pov", "about": "Acme"}))
+        payload = self.view("route")[1]
+        self.assertEqual((payload["referrals"][0]["about"], codes(payload["findings"])), ("Acme", ["next_step", "referred_about"]))
+        self.assertEqual(self.texts()["referred_about"],
+                         "The skill icp-friction found, about Acme: Signs of willingness to try or to pay appeared. The step after a sign "
+                         "is a Proof of Value, not a full deal. The skill that handles this is proof-of-value. Do you want to go there now?")
+        self.assertEqual(self.texts(lang="he")["referred_about"],
+                         "הסקיל icp-friction מצא, לגבי Acme: הופיעו סימני נכונות לנסות או לשלם. הצעד שאחרי סימן הוא הוכחת ערך, ולא עסקה מלאה. "
+                         "הסקיל שמטפל בזה הוא proof-of-value. ללכת לשם עכשיו?")
+
+    def test_one_finding_may_point_to_two_skills_and_its_subject_is_read_in_the_language_asked(self):
+        self.plant(funnel_pipeline=entry({"code": "cost_above_value", "about": EVENTS}))
+        self.assertEqual(self.pairs(), [("funnel-pipeline", "pricing-pincer"), ("funnel-pipeline", "icp-friction")])
+        english, hebrew = self.view("route")[1], self.view("route", "he")[1]
+        self.assertEqual([row["about"] for row in english["referrals"]], ["Events and meetups"] * 2)
+        self.assertEqual([row["about"] for row in hebrew["referrals"]], ["אירועים ומפגשים"] * 2)
+        self.assertEqual(codes(english["findings"]), ["next_step", "referred_about", "referred_about"])
+        texts = [found["text"] for found in english["findings"][1:]]
+        self.assertTrue(texts[0].startswith("The skill funnel-pipeline found, about Events and meetups: Winning a customer in this channel"))
+        self.assertTrue(texts[0].endswith("One side of that is the price and the customer's value. The skill that handles this is "
+                                          "pricing-pincer. Do you want to go there now?"))
+        self.assertTrue(texts[1].endswith("where the first conversations come from. The skill that handles this is icp-friction. "
+                                          "Do you want to go there now?"))
+        self.assertTrue(hebrew["findings"][1]["text"].startswith("הסקיל funnel-pipeline מצא, לגבי אירועים ומפגשים: עלות רכישת לקוח"))
+
+    def test_the_referrals_come_in_the_order_of_the_table(self):
+        self.plant(indirect_gtm=entry(*[{"code": "gate_closed", "detail": item} for item in ("kit", "price_list", "case_study", "sold")]),
+                   direct_sales=entry({"code": "free_not_recorded", "about": "Acme"}, {"code": "pov_without_end", "about": "Acme"},
+                                      {"code": "pov_without_measure", "about": "Bolt"}),
+                   pricing_pincer=entry({"code": "corridor_unproven"}, {"code": "negative_corridor_below_cost"}))
+        self.assertEqual(self.pairs(), [
+            ("pricing-pincer", "icp-friction"), ("pricing-pincer", "proof-of-value"), ("direct-sales", "proof-of-value"),
+            ("direct-sales", "proof-of-value"), ("direct-sales", "pricing-pincer"), ("indirect-gtm", "direct-sales"),
+            ("indirect-gtm", "pricing-pincer")])
+        rows = self.view("route")[1]["referrals"]
+        self.assertEqual([row["about"] for row in rows], [None, None, "Bolt", "Acme", "Acme", None, None])
+        self.assertEqual(rows[0]["why"], "The customer's value is below even the full cost. The question is the customer profile and the fit, not the price.")
+        self.assertTrue(rows[5]["why"].startswith("The gate before a partner is closed: you have not closed two deals"))
+        self.assertTrue(rows[6]["why"].startswith("The gate before a partner is closed: there is no price list"))
+
+    def test_what_the_table_does_not_know_is_left_alone(self):
+        self.plant(pricing_pincer=entry({"code": "something_new"}), sales_call=entry({"code": "negative_corridor"}),
+                   indirect_gtm=entry({"code": "gate_closed"}, {"code": "gate_closed", "detail": "installs"}),
+                   icp_friction=entry({"code": "sign_to_pov", "detail": "sold", "about": "Acme"}))
+        code, payload = self.view("route")
+        self.assertEqual((code, payload["referrals"], codes(payload["findings"])), (0, [], ["next_step"]))
+
+    def test_a_champion_who_cannot_reach_the_money_leads_to_the_coalition_only_at_a_large_customer(self):
+        self.plant(proof_of_value=entry({"code": "champion_cannot_reach", "about": "Acme"}))
+        self.assertEqual((self.pairs(), self.found()), ([], ["next_step"]))
+        self.situation("enterprise")
+        self.assertEqual(self.pairs(), [("proof-of-value", "coalition-selling")])
+        self.assertEqual(self.texts()["referred_about"],
+                         "The skill proof-of-value found, about Acme: The champion cannot carry the results to whoever decides on the "
+                         "money. In a large organization that is the map of who has to say yes. The skill that handles this is "
+                         "coalition-selling. Do you want to go there now?")
+
+    def test_referrals_do_not_wait_for_the_two_questions(self):
+        self.ok("init", "--write")
+        self.plant(pricing_pincer=entry({"code": "negative_corridor"}), proof_of_value=entry({"code": "champion_cannot_reach", "about": "Acme"}))
+        code, payload = self.view("route")
+        self.assertEqual((code, payload["route"], self.pairs()), (1, None, [("pricing-pincer", "icp-friction")]))
+        self.assertEqual(codes(payload["findings"]), ["no_customer_type", "no_stage", "product_unknown", "referred"])
+
+    def test_once_the_skill_it_points_to_has_written_a_referral_is_a_note(self):
+        self.plant(pricing_pincer=entry({"code": "negative_corridor"}, since=["sales-call", "bizdev-cbo"]))
+        self.assertEqual((self.view("route")[0], self.found(severity="ask")), (1, ["referred"]))
+        self.plant(pricing_pincer=entry({"code": "negative_corridor"}, since=["sales-call", "icp-friction"]))
+        code, payload = self.view("route")
+        self.assertEqual((code, payload["referrals"][0]["visited"]), (0, True))
+        self.assertEqual([(found["code"], found["severity"]) for found in payload["findings"]], [("next_step", "note"), ("referred_visited", "note")])
+        self.assertEqual(self.texts()["referred_visited"],
+                         "On 2026-11-20 the skill pricing-pincer found: " + NEGATIVE + " Since then the skill icp-friction has written to "
+                         "the venture file. Whether that settled it will show the next time pricing-pincer writes to the file.")
+        self.assertEqual(self.texts(lang="he")["referred_visited"],
+                         "ב-2026-11-20 הסקיל pricing-pincer מצא: התקרה נמוכה מהרצפה. השאלה היא פרופיל הלקוח וההתאמה, ולא המחיר. מאז, הסקיל "
+                         "icp-friction כבר כתב לתיק המיזם. אם זה נפתר יתברר בפעם הבאה ש-pricing-pincer יכתוב לתיק.")
+
+    def test_each_skill_a_finding_points_to_is_visited_on_its_own(self):
+        self.plant(funnel_pipeline=entry({"code": "cost_above_value", "about": EVENTS}, at="2026-11-25", since=["icp-friction"]))
+        code, payload = self.view("route")
+        self.assertEqual((code, [(row["to"], row["visited"]) for row in payload["referrals"]]),
+                         (1, [("pricing-pincer", False), ("icp-friction", True)]))
+        self.assertEqual(codes(payload["findings"]), ["next_step", "referred_about", "referred_visited_about"])
+        self.assertEqual(payload["findings"][2]["severity"], "note")
+        self.assertTrue(self.texts()["referred_visited_about"].startswith(
+            "On 2026-11-25 the skill funnel-pipeline found, about Events and meetups: Winning a customer in this channel"))
+        self.assertTrue(self.texts()["referred_visited_about"].endswith(
+            "Since then the skill icp-friction has written to the venture file. Whether that settled it will show the next time "
+            "funnel-pipeline writes to the file."))
+        self.assertTrue(self.texts(lang="he")["referred_visited_about"].startswith("ב-2026-11-25 הסקיל funnel-pipeline מצא, לגבי אירועים ומפגשים: "))
+        self.assertTrue(self.texts(lang="he")["referred_visited_about"].endswith(
+            "מאז, הסקיל icp-friction כבר כתב לתיק המיזם. אם זה נפתר יתברר בפעם הבאה ש-funnel-pipeline יכתוב לתיק."))
+
+    def test_referrals_written_without_the_list_of_visits_are_read_as_not_visited(self):
+        data = self.saved()
+        data["referrals"] = {"pricing-pincer": {"at": "2026-11-20", "items": [{"code": "negative_corridor"}]}}
+        state.save(self.state, data)
+        self.assertEqual([row["visited"] for row in self.view("route")[1]["referrals"]], [False])
+
+    def test_the_status_lists_the_referrals_and_asks_nothing_about_them(self):
+        self.plant(pricing_pincer=entry({"code": "negative_corridor"}))
+        code, payload = self.view("status")
+        self.assertEqual((code, codes(payload["findings"])), (0, ["nothing_on_file"]))
+        self.assertEqual(payload["referrals"], self.view("route")[1]["referrals"])
+        self.assertEqual(len(payload["referrals"]), 1)
+
+    def test_a_venture_file_with_referrals_that_cannot_be_read_is_refused(self):
+        data = self.saved()
+        data["referrals"] = {"pricing-pincer": {"at": "2026-11-20", "items": [{"code": "negative_corridor"}], "since": "icp-friction"}}
+        with open(self.state, "w", encoding="utf-8") as handle:
+            json.dump(data, handle)
+        self.assertEqual(self.refused("route"), "cbo: the referrals of pricing-pincer must list the skills that wrote since by name\n")
+
+    def test_the_whole_loop_with_the_skills_themselves(self):
+        """Pricing finds a negative corridor, the founder goes where it points, and only pricing can say it is over."""
+        def price(name):
+            data = self.saved()
+            data["pricing"] = fixture(name)["pricing"]
+            state.save(self.state, data)
+            call_json(main_of("pricing-pincer"), ["set", "venture.name=Claimly", "--state", self.state, "--write"])
+
+        price("negative")
+        today = self.saved()["referrals"]["pricing-pincer"]["at"]
+        self.assertEqual(self.saved()["referrals"], {"pricing-pincer": {"at": today, "items": [{"code": "negative_corridor"}], "since": []}})
+        self.assertEqual((self.view("route")[0], self.found(severity="ask")), (1, ["referred"]))
+        self.start("local_buyer=no")
+        self.assertEqual(self.saved()["referrals"]["pricing-pincer"]["since"], ["bizdev-cbo"])
+        self.assertEqual(self.found(severity="ask"), ["referred"], "the super agent writing the file is not a visit to the skill")
+        self.leave("icp-friction")
+        self.assertEqual(self.saved()["referrals"]["pricing-pincer"]["since"], ["bizdev-cbo", "icp-friction"])
+        code, payload = self.view("route")
+        self.assertEqual((code, codes(payload["findings"])), (0, ["next_step", "referred_visited"]))
+        self.assertEqual((payload["referrals"][0]["visited"], payload["referrals"][0]["on_file"], payload["next"]["skill"]), (True, True, "sales-call"))
+        price("negative")
+        self.assertEqual(self.saved()["referrals"]["pricing-pincer"]["since"], [])
+        self.assertEqual(self.found(severity="ask"), ["referred"], "pricing looked again and the corridor is still negative")
+        price("saas")
+        self.assertNotIn("referrals", self.saved())
+        code, payload = self.view("route")
+        self.assertEqual((code, payload["referrals"], codes(payload["findings"])), (0, [], ["next_step"]))
+
+
+class ReferralTableTest(CboCase):
+    def test_the_whole_table_is_shown_with_the_routes(self):
+        rows = self.ok("matrix", "--lang", "en")["referrals"]
+        self.assertEqual([(row["id"], row["from"], row["to"]) for row in rows], [
+            ("pricing_negative", "pricing-pincer", "icp-friction"), ("pricing_below_cost", "pricing-pincer", "icp-friction"),
+            ("pricing_unproven", "pricing-pincer", "proof-of-value"), ("icp_sign", "icp-friction", "proof-of-value"),
+            ("sales_no_measure", "direct-sales", "proof-of-value"), ("sales_no_end", "direct-sales", "proof-of-value"),
+            ("sales_free", "direct-sales", "pricing-pincer"), ("pov_champion", "proof-of-value", "coalition-selling"),
+            ("funnel_cost_price", "funnel-pipeline", "pricing-pincer"), ("funnel_cost_channel", "funnel-pipeline", "icp-friction"),
+            ("gate_sold", "indirect-gtm", "direct-sales"), ("gate_price_list", "indirect-gtm", "pricing-pincer")])
+        self.assertEqual(rows[0], {"id": "pricing_negative", "from": "pricing-pincer", "from_name": "Pricing pincer", "to": "icp-friction",
+                                   "to_name": "ICP and market friction", "why": NEGATIVE, "only_for": []})
+        self.assertEqual([row["only_for"] for row in rows], [[]] * 7 + [["Large customer, enterprise"]] + [[]] * 4)
+        hebrew = self.ok("matrix")["referrals"][7]
+        self.assertEqual((hebrew["from_name"], hebrew["to_name"], hebrew["only_for"]), ("הוכחת ערך ורמזור ההסכם", "מכירה קואליציונית", ["לקוח גדול, Enterprise"]))
+
+    def test_every_referral_is_a_finding_the_skill_it_comes_from_really_refers(self):
+        named = {}
+        for skill in NINE:
+            tables = read_json(os.path.join(skill_folder(skill), "data", "tables.json"))
+            named[skill] = [row["code"] for row in tables.get("refers", [])]
+        routed = {}
+        for row in self.tables["referrals"]:
+            self.assertIn(row["code"], named[row["from"]], row["id"])
+            routed.setdefault(row["from"], set()).add(row["code"])
+        self.assertEqual({skill: sorted(found) for skill, found in routed.items()},
+                         {skill: sorted(found) for skill, found in named.items() if found})
+        self.assertEqual(sorted(skill for skill, found in named.items() if not found), ["advisory-board", "coalition-selling", "sales-call"])
+        gate = [row["id"] for row in read_json(os.path.join(skill_folder("indirect-gtm"), "data", "tables.json"))["gate"]]
+        for row in self.tables["referrals"]:
+            if "detail" in row:
+                self.assertEqual((row["from"], row["code"]), ("indirect-gtm", "gate_closed"), row["id"])
+                self.assertIn(row["detail"], gate, row["id"])
+
+    def test_the_referral_table_is_checked_against_itself(self):
+        problems = self.engine.data_problems
+        broken = copy.deepcopy(self.tables)
+        broken["referrals"][7]["when"][0]["op"] = "about"
+        broken["referrals"][0]["when"] = [{"path": "stage", "op": "eq"}]
+        broken["referrals"][3]["to"] = "nobody"
+        self.assertEqual(problems(broken, SHARED, {}), ["row pricing_negative in referrals compares with nothing",
+                                                         "row pov_champion in referrals has a broken condition"])
+        unlisted = copy.deepcopy(self.tables)
+        unlisted["referrals"][0]["from"] = "pricing"
+        unlisted["referrals"][3]["to"] = "pov"
+        unlisted["referrals"][4]["to"] = "direct-sales"
+        self.assertEqual(problems(unlisted, SHARED, {}), ["a referral names a skill that is not listed: pricing_negative",
+                                                           "a referral names a skill that is not listed: icp_sign",
+                                                           "a referral sends a skill to itself: sales_no_measure"])
+        twice = copy.deepcopy(self.tables)
+        twice["referrals"].append(dict(twice["referrals"][10], id="gate_again"))
+        twice["referrals"].append(dict(twice["referrals"][10], id="gate_other", detail="kit"))
+        twice["referrals"].append(dict(twice["referrals"][2], id="unproven_other", to="sales-call"))
+        self.assertEqual(problems(twice, SHARED, {}), ["a referral is listed twice: gate_sold", "a referral is listed twice: gate_again"])
+        nowhere = copy.deepcopy(self.tables)
+        nowhere["referrals"][7]["when"][0]["value"] = "corporate"
+        nowhere["referrals"][1]["when"] = [{"path": "stage", "op": "eq", "value": "growth"}, {"path": "has_product", "op": "exists"}]
+        nowhere["referrals"][2]["when"] = [{"path": "stage", "op": "eq", "value": "first"}]
+        self.assertEqual(problems(nowhere, SHARED, {}), ["a referral is for a situation that does not exist: pricing_below_cost",
+                                                          "a referral is for a situation that does not exist: pov_champion"])
 
 
 if __name__ == "__main__":

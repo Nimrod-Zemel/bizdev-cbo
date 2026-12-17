@@ -11,7 +11,7 @@ automate stay with the founder.
 import os
 
 from . import __version__
-from ._core import kit, ledger, state as st
+from ._core import kit, ledger, referrals, state as st
 from ._core.money import D, ZERO, positive, quantize
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -124,17 +124,23 @@ def cost_row(ctx, leads, hour):
             "total": spent["total"], "per_deal": each}
 
 
-def cost(ctx, args):
-    """What a customer costs to win, by channel: money paid out and the founders' time, over the deals that count."""
-    setup, leads = setup_of(ctx), ctx.data.get("leads", [])
-    hour, value = positive(setup.get("hour_cost")), positive(setup.get("lifetime_value"))
-    channels, found = [], []
+def channel_rows(ctx, hour, value):
+    """Every channel that has leads: what it took, what each of its deals cost, and the flags on it."""
+    leads, channels, found = ctx.data.get("leads", []), [], []
     for channel in ctx.shared["channels"]:
         mine = [lead for lead in leads if lead["channel"] == channel["id"]]
         if mine:
             row = dict(cost_row(ctx, mine, hour), id=channel["id"], name=channel[ctx.lang])
             channels.append(row)
             found += ctx.check("channel", dict(row, label=kit.both(channel), value=value))
+    return channels, found
+
+
+def cost(ctx, args):
+    """What a customer costs to win, by channel: money paid out and the founders' time, over the deals that count."""
+    setup, leads = setup_of(ctx), ctx.data.get("leads", [])
+    hour, value = positive(setup.get("hour_cost")), positive(setup.get("lifetime_value"))
+    channels, found = channel_rows(ctx, hour, value)
     overall = cost_row(ctx, leads, hour)
     summary = dict(overall, hour_cost=hour, value=value, unmeasured=unmeasured(ctx),
                    loose=sum(1 for action in ctx.data.get("actions", []) if not action.get("lead")))
@@ -142,6 +148,13 @@ def cost(ctx, args):
                                             "channels": {row["id"]: row["per_deal"] for row in channels}})
     return {"hour_cost": hour, "lifetime_value": value, "overall": overall, "channels": channels,
             "findings": ctx.check("cost", summary) + found}
+
+
+def refer(ctx):
+    """What this skill refers onward: a channel where winning a customer costs more than the lifetime value given."""
+    setup = setup_of(ctx)
+    flags = channel_rows(ctx, positive(setup.get("hour_cost")), positive(setup.get("lifetime_value")))[1]
+    return referrals.from_findings(ctx.tables["refers"], flags)
 
 
 def repeats(ctx, args):
@@ -161,7 +174,7 @@ def repeats(ctx, args):
 
 SKILL = kit.Skill(
     name="funnel-pipeline", prog="funnel", version=__version__, package_dir=HERE, section="funnel", settable=("funnel.",),
-    ledger_commands=("lead", "move", "stop", "log"),
+    ledger_commands=("lead", "move", "stop", "log"), refer=refer,
     lists={"model": "model", "terms": "terms", "stages": "stages", "reasons": "stop_reasons", "channels": "channels"},
     commands=[
         kit.Command("picture", picture),

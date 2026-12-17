@@ -101,6 +101,10 @@ Then go back to the profile with the founder: what is added, what is removed, wh
 - `profile --out profile.md` writes the living profile. It asks about criteria no conversation supports, and about a profile that was not touched after the last conversation.
 - `signs` shows what every lead gave. When a lead gave something, the engine notes that the next step is a Proof of Value. Hand over to `proof-of-value`, and to `sales-call` for the call that sets it up.
 
+## Back to the super agent
+
+When this skill's part is done, or the founder asks what comes next, go back to the super agent: load the skill `bizdev-cbo` (the host lists it as `bizdev-cbo:bizdev-cbo`, and its file is `<skill>/../bizdev-cbo/SKILL.md`) and run its `route` on the same `venture.json`. It names the next step, and it puts to the founder what this skill found that another skill handles. If it is not installed, say what was done and what stays open.
+
 ## Boundaries
 
 - The engine counts what was recorded. It does not know whether the profile is right, and it sets no number of conversations after which a pattern is real.

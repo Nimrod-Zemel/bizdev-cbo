@@ -109,6 +109,10 @@ Give the founder the brief as it is. It holds the deal, the must clauses and the
 
 When the end date has passed, `check` asks whether the closing meeting took place. At that meeting the measures are shown against what was agreed, and the business step that was set in advance follows. Record `closed=yes` with `engagement`, and move the lead with `move`.
 
+## Back to the super agent
+
+When this skill's part is done, or the founder asks what comes next, go back to the super agent: load the skill `bizdev-cbo` (the host lists it as `bizdev-cbo:bizdev-cbo`, and its file is `<skill>/../bizdev-cbo/SKILL.md`) and run its `route` on the same `venture.json`. It names the next step, and it puts to the founder what this skill found that another skill handles. If it is not installed, say what was done and what stays open.
+
 ## Boundaries
 
 - The price of the Proof of Value, a discount and the three conditions for free belong to `pricing-pincer`.

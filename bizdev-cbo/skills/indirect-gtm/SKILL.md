@@ -144,6 +144,10 @@ python3 <skill>/scripts/indirect.py channel --partner P1 --state venture.json
 
 The engine shows counts, never a rate alone. It asks when the last report shows no first meeting, when two sales cycles passed with no first deal, and when a quarter passed with no direct conversation with end users. `incentives` and `mechanisms` hold what to offer and what to anchor in the agreement.
 
+## Back to the super agent
+
+When this skill's part is done, or the founder asks what comes next, go back to the super agent: load the skill `bizdev-cbo` (the host lists it as `bizdev-cbo:bizdev-cbo`, and its file is `<skill>/../bizdev-cbo/SKILL.md`) and run its `route` on the same `venture.json`. It names the next step, and it puts to the founder what this skill found that another skill handles. If it is not installed, say what was done and what stays open.
+
 ## Boundaries
 
 - Selling to the customer directly belongs to `direct-sales`, `sales-call` and `coalition-selling`.

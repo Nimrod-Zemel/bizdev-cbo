@@ -61,6 +61,10 @@ A venture with a first product that has not sold yet. Also a venture whose prici
 - How many conversations are needed before a pattern is real has no rule. The question was set aside at the author's request.
 - Additions from outside sources are not in this skill. Each waits for the author's approval, row by row, in the specification.
 
+## What it refers onward
+
+A skill never calls another skill. When a finding here stands on another skill's ground, the engine records it in the venture file, and the super agent asks the founder whether to go to the skill that handles it. This skill records one such finding: a lead that gave a sign of willingness to try or to pay and is not yet in a Proof of Value. Which skill handles it is written in the super agent's table, not here. The record is renewed every time this skill writes the venture file.
+
 ## What the engine does not do
 
 It does not judge the profile, it does not predict who will buy, and it does not verify what the founder reports from a conversation. It keeps the record and asks.

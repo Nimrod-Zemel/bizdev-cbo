@@ -55,6 +55,10 @@ The brief holds no contract wording.
 - Clauses for hardware and defense ventures are an open item and are not in this version.
 - Additions from outside sources are not in this skill. Each waits for the author's approval.
 
+## What it refers onward
+
+A skill never calls another skill. When a finding here stands on another skill's ground, the engine records it in the venture file, and the super agent asks the founder whether to go to the skill that handles it. This skill records one such finding: a champion who cannot carry the results to whoever decides on the money. Which skill handles it is written in the super agent's table, not here. The record is renewed every time this skill writes the venture file.
+
 ## What the engine does not do
 
 It does not read the agreement, it does not judge the wording of a clause, and it gives no legal advice. It records which clauses the founder or the model marked as agreed, and asks about what is missing.

@@ -270,5 +270,31 @@ class BriefTest(PovCase):
         self.refused("check", "--lead", "L9")
 
 
+class ReferTest(PovCase):
+    def items(self):
+        return self.saved().get("referrals", {}).get("proof-of-value", {}).get("items")
+
+    def test_a_champion_who_cannot_reach_the_money_is_referred(self):
+        self.assertNotIn("referrals", self.saved())
+        self.engage(*FACTS)
+        self.assertNotIn("referrals", self.saved())
+        self.engage("champion_reach=no")
+        self.assertEqual(self.saved()["referrals"], {"proof-of-value": {"at": self.TODAY, "items": [
+            {"code": "champion_cannot_reach", "about": "Acme"}], "since": []}})
+
+    def test_every_lead_with_a_proof_of_value_is_looked_at_and_no_other(self):
+        self.engage(*FACTS)
+        self.engage("champion_reach=no")
+        other = self.add_lead("Bolt", "sme")
+        self.assertEqual(self.items(), [{"code": "champion_cannot_reach", "about": "Acme"}])
+        self.ok("engagement", "--lead", other, "--write", "champion=The owner")
+        self.assertEqual(self.items(), [{"code": "champion_cannot_reach", "about": "Acme"},
+                                        {"code": "champion_cannot_reach", "about": "Bolt"}])
+        self.engage("champion_reach=yes")
+        self.assertEqual(self.items(), [{"code": "champion_cannot_reach", "about": "Bolt"}])
+        self.ok("engagement", "--lead", other, "--write", "champion_reach=yes")
+        self.assertIsNone(self.items())
+
+
 if __name__ == "__main__":
     unittest.main()

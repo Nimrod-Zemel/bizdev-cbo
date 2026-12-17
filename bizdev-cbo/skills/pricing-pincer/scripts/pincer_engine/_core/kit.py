@@ -5,7 +5,8 @@ A skill describes itself: its name, its section in the venture file, the
 tables it lists and the commands it adds. What the skills have in common is
 written once, here: creating the venture file, the interview, setting facts,
 leads and the effort log, records described by a table, documents, output,
-exit codes and the self-check.
+exit codes and the self-check. After every command that changes the venture
+file, what the skill refers on to another skill is recorded again.
 
 Exit codes: 0 ok, 1 questions for the founder, 2 stop, 10 usage or internal error.
 A file is written only with --write (the venture file) or --out (a document).
@@ -19,7 +20,7 @@ import string
 import sys
 from decimal import Decimal
 
-from . import interview, ledger, rules, state as st
+from . import interview, ledger, referrals, rules, state as st
 from .money import out
 from .text import EXIT_ERROR, SEVERITIES, Strings, exit_code, finding, status_of
 
@@ -48,7 +49,7 @@ class Skill:
     """What one skill is: where its data lives, what it may set and what it can do."""
 
     def __init__(self, name, prog, version, package_dir, section, settable=(), ledger_commands=(),
-                 lists=None, commands=(), check=None, on_move=None):
+                 lists=None, commands=(), check=None, on_move=None, refer=None):
         self.name, self.prog, self.version = name, prog, version
         self.package_dir = package_dir
         self.scripts_dir = os.path.dirname(package_dir)
@@ -60,6 +61,7 @@ class Skill:
         self.commands = list(commands)
         self.check = check
         self.on_move = on_move
+        self.refer = refer
 
     def read(self, name):
         with open(os.path.join(self.data_dir, name), encoding="utf-8") as handle:
@@ -464,6 +466,7 @@ def run(skill, args, tables, shared, parser):
             payload["out"] = args.out
         if not command.write:
             return _emit(payload, strings, lang)
+    referrals.record(data, skill.name, skill.refer(ctx) if skill.refer else [], today)
     return _emit(_persist(args, data, payload), strings, lang)
 
 
@@ -550,6 +553,13 @@ def check_data(skill, tables, shared, bank, strings):
     for command, key in sorted(skill.lists.items()):
         if key not in vocab:
             problems.append("command %s lists a table that does not exist: %s" % (command, key))
+    raised = {rule.get("code") for table in tables.get("rules", {}).values() if isinstance(table, list)
+              for rule in table}
+    for row in tables.get("refers", []):
+        if row.get("code") not in raised:
+            problems.append("the refers table names a finding no rule raises: %s" % row.get("code"))
+    if bool(tables.get("refers")) != bool(skill.refer):
+        problems.append("a skill refers onward with a refers table and a refer function, both or neither")
     for path, key in sorted(fixed_choices(tables, shared).items()):
         if key not in vocab:
             problems.append("%s takes its values from a table that does not exist: %s" % (path, key))

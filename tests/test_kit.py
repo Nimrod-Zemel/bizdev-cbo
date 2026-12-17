@@ -9,6 +9,7 @@ import unittest
 from decimal import Decimal
 
 from helpers import ROOT, SHARED, call, call_json, kit, ledger, read_text, state
+from pincer_engine._core import referrals
 
 TABLES = {
     "version": 1,
@@ -683,6 +684,96 @@ class DataCheckTest(unittest.TestCase):
         tables = self.change(TABLES, lambda made: made["colors"].append({"id": "blue", "he": "כחול", "en": "Blue"}))
         self.assertEqual(self.problems(tables=tables), ["the demo has no blue"])
         self.assertEqual(self.problems(tables=tables, check=None), [])
+
+
+def refer(ctx):
+    found = []
+    for lead in ctx.data.get("leads", []):
+        found += ctx.check("lead", ledger.lead_view(ctx.data, ctx.shared, lead, ctx.today))
+    return referrals.from_findings(ctx.tables["refers"], found)
+
+
+class ReferTest(Workspace):
+    """A skill that says what it refers onward: the venture file follows after every command that writes."""
+
+    tables = dict(TABLES, refers=[{"code": "no_next", "about": "name"}])
+    ACME = [{"code": "no_next", "about": "Acme"}]
+
+    def setUp(self):
+        super().setUp()
+        self.skill = self.make(refer=refer)
+        self.start()
+
+    def kept(self):
+        return self.saved().get("referrals")
+
+    def test_every_command_that_writes_records_what_the_skill_refers_onward(self):
+        self.assertEqual(self.kept(), {"demo-skill": {"at": "2026-11-01", "items": self.ACME, "since": []}})
+        steps = [("answer", "--id", "Q1", "--text", "x"), ("set", "demo.color=red"), ("note", "--add", "text=x"),
+                 ("move", "--lead", "L1", "--stage", "talked"), ("bump",)]
+        for day, argv in enumerate(steps, 2):
+            today = "2026-11-%02d" % day
+            self.ok(*argv, "--state", self.state, "--write", "--today", today)
+            self.assertEqual(self.kept(), {"demo-skill": {"at": today, "items": self.ACME, "since": []}}, argv)
+
+    def test_a_referral_goes_when_what_raised_it_is_gone(self):
+        self.ok("next", "--state", self.state, "--write", "--lead", "L1", "--text", "call", "--due", "2026-12-10")
+        self.assertNotIn("referrals", self.saved())
+        self.assertEqual(sorted(self.saved()), ["leads", "pricing", "schema", "venture"])
+
+    def test_reading_and_running_without_write_record_nothing(self):
+        before = read_text(self.state)
+        self.ok("next", "--state", self.state, "--lead", "L1", "--text", "call", "--due", "2026-12-10")
+        self.assertEqual(self.run_json("view", "--state", self.state)[0], 1)
+        self.ok("pick")
+        self.assertEqual(read_text(self.state), before)
+
+    def test_a_new_venture_file_holds_no_referrals(self):
+        fresh = os.path.join(self.folder, "fresh.json")
+        self.ok("init", "--state", fresh, "--write")
+        self.assertEqual(state.load(fresh), {"schema": "bizdev-cbo/venture@1", "venture": {}, "pricing": {}})
+
+    def test_a_write_leaves_what_others_referred_and_notes_the_visit(self):
+        data = self.saved()
+        data["referrals"]["other-skill"] = {"at": "2026-10-01", "items": [{"code": "x"}], "since": []}
+        state.save(self.state, data)
+        self.ok("bump", "--state", self.state, "--write", "--today", "2026-11-05")
+        self.assertEqual(self.kept(), {"demo-skill": {"at": "2026-11-05", "items": self.ACME, "since": []},
+                                       "other-skill": {"at": "2026-10-01", "items": [{"code": "x"}], "since": ["demo-skill"]}})
+        self.ok("next", "--state", self.state, "--write", "--lead", "L1", "--text", "call", "--due", "2026-12-10")
+        self.assertEqual(self.kept(), {"other-skill": {"at": "2026-10-01", "items": [{"code": "x"}], "since": ["demo-skill"]}})
+
+    def test_a_skill_that_refers_nothing_still_notes_its_visit(self):
+        """Every skill that writes is a visit, also one with no refers table of its own."""
+        quiet = self.make(name="quiet-skill")
+        code, payload = self.run_json("bump", "--state", self.state, "--write", skill=quiet)
+        self.assertEqual((code, payload["count"]), (0, 1))
+        self.assertEqual(self.kept(), {"demo-skill": {"at": "2026-11-01", "items": self.ACME, "since": ["quiet-skill"]}})
+        self.assertEqual(self.run_json("bump", "--state", self.state, skill=quiet)[0], 0)
+        self.assertEqual(self.run_json("bump", "--state", self.state, "--write", skill=self.make(name="third-skill"))[0], 0)
+        self.assertEqual(self.kept()["demo-skill"]["since"], ["quiet-skill", "third-skill"])
+
+    def test_a_venture_file_with_broken_referrals_is_refused(self):
+        data = self.saved()
+        data["referrals"] = ["x"]
+        with open(self.state, "w", encoding="utf-8") as handle:
+            handle.write(json.dumps(data))
+        code, out, err = self.run_text("view", "--state", self.state)
+        self.assertEqual((code, out, err), (10, "", "demo: 'referrals' must be an object\n"))
+
+
+class ReferDataTest(DataCheckTest):
+    BOTH = "a skill refers onward with a refers table and a refer function, both or neither"
+
+    def test_what_a_skill_refers_onward_is_a_finding_of_its_own(self):
+        refers = self.change(TABLES, lambda tables: tables.update(refers=[{"code": "no_next", "about": "name"}]))
+        self.assertEqual(self.problems(tables=refers, refer=refer), [])
+        self.assertEqual(self.problems(tables=refers), [self.BOTH])
+        self.assertEqual(self.problems(refer=refer), [self.BOTH])
+        unknown = self.change(refers, lambda tables: tables["refers"].append({"code": "nowhere"}))
+        self.assertEqual(self.problems(tables=unknown, refer=refer), ["the refers table names a finding no rule raises: nowhere"])
+        empty = self.change(TABLES, lambda tables: tables.update(refers=[]))
+        self.assertEqual(self.problems(tables=empty), [])
 
 
 if __name__ == "__main__":

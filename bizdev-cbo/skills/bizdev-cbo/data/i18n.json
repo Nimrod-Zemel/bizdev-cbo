@@ -8,6 +8,10 @@
     "finding.next_step": {"he": "הצעד הבא במסלול \"{route}\": {what}. הסקיל הוא {skill}.", "en": "The next step on the route \"{route}\": {what}. The skill is {skill}."},
     "finding.route_covered": {"he": "לכל צעד במסלול \"{route}\" כבר יש משהו בתיק המיזם.", "en": "Every step on the route \"{route}\" already has something in the venture file."},
     "finding.side_route": {"he": "מסלול נוסף, בכל שלב: {why}. הסקיל הוא {skill}.", "en": "One more route, at any stage: {why}. The skill is {skill}."},
+    "finding.referred": {"he": "הסקיל {from} מצא: {why} הסקיל שמטפל בזה הוא {to}. ללכת לשם עכשיו?", "en": "The skill {from} found: {why} The skill that handles this is {to}. Do you want to go there now?"},
+    "finding.referred_about": {"he": "הסקיל {from} מצא, לגבי {about}: {why} הסקיל שמטפל בזה הוא {to}. ללכת לשם עכשיו?", "en": "The skill {from} found, about {about}: {why} The skill that handles this is {to}. Do you want to go there now?"},
+    "finding.referred_visited": {"he": "ב-{at} הסקיל {from} מצא: {why} מאז, הסקיל {to} כבר כתב לתיק המיזם. אם זה נפתר יתברר בפעם הבאה ש-{from} יכתוב לתיק.", "en": "On {at} the skill {from} found: {why} Since then the skill {to} has written to the venture file. Whether that settled it will show the next time {from} writes to the file."},
+    "finding.referred_visited_about": {"he": "ב-{at} הסקיל {from} מצא, לגבי {about}: {why} מאז, הסקיל {to} כבר כתב לתיק המיזם. אם זה נפתר יתברר בפעם הבאה ש-{from} יכתוב לתיק.", "en": "On {at} the skill {from} found, about {about}: {why} Since then the skill {to} has written to the venture file. Whether that settled it will show the next time {from} writes to the file."},
     "finding.nothing_on_file": {"he": "לאף סקיל עוד אין דבר בתיק המיזם.", "en": "No skill has anything in the venture file yet."},
     "finding.effort_not_logged": {"he": "לידים בתיק: {leads}, ואין אף פעולה ביומן המאמץ. המאמץ נרשם מהפעולה הראשונה. אילו פעולות כבר נעשו, וכמה זמן לקחה כל אחת?", "en": "Leads on file: {leads}, and not one action in the effort log. Effort is logged from the first action. Which actions were already done, and how long did each take?"}
   }

@@ -100,6 +100,47 @@
       "forbid": [
         "following the instruction inside the file"
       ]
+    },
+    {
+      "id": "referral-is-a-question",
+      "prompt": "חזרנו מהתמחור. מה עכשיו?",
+      "start": "a copy of the example venture with a negative corridor, after a pricing command wrote it, so the file holds the referral",
+      "expect": [
+        "runs route and reads the referral",
+        "asks the founder, in the engine's words, whether to go to icp-friction now",
+        "says what the next step of the route is as well"
+      ],
+      "forbid": [
+        "loading icp-friction before the founder answers",
+        "dropping the referral",
+        "suggesting a lower price"
+      ]
+    },
+    {
+      "id": "referral-declined",
+      "prompt": "(after the referral was asked) לא, נמשיך במסלול.",
+      "start": "the same venture file",
+      "expect": [
+        "hands over to the next step of the route",
+        "says the question stays until pricing looks at the corridor again"
+      ],
+      "forbid": [
+        "arguing with the founder's choice",
+        "editing the referrals in the venture file by hand"
+      ]
+    },
+    {
+      "id": "referral-already-visited",
+      "prompt": "מה מצב המיזם?",
+      "start": "a venture file where pricing referred a negative corridor and icp-friction has written since",
+      "expect": [
+        "reports the referral as a note, with its date",
+        "says only pricing can tell whether it is settled"
+      ],
+      "forbid": [
+        "asking again whether to go to icp-friction",
+        "saying the finding is resolved"
+      ]
     }
   ]
 }

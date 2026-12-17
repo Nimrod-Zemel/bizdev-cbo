@@ -183,6 +183,11 @@
     {"id": "discount", "he": "איזו הנחה התבקשה ומה קיבלתי בתמורה?", "en": "Which discount was requested and what did I get in return?"},
     {"id": "confidence", "he": "ציון ביטחון (1-5): מה הסיכוי שהמחיר יחזיק בחוזה חתום?", "en": "Confidence score (1-5): how likely is the price to hold in a signed contract?"}
   ],
+  "refers": [
+    {"code": "negative_corridor"},
+    {"code": "negative_corridor_below_cost"},
+    {"code": "corridor_unproven"}
+  ],
   "investor_questions": [
     {"id": "why_price", "he": "למה זה המחיר?", "en": "Why is this the price?", "answered_by": "corridor"},
     {"id": "proof", "he": "מה ההוכחה שמישהו ישלם את זה?", "en": "What is the proof that someone will pay this?", "answered_by": "evidence"},

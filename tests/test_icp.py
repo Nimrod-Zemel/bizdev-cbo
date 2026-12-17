@@ -2,7 +2,7 @@
 
 import unittest
 
-from helpers import SHARED, SkillWorkspace, codes
+from helpers import SHARED, SkillWorkspace, codes, state
 
 
 class IcpCase(SkillWorkspace):
@@ -270,6 +270,43 @@ class ListsTest(IcpCase):
         text = json.dumps(self.tables, ensure_ascii=False)
         for name in ("YC", "a16z", "Bessemer", "Sequoia", "First Round", "Lenny", "Steve Blank", "Unusual", "Hair on Fire"):
             self.assertNotIn(name, text)
+
+
+class ReferTest(IcpCase):
+    def kept(self):
+        return self.saved().get("referrals")
+
+    def test_a_lead_that_gave_a_sign_is_referred_to_a_proof_of_value(self):
+        acme, bolt = self.add_lead(), self.add_lead("Bolt", "sme")
+        self.talk(bolt, "2026-11-18")
+        self.assertIsNone(self.kept())
+        self.talk(acme, "2026-11-24", "signs=time,money")
+        self.assertEqual(self.kept(), {"icp-friction": {"at": self.TODAY, "items": [{"code": "sign_to_pov", "about": "Acme"}], "since": []}})
+        self.talk(bolt, "2026-11-25", "signs=reputation")
+        self.assertEqual(self.kept()["icp-friction"]["items"], [{"code": "sign_to_pov", "about": "Acme"},
+                                                                {"code": "sign_to_pov", "about": "Bolt"}])
+
+    def test_a_lead_already_in_a_proof_of_value_is_not_referred_again(self):
+        acme, bolt = self.add_lead(), self.add_lead("Bolt", "sme")
+        self.talk(acme, "2026-11-24", "signs=time")
+        self.talk(bolt, "2026-11-25", "signs=money")
+        data = self.saved()
+        data["leads"][0]["stage"] = "pov"
+        state.save(self.state, data)
+        self.ok("next", "--write", "--lead", bolt, "--text", "call", "--due", "2026-12-10")
+        self.assertEqual(self.kept()["icp-friction"]["items"], [{"code": "sign_to_pov", "about": "Bolt"}])
+        data = self.saved()
+        data["leads"][1]["stage"] = "deal"
+        state.save(self.state, data)
+        self.ok("next", "--write", "--lead", bolt, "--text", "call", "--due", "2026-12-11")
+        self.assertIsNone(self.kept())
+
+    def test_reading_the_signs_records_nothing(self):
+        acme = self.add_lead()
+        self.talk(acme, "2026-11-24", "signs=time")
+        before = self.saved()
+        self.ok("signs")
+        self.assertEqual(self.saved(), before)
 
 
 if __name__ == "__main__":

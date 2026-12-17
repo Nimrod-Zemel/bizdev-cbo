@@ -63,6 +63,11 @@
     {"id": "post", "he": "אחרי המכירה", "en": "After the sale"},
     {"id": "always", "he": "לאורך הדרך", "en": "All along"}
   ],
+  "refers": [
+    {"code": "pov_without_measure", "about": "name"},
+    {"code": "pov_without_end", "about": "name"},
+    {"code": "free_not_recorded", "about": "name"}
+  ],
   "rules": {
     "lead": [
       {"code": "lead_no_next", "severity": "ask", "params": {"name": "name"},

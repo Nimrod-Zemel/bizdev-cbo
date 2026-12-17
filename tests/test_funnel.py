@@ -391,5 +391,39 @@ class RepeatsTest(FunnelCase):
                          [("outreach", 3), ("prep", 2), ("research", 2)])
 
 
+class ReferTest(FunnelCase):
+    def kept(self):
+        return self.saved().get("referrals")
+
+    def spend(self):
+        one, two = self.deal("Acme"), self.add_lead("Bolt", "sme")
+        self.log("date=2026-10-10", "kind=call", "lead=" + one, "minutes=90", "cost=100")
+        self.log("date=2026-10-11", "kind=call", "lead=" + two, "minutes=30")
+
+    def test_a_channel_that_costs_more_than_the_lifetime_value_is_referred(self):
+        self.spend()
+        self.setup_numbers("hour_cost=120", "lifetime_value=340")
+        self.assertIsNone(self.kept())
+        self.setup_numbers("lifetime_value=339.99")
+        self.assertEqual(self.kept(), {"funnel-pipeline": {"at": self.TODAY, "items": [
+            {"code": "cost_above_value", "about": {"he": "אירועים ומפגשים", "en": "Events and meetups"}}], "since": []}})
+        self.setup_numbers("lifetime_value=500")
+        self.assertIsNone(self.kept())
+
+    def test_looking_for_referrals_does_not_file_the_cost(self):
+        self.spend()
+        self.setup_numbers("hour_cost=120", "lifetime_value=100")
+        self.assertEqual(sorted(self.saved()["funnel"]), ["setup"])
+        self.assertEqual(self.view("cost", write=True)[0], 1)
+        self.assertEqual(sorted(self.saved()["funnel"]), ["acquisition", "setup"])
+        self.assertEqual(self.kept()["funnel-pipeline"]["items"][0]["code"], "cost_above_value")
+
+    def test_a_venture_with_no_numbers_refers_nothing(self):
+        self.spend()
+        self.assertIsNone(self.kept())
+        self.setup_numbers("lifetime_value=100")
+        self.assertIsNone(self.kept(), "with no price for a founder's hour there is no cost to compare")
+
+
 if __name__ == "__main__":
     unittest.main()

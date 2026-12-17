@@ -108,6 +108,9 @@ def check_data(tables, bank, strings):
             english = sorted(key[:-3] for key in item if key.endswith("_en") and item[key])
             if not item.get("id") or not hebrew or hebrew != english:
                 problems.append("%s has an item that is not in both languages" % name)
+    for row in tables.get("refers", []):
+        if "finding.%s" % row.get("code") not in strings:
+            problems.append("the refers table names a finding that has no text: %s" % row.get("code"))
     return problems
 
 

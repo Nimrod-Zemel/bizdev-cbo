@@ -49,6 +49,10 @@ Signing is day zero. A weekly sync in the first 90 days, a written monthly repor
 - The guide's notes for defense and government are shown as notes to a venture that says it sells there. A full defense module is an open question for the author.
 - Additions from outside sources are not in this skill. Each waits for the author's approval.
 
+## What it refers onward
+
+A skill never calls another skill. When a finding here stands on another skill's ground, the engine records it in the venture file, and the super agent asks the founder whether to go to the skill that handles it. This skill records one such finding: an item of the readiness gate that does not hold. It records each such item, and only once the founder has started on the gate. Which skill handles it is written in the super agent's table, not here. The record is renewed every time this skill writes the venture file.
+
 ## What the engine does not do
 
 It does not read a catalog, a website, a draft agreement or a call recording, it does not verify a reference, and it gives no legal advice. It records what the founder or the model marked, counts what was reported, and asks about what is missing.

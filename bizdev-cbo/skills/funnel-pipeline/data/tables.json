@@ -16,6 +16,9 @@
     {"id": "cost", "he": "עלות רכישת לקוח", "en": "Customer acquisition cost", "means_he": "כל מה שהושקע בלידים של ערוץ, כסף שיצא וזמן המייסדים לפי מחיר השעה שהיזם קובע, חלקי מספר העסקאות שנספרות מאותו ערוץ.", "means_en": "Everything spent on the leads of a channel, money paid out and the founders' time at the hourly price the founder sets, divided by the number of deals that count from that channel."},
     {"id": "value", "he": "ערך חיי לקוח", "en": "Customer lifetime value", "means_he": "כמה מכניס לקוח אחד לאורך כל התקופה שהוא לקוח. המספר הוא של היזם, והמנוע לא מחשב אותו.", "means_en": "What one customer brings in over the whole time they are a customer. The number is the founder's, and the engine does not compute it."}
   ],
+  "refers": [
+    {"code": "cost_above_value", "about": "channel"}
+  ],
   "rules": {
     "picture": [
       {"code": "no_leads", "severity": "ask", "params": {}, "when": [{"path": "leads", "op": "eq", "value": 0}]},

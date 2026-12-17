@@ -112,6 +112,10 @@ Move the lead with what the deal rests on: `move --lead L1 --stage deal --basis 
 
 Run `conduct` and use the rules of the phase the founder is in. When the pipeline shows a rule was broken, say which, where it comes from, and why it matters. Every rule there names its source: a guide, a ruling of the author, or the experience of managers in the field.
 
+## Back to the super agent
+
+When this skill's part is done, or the founder asks what comes next, go back to the super agent: load the skill `bizdev-cbo` (the host lists it as `bizdev-cbo:bizdev-cbo`, and its file is `<skill>/../bizdev-cbo/SKILL.md`) and run its `route` on the same `venture.json`. It names the next step, and it puts to the founder what this skill found that another skill handles. If it is not installed, say what was done and what stays open.
+
 ## Boundaries
 
 - Wording an approach or a follow-up in English for Americans belongs to `american-business-playbook`.

@@ -739,5 +739,27 @@ class ChannelTest(IndirectCase):
         self.assertTrue(notes[1].startswith("Defense: With classified customers there are no recordings."))
 
 
+class ReferTest(IndirectCase):
+    def items(self):
+        return self.saved().get("referrals", {}).get("indirect-gtm", {}).get("items")
+
+    def test_nothing_is_referred_before_the_founder_starts_on_the_gate(self):
+        self.case("defense=no")
+        self.kit("playbook=ready")
+        self.assertNotIn("referrals", self.saved())
+
+    def test_every_gate_item_that_does_not_hold_is_referred_by_its_id(self):
+        self.ready("own_deals=1")
+        self.assertEqual(self.saved()["referrals"], {"indirect-gtm": {"at": self.TODAY, "items": [
+            {"code": "gate_closed", "detail": item} for item in ("sold", "case_study", "cycle", "price_list", "installs", "kit")],
+            "since": []}})
+        self.ready(*READY)
+        self.assertEqual(self.items(), [{"code": "gate_closed", "detail": "kit"}])
+        self.kit(*["%s=ready" % asset for asset in ASSETS])
+        self.assertIsNone(self.items())
+        self.ready("price_list=no", "own_deals=1")
+        self.assertEqual(self.items(), [{"code": "gate_closed", "detail": "sold"}, {"code": "gate_closed", "detail": "price_list"}])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -125,6 +125,10 @@ Never recommend dropping a lead because of a sign. Present the sign, the questio
 
 The findings of `debrief` and `prep` say whom the guide brings in: the CTO for technical and security objections, the CEO when the other side brings a senior person and at closing, the Advisory Board or a program representative for social proof and for opening a door. These are notes. The founder chooses.
 
+## Back to the super agent
+
+When this skill's part is done, or the founder asks what comes next, go back to the super agent: load the skill `bizdev-cbo` (the host lists it as `bizdev-cbo:bizdev-cbo`, and its file is `<skill>/../bizdev-cbo/SKILL.md`) and run its `route` on the same `venture.json`. It names the next step, and it puts to the founder what this skill found that another skill handles. If it is not installed, say what was done and what stays open.
+
 ## Boundaries
 
 - Wording an email or a message to an American customer belongs to `american-business-playbook`. This skill supplies the questions and the logic.

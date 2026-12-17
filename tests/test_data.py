@@ -263,6 +263,15 @@ class TablesTest(unittest.TestCase):
                          "business model x is not well formed", "metrics has an item that is not in both languages"):
             self.assertIn(expected, problems)
 
+    def test_what_pricing_refers_onward_is_a_finding_it_has_a_text_for(self):
+        self.assertEqual([row["code"] for row in TABLES["refers"]],
+                         ["negative_corridor", "negative_corridor_below_cost", "corridor_unproven"])
+        tables = dict(TABLES, refers=TABLES["refers"] + [{"code": "nowhere"}, {}])
+        self.assertEqual(doctor.check_data(tables, BANK, STRINGS.table),
+                         ["the refers table names a finding that has no text: nowhere",
+                          "the refers table names a finding that has no text: None"])
+        self.assertEqual(doctor.check_data({key: value for key, value in TABLES.items() if key != "refers"}, BANK, STRINGS.table), [])
+
 
 class GuideExampleTest(unittest.TestCase):
     def test_the_guides_own_example(self):

@@ -145,6 +145,10 @@ Then word one question for the founder to ask the champion next. One question, b
 
 File the conversation with `talk`, go through `postmortem`, update the rows, the objections and the plan, and run `check` again. `deals` lists every mapped deal by colour. The pipeline shown to investors holds green deals only.
 
+## Back to the super agent
+
+When this skill's part is done, or the founder asks what comes next, go back to the super agent: load the skill `bizdev-cbo` (the host lists it as `bizdev-cbo:bizdev-cbo`, and its file is `<skill>/../bizdev-cbo/SKILL.md`) and run its `route` on the same `venture.json`. It names the next step, and it puts to the founder what this skill found that another skill handles. If it is not installed, say what was done and what stays open.
+
 ## Boundaries
 
 - The first call with a lead, BANT and the lead sheet belong to `sales-call`.
