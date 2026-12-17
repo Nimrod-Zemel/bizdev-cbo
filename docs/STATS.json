@@ -68,7 +68,7 @@
       "mandatory_questions": 5,
       "questions": 12,
       "rules": 14,
-      "skill_md_lines": 131
+      "skill_md_lines": 132
     },
     "sales-call": {
       "commands": 21,
@@ -78,5 +78,5 @@
       "skill_md_lines": 147
     }
   },
-  "tests": 757
+  "tests": 764
 }

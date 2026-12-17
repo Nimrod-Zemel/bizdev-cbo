@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.4.0 (2026-12-17)
+
+A guest skill joins the package: Traffic-Light Pilot Agreements, the twin of a folder in a repository of its own.
+
+### The guest skill
+
+- `pilot-agreement-traffic-light` reads a pilot agreement against the fourteen clauses of the traffic-light guide and puts a color on each, with the quote from the text that the color rests on. It gives a negotiation list, a comparison between two drafts and a business page for the lawyer. Every color is a recommendation, and the founder decides.
+- By the author's decision of 17 December 2026 the skill lives in two places: in [a repository of its own](https://github.com/Nimrod-Zemel/pilot-agreement-traffic-light), for founders who want this one skill, and here, for founders who want all of them. The folder here is the same folder, file for file, and every change is made in both.
+- It is a guest: it is not built on the shared core, it keeps one file per agreement and does not read the venture file, and the super agent does not route to it. Its tests, its mutation run and its behavior cases are in its own repository.
+- `proof-of-value` names it in its boundaries: a color for every clause of a draft is the guest's work.
+
+### The twin check
+
+- `tools/build.py` names the guest in `TWINS`, and `tools/twins.json` records its repository and the fingerprint of its folder.
+- `tools/twin.py` checks the folder against the lock, compares it with the copy in its own repository, and records a new fingerprint after a change that was made in both places.
+- The repository of the guest compares the two folders in a workflow of its own, on every push there and once a week.
+
+### Checked, and not checked
+
+Checked on every push:
+
+- The test suite, on Linux and on macOS, with Python 3.9 and with Python 3.13.
+- Every generated file is fresh: the shared core and the shared tables copied into every skill, the entry scripts, the agents, and the numbers in the READMEs.
+- Every section of every guide is accounted for in a skill, and what is quoted from a guide is verbatim.
+- The self-check of every engine.
+- Mutation tests: every engine and the shared core are changed in one small way at a time, and a test must notice. The changes that make no real difference are listed, with the reason, in `tools/mutants_accepted.json`.
+- Every twin is the folder its lock records: a change to a guest skill that is made here only fails the tests.
+- The two sides of a referral agree: every row of the super agent's table is a finding the skill it comes from really refers, and every finding a skill refers is in the table.
+
+Checked by hand for this version: the suite on Python 3.11, 3.12 and 3.13, and the guest skill against the copy in its own repository, file by file. `claude plugin validate` was not run for this version.
+
+Not checked:
+
+- A full run with a model: the interviews, the hand-over from the super agent to the others and back, the three pricing roles as sub-agents and the gate. The pieces are tested one by one. No flow was ever run in a live session. In particular, nothing shows yet that a model puts a referral to the founder as it is worded, or that it goes back to the super agent when a skill is done.
+- Installing the plugin from this repository, in Claude Code or as a plugin file.
+- Founders reading a report, a brief or a plan.
+- The scenarios in `evals/` are written and not run.
+- Real cases. Every venture in the tests is invented.
+- Windows.
+
 ## 0.3.0 (2026-12-17)
 
 The skills are connected. A skill that finds something another skill handles records it in the venture file, the super agent turns it into a question for the founder, and every skill ends by sending the founder back to the super agent.

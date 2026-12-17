@@ -1,0 +1,413 @@
+{
+  "version": 1,
+  "strings": {
+    "advice.must.met": {
+      "he": "מהצד העסקי זה נראה מכוסה, ואפשר לקבל. שווה שעורך הדין יאשר שהניסוח אומר את מה שנראה לך.",
+      "en": "From the business side this looks covered, and it is fine to accept. It is worth having the lawyer confirm that the wording says what it seems to say."
+    },
+    "advice.must.partial": {
+      "he": "חלק מהסעיף בטקסט וחלק לא. ההמלצה: לבקש להשלים אותו לפני שחותמים. המדריך רואה בו עוגן של כל הסכם, ועדיין ייתכן שכאן יש סיבה טובה לוותר. ההחלטה שלך.",
+      "en": "Part of this clause is in the text and part is not. Suggested: ask to complete it before signing. The guide sees it as an anchor of every agreement, and there may still be a good reason to let it go here. The call is yours."
+    },
+    "advice.must.absent": {
+      "he": "הטקסט לא מתייחס לזה. ההמלצה: לבקש להוסיף לפני שחותמים. המדריך רואה בסעיף הזה עוגן של כל הסכם, ועדיין ייתכן שכאן יש סיבה טובה לוותר. ההחלטה שלך.",
+      "en": "The text does not address this. Suggested: ask to add it before signing. The guide sees this clause as an anchor of every agreement, and there may still be a good reason to let it go here. The call is yours."
+    },
+    "advice.must.against": {
+      "he": "הטקסט אומר את ההפך ממה שהמדריך ממליץ. זו נקודת עצירה מומלצת: שווה לעצור ולשקול אם להמשיך כל עוד זה כתוב כך, ומה מקבלים בתמורה. לקוח, יחסים ומה שמונח על הכף מוכרים לך ולא לסקיל, ולכן ההחלטה שלך.",
+      "en": "The text says the opposite of what the guide recommends. This is a suggested stopping point: it is worth pausing to weigh whether to go on while it reads this way, and what you get in return. You know the customer, the relationship and what is at stake, and the skill does not, so the call is yours."
+    },
+    "advice.must.refused": {
+      "he": "לפי מה שדיווחת, הלקוח סירב. זו נקודת עצירה מומלצת: שווה לעצור ולשקול אם ההסכם עדיין נכון למיזם בלי הסעיף הזה, ומה מקבלים בתמורה. ייתכן שכן. ההחלטה שלך.",
+      "en": "As you reported, the customer refused. This is a suggested stopping point: it is worth pausing to weigh whether the agreement is still right for the venture without this clause, and what you get in return. It may be. The call is yours."
+    },
+    "advice.wanted.met": {
+      "he": "בטקסט, ואפשר לקבל.",
+      "en": "In the text, and fine to accept."
+    },
+    "advice.wanted.partial": {
+      "he": "חלק ממנו בטקסט. שווה לנסות להשלים: לפי המדריך זה מעלה את סיכויי ההצלחה, וזה גמיש. הסכם יכול לעמוד גם בלי זה.",
+      "en": "Part of it is in the text. It is worth trying to complete it: by the guide it raises the chance of success, and it is flexible. An agreement can stand without it."
+    },
+    "advice.wanted.absent": {
+      "he": "לא בטקסט. שווה לנסות להשיג: לפי המדריך זה מעלה את סיכויי ההצלחה, וזה גמיש. הסכם יכול לעמוד גם בלי זה.",
+      "en": "Not in the text. It is worth trying for: by the guide it raises the chance of success, and it is flexible. An agreement can stand without it."
+    },
+    "advice.wanted.against": {
+      "he": "הטקסט אומר את ההפך. שווה להעלות את זה במשא ומתן, ואם זה חשוב לך, לשמוע גם את עורך הדין. לפי המדריך זה סעיף גמיש.",
+      "en": "The text says the opposite. It is worth raising in negotiation and, if it matters to you, hearing the lawyer on it too. By the guide this clause is flexible."
+    },
+    "advice.wanted.refused": {
+      "he": "לפי מה שדיווחת, הלקוח סירב. לפי המדריך זה סעיף גמיש, ולכן אפשר להתקדם גם בלעדיו אם זה נכון לך.",
+      "en": "As you reported, the customer refused. By the guide this clause is flexible, so it is fine to move on without it if that is right for you."
+    },
+    "advice.jackpot.met": {
+      "he": "הושג. המדריך קורא לזה ג'קפוט: גם אחד או שניים כאלה שווים הרבה.",
+      "en": "Secured. The guide calls this a jackpot: even one or two of these are worth a lot."
+    },
+    "advice.jackpot.partial": {
+      "he": "חלק ממנו בטקסט. זה בונוס, ושווה לכוון להשלים אותו.",
+      "en": "Part of it is in the text. It is a bonus, and it is worth aiming to complete it."
+    },
+    "advice.jackpot.absent": {
+      "he": "לא בטקסט, וזה לא פגם: זה בונוס. שווה לכוון אליו במשא ומתן.",
+      "en": "Not in the text, and that is not a flaw: it is a bonus. It is worth aiming for in negotiation."
+    },
+    "advice.jackpot.against": {
+      "he": "הטקסט שולל את זה כרגע. זה לא פגם בהסכם: זה בונוס. שווה להעלות אם יש רגע מתאים.",
+      "en": "The text rules this out for now. That is not a flaw in the agreement: it is a bonus. It is worth raising if the moment is right."
+    },
+    "advice.jackpot.refused": {
+      "he": "לפי מה שדיווחת, הלקוח סירב. זה בונוס, ואפשר להתקדם גם בלעדיו.",
+      "en": "As you reported, the customer refused. It is a bonus, and it is fine to move on without it."
+    },
+    "overall.red": {
+      "he": "ההמלצה: לעצור ולחשוב לפני שממשיכים, וההחלטה שלך. נקודות עצירה מומלצות: {stop}. לבקש לפני שחותמים: {demand}. לנסות להשיג: {tries}.",
+      "en": "Suggested: pause and think before going on, and the call is yours. Suggested stopping points: {stop}. To ask for before signing: {demand}. To try for: {tries}."
+    },
+    "overall.yellow": {
+      "he": "ההמלצה: יש על מה לדבר לפני שחותמים. לבקש לפני שחותמים: {demand}. לנסות להשיג: {tries}.",
+      "en": "Suggested: there is something to talk about before signing. To ask for before signing: {demand}. To try for: {tries}."
+    },
+    "overall.green": {
+      "he": "ההמלצה: מהצד העסקי אפשר להתקדם. כל סעיפי החובה והרצוי נמצאים בטקסט.",
+      "en": "Suggested: from the business side it is fine to move on. Every must and wanted clause is in the text."
+    },
+    "overall.incomplete": {
+      "he": "עוד אין צבע כולל. סעיפים שעוד לא נקראו: {unread}.",
+      "en": "There is no overall color yet. Clauses not read yet: {unread}."
+    },
+    "card.title": {
+      "he": "כרטיס רמזור: {partner}",
+      "en": "Traffic-light card: {partner}"
+    },
+    "card.untitled": {
+      "he": "הסכם פיילוט",
+      "en": "Pilot agreement"
+    },
+    "card.round": {
+      "he": "סבב {round}: {source}, {date}.",
+      "en": "Round {round}: {source}, {date}."
+    },
+    "card.overall": {
+      "he": "בסך הכול: {mark} {color}",
+      "en": "Overall: {mark} {color}"
+    },
+    "card.score": {
+      "he": "ציון: {tier} {green} מתוך {total} בירוק",
+      "en": "Score: {tier} {green} of {total} green"
+    },
+    "card.score_more": {
+      "he": "{tier} {green} מתוך {total}",
+      "en": "{tier} {green} of {total}"
+    },
+    "card.col_clause": {
+      "he": "סעיף",
+      "en": "Clause"
+    },
+    "card.col_tier": {
+      "he": "רמה",
+      "en": "Tier"
+    },
+    "card.col_state": {
+      "he": "מצב",
+      "en": "State"
+    },
+    "card.col_action": {
+      "he": "המלצה",
+      "en": "Suggested"
+    },
+    "card.why": {
+      "he": "למה זה חשוב: {why}",
+      "en": "Why it matters: {why}"
+    },
+    "card.says": {
+      "he": "כתוב ({what}): \"{quote}\"",
+      "en": "It says ({what}): \"{quote}\""
+    },
+    "card.opposite": {
+      "he": "כתוב ההפך ({what}): \"{quote}\"",
+      "en": "It says the opposite ({what}): \"{quote}\""
+    },
+    "card.silent": {
+      "he": "לא כתוב: {items}",
+      "en": "It does not say: {items}"
+    },
+    "card.unread": {
+      "he": "עוד לא נקרא: {items}",
+      "en": "Not read yet: {items}"
+    },
+    "card.position": {
+      "he": "מול הלקוח: {position}",
+      "en": "With the customer: {position}"
+    },
+    "card.details": {
+      "he": "סעיף אחרי סעיף",
+      "en": "Clause by clause"
+    },
+    "standing.title": {
+      "he": "לפני שמחליטים",
+      "en": "Before you decide"
+    },
+    "standing.recommendation": {
+      "he": "זו המלצה ולא החלטה. הצבעים נגזרים ממדריך קצר ומהטקסט שנמסר. לקוח, יחסים ומה שעוד מונח על השולחן מוכרים לך, ולא לסקיל.",
+      "en": "This is a recommendation, not a decision. The colors come from a short guide and from the text that was given. You know the customer, the relationship and what else is on the table, and the skill does not."
+    },
+    "standing.unique": {
+      "he": "כל התקשרות עם Design Partner שונה. אדום כאן הוא סיבה לעצור ולחשוב, לא הוראה.",
+      "en": "Every engagement with a design partner is different. A red here is a reason to pause and think, not an instruction."
+    },
+    "standing.business": {
+      "he": "זה מבט עסקי בלבד. אין כאן ייעוץ משפטי, והניסוח המשפטי לא נשפט כאן. את זה עושה עורך הדין של המיזם.",
+      "en": "This is a business view only. Nothing here is legal advice, and legal wording is not judged here. The venture's lawyer does that."
+    },
+    "checked.title": {
+      "he": "מה נבדק",
+      "en": "What was checked"
+    },
+    "checked.quotes": {
+      "he": "כל ציטוט שמופיע כאן נמצא בטקסט שנמסר, מילה במילה.",
+      "en": "Every quote shown here appears in the text that was given, word for word."
+    },
+    "checked.colors": {
+      "he": "הצבעים חושבו מטבלה קבועה, לפי התשובות שנרשמו.",
+      "en": "The colors were computed from a fixed table, by the answers that were recorded."
+    },
+    "unchecked.title": {
+      "he": "מה לא נבדק",
+      "en": "What was not checked"
+    },
+    "unchecked.reading": {
+      "he": "אף אחד לא בדק שהציטוטים הובנו נכון. את הטקסט קרא מודל, ומודל יכול לטעות.",
+      "en": "Nobody checked that the quotes were understood correctly. A model read the text, and a model can be wrong."
+    },
+    "unchecked.law": {
+      "he": "הניסוח המשפטי לא נבדק, וגם לא מה שלא נמסר: נספחים, הסכמים אחרים ומה שנאמר בעל פה.",
+      "en": "The legal wording was not checked, and neither was anything that was not given: annexes, other agreements and what was said in conversation."
+    },
+    "unchecked.fit": {
+      "he": "לא נבדק אם ההסכם נכון למיזם שלך: המחיר, הלקוח והעיתוי.",
+      "en": "Whether the agreement is right for your venture was not checked: the price, the customer and the timing."
+    },
+    "unchecked.talk": {
+      "he": "הטקסט בסבב הזה הוא מה שסיפרת, לא מסמך של הלקוח. מה שהלקוח יכתוב יכול להיות שונה.",
+      "en": "The text of this round is what you told, not a document of the customer. What the customer writes may differ."
+    },
+    "plan.title": {
+      "he": "רשימה למשא ומתן: {partner}",
+      "en": "Negotiation list: {partner}"
+    },
+    "plan.prep": {
+      "he": "עוד אין טקסט לקרוא. זו הרשימה שמגיעים איתה לשיחה, לפי המדריך.",
+      "en": "There is no text to read yet. This is the list to bring to the conversation, by the guide."
+    },
+    "plan.order": {
+      "he": "הסדר הוא של המדריך: קודם סעיפי החובה, אחריהם הרצוי, ובסוף הג'קפוט. על מה מתעקשים ועל מה מוותרים זו החלטה שלך.",
+      "en": "The order is the guide's: the must clauses first, then the wanted ones, and the jackpot last. What to insist on and what to let go is your decision."
+    },
+    "plan.have": {
+      "he": "כבר בטקסט",
+      "en": "Already in the text"
+    },
+    "plan.none": {
+      "he": "אין",
+      "en": "None"
+    },
+    "plan.argument": {
+      "he": "הטיעון: {why}",
+      "en": "The argument: {why}"
+    },
+    "plan.ask_for": {
+      "he": "מה לבקש שיהיה כתוב: {items}",
+      "en": "What to ask to have written: {items}"
+    },
+    "brief.title": {
+      "he": "דף עסקי לעורך הדין: {partner}",
+      "en": "Business brief for the lawyer: {partner}"
+    },
+    "brief.note": {
+      "he": "הדף הזה מחזיק את הצד העסקי בלבד. אין בו ניסוח של סעיפים, והוא לא חוות דעת משפטית. הניסוח והייעוץ המשפטי נמצאים אצל עורך הדין של המיזם.",
+      "en": "This page holds the business side only. It holds no contract wording, and it is not a legal opinion. The wording and the legal advice are with the venture's lawyer."
+    },
+    "brief.pilot": {
+      "he": "הפיילוט: {pilot}",
+      "en": "The pilot: {pilot}"
+    },
+    "brief.unnamed": {
+      "he": "לא נרשם",
+      "en": "Not recorded"
+    },
+    "brief.basis": {
+      "he": "נשען על סבב {round}: {source}, {date}.",
+      "en": "Based on round {round}: {source}, {date}."
+    },
+    "brief.attention": {
+      "he": "מה מבקש תשומת לב",
+      "en": "What asks for attention"
+    },
+    "brief.wants": {
+      "he": "מה חשוב למיזם: {why}",
+      "en": "What matters to the venture: {why}"
+    },
+    "brief.state": {
+      "he": "מצב: {state}",
+      "en": "State: {state}"
+    },
+    "brief.covered": {
+      "he": "מה כבר בטקסט",
+      "en": "What is already in the text"
+    },
+    "brief.questions": {
+      "he": "שאלות של המייסד לעורך הדין",
+      "en": "The founder's questions for the lawyer"
+    },
+    "diff.title": {
+      "he": "מה זז בין סבב {old} לסבב {new}",
+      "en": "What moved between round {old} and round {new}"
+    },
+    "diff.summary": {
+      "he": "השתפרו: {better}. הורעו: {worse}. בלי שינוי: {same}. אי אפשר להשוות: {unknown}.",
+      "en": "Better: {better}. Worse: {worse}. Unchanged: {same}. Cannot be compared: {unknown}."
+    },
+    "diff.better": {
+      "he": "השתפר",
+      "en": "Better"
+    },
+    "diff.worse": {
+      "he": "הורע",
+      "en": "Worse"
+    },
+    "diff.same": {
+      "he": "בלי שינוי",
+      "en": "Unchanged"
+    },
+    "diff.unknown": {
+      "he": "אי אפשר להשוות, כי הסעיף לא נקרא באחד הסבבים",
+      "en": "Cannot be compared, since the clause was not read in one of the rounds"
+    },
+    "diff.line": {
+      "he": "{clause}: {before} ואז {after}. {direction}.",
+      "en": "{clause}: {before}, then {after}. {direction}."
+    },
+    "legend.intro": {
+      "he": "הרמות הן של המדריך: חובה, רצוי וג'קפוט. הצבע הוא ההמלצה של הסקיל על הטקסט שלך, והוא נגזר מהרמה של הסעיף וממה שהטקסט אומר עליו.",
+      "en": "The tiers are the guide's: must, wanted and jackpot. The color is the skill's recommendation on your text, and it follows from the tier of the clause and from what the text says about it."
+    },
+    "note.round": {
+      "he": "נרשם סבב {round}, {chars} תווים.",
+      "en": "Round {round} was recorded, {chars} characters."
+    },
+    "note.marked": {
+      "he": "תשובות שנרשמו: {accepted}. תשובות שנדחו: {rejected}.",
+      "en": "Answers recorded: {accepted}. Answers refused: {rejected}."
+    },
+    "note.not_saved": {
+      "he": "שום דבר לא נשמר. מוסיפים --write כדי לשמור.",
+      "en": "Nothing was saved. Add --write to save."
+    },
+    "note.saved": {
+      "he": "נשמר בקובץ {path}.",
+      "en": "Saved to {path}."
+    },
+    "error.no_state": {
+      "he": "צריך קובץ הסכם. יוצרים אותו עם init, ומעבירים אותו עם --state.",
+      "en": "An agreement file is needed. Create one with init, and pass it with --state."
+    },
+    "error.unreadable": {
+      "he": "אי אפשר לקרוא את קובץ ההסכם: {detail}",
+      "en": "The agreement file cannot be read: {detail}"
+    },
+    "error.exists": {
+      "he": "הקובץ {path} כבר קיים. init לא דורס קובץ קיים.",
+      "en": "The file {path} already exists. init does not overwrite a file."
+    },
+    "error.inside": {
+      "he": "לא כותבים קבצים לתוך תיקיית הסקיל. בחרו תיקייה של המיזם.",
+      "en": "Files are not written into the skill's folder. Choose a folder of the venture."
+    },
+    "error.field": {
+      "he": "אין שדה בשם {field}. השדות: {fields}.",
+      "en": "There is no field named {field}. The fields: {fields}."
+    },
+    "error.pair": {
+      "he": "הערך {pair} לא כתוב בצורה שם=ערך.",
+      "en": "The value {pair} is not written as name=value."
+    },
+    "error.source": {
+      "he": "אין מקור בשם {source}. המקורות: {sources}.",
+      "en": "There is no source named {source}. The sources: {sources}."
+    },
+    "error.no_text": {
+      "he": "לא נמסר טקסט. מעבירים קובץ עם --text, או את הטקסט עצמו עם --stdin.",
+      "en": "No text was given. Pass a file with --text, or the text itself with --stdin."
+    },
+    "error.text_long": {
+      "he": "הטקסט ארוך מדי: {chars} תווים, והגבול הוא {limit}.",
+      "en": "The text is too long: {chars} characters, and the limit is {limit}."
+    },
+    "error.date": {
+      "he": "התאריך {date} לא כתוב כ-YYYY-MM-DD.",
+      "en": "The date {date} is not written as YYYY-MM-DD."
+    },
+    "error.no_rounds": {
+      "he": "עוד אין סבב. רושמים טקסט עם round.",
+      "en": "There is no round yet. Record a text with round."
+    },
+    "error.round": {
+      "he": "אין סבב בשם {round}. הסבבים: {rounds}.",
+      "en": "There is no round named {round}. The rounds: {rounds}."
+    },
+    "error.same_round": {
+      "he": "צריך שני סבבים שונים כדי להשוות.",
+      "en": "Two different rounds are needed for a comparison."
+    },
+    "error.answers": {
+      "he": "התשובות צריכות להיות רשימת JSON של רשומות, לכל אחת check ו-answer: {detail}",
+      "en": "The answers have to be a JSON list of records, each with check and answer: {detail}"
+    },
+    "error.clause": {
+      "he": "אין סעיף בשם {clause}.",
+      "en": "There is no clause named {clause}."
+    },
+    "error.position": {
+      "he": "אין עמדה בשם {position}. העמדות: {positions}.",
+      "en": "There is no position named {position}. The positions: {positions}."
+    },
+    "error.question": {
+      "he": "השאלה ריקה.",
+      "en": "The question is empty."
+    },
+    "error.doctor": {
+      "he": "הבדיקה העצמית נכשלה: {detail}",
+      "en": "The self-check failed: {detail}"
+    },
+    "refused.unknown_check": {
+      "he": "אין בדיקה בשם {check}.",
+      "en": "There is no check named {check}."
+    },
+    "refused.bad_answer": {
+      "he": "לבדיקה {check} אין תשובה {answer}. התשובות האפשריות: {allowed}.",
+      "en": "The check {check} has no answer {answer}. The possible answers: {allowed}."
+    },
+    "refused.quote_missing": {
+      "he": "לבדיקה {check} נרשמה תשובה בלי ציטוט מהטקסט. בלי ציטוט התשובה היא silent.",
+      "en": "The check {check} was answered with no quote from the text. With no quote the answer is silent."
+    },
+    "refused.quote_with_silent": {
+      "he": "לבדיקה {check} נרשם silent יחד עם ציטוט. אם הטקסט אומר משהו, התשובה היא yes או no.",
+      "en": "The check {check} was answered silent together with a quote. If the text says something, the answer is yes or no."
+    },
+    "refused.quote_short": {
+      "he": "הציטוט לבדיקה {check} קצר מדי: צריך לפחות {limit} תווים.",
+      "en": "The quote for the check {check} is too short: at least {limit} characters are needed."
+    },
+    "refused.quote_long": {
+      "he": "הציטוט לבדיקה {check} ארוך מדי: לכל היותר {limit} תווים. מצטטים את המשפט שקובע, לא את כל הסעיף.",
+      "en": "The quote for the check {check} is too long: at most {limit} characters. Quote the sentence that decides, not the whole clause."
+    },
+    "refused.quote_not_found": {
+      "he": "הציטוט לבדיקה {check} לא נמצא בטקסט של הסבב. מצטטים מילה במילה, בלי לנסח מחדש.",
+      "en": "The quote for the check {check} was not found in the text of the round. Quote word for word, with no rewording."
+    }
+  }
+}

@@ -216,7 +216,7 @@ class ManifestTest(unittest.TestCase):
         self.assertTrue(os.path.isdir(os.path.join(ROOT, market["plugins"][0]["source"])))
         for name in sorted(os.listdir(os.path.join(PLUGIN, "skills"))):
             self.assertTrue(os.path.isfile(os.path.join(PLUGIN, "skills", name, "SKILL.md")), name)
-        self.assertEqual(sorted(os.listdir(os.path.join(PLUGIN, "skills"))), sorted(build.SKILLS))
+        self.assertEqual(sorted(os.listdir(os.path.join(PLUGIN, "skills"))), sorted(list(build.SKILLS) + list(build.TWINS)))
 
 
 class HouseRulesTest(unittest.TestCase):
@@ -444,7 +444,7 @@ class ReadmeTest(unittest.TestCase):
         """By the owner's request of 17 December 2026: a short list of the skills and the agents, early in both READMEs."""
         skills = sorted(os.listdir(os.path.join(PLUGIN, "skills")))
         agents = sorted(leaf[:-3] for leaf in os.listdir(os.path.join(PLUGIN, "agents")))
-        self.assertEqual((len(skills), len(agents)), (10, 3))
+        self.assertEqual((len(skills), len(agents), sorted(build.TWINS)), (11, 3, ["pilot-agreement-traffic-light"]))
         named = read_json(os.path.join(PLUGIN, "skills", "bizdev-cbo", "data", "tables.json"))["skills"]
         order = []
         for name, lang, heading, count in (("README.md", "en", "## What is inside", "Ten skills and three agents"),
@@ -675,7 +675,7 @@ class LicenceTest(unittest.TestCase):
     def test_only_the_standard_library_is_imported(self):
         import sys
         standard = set(sys.stdlib_module_names) if hasattr(sys, "stdlib_module_names") else None
-        local = {"helpers", "test_guide", "bizdev_core", "build"} | set(build.SKILLS.values())
+        local = {"helpers", "test_guide", "bizdev_core", "build", "twin"} | set(build.SKILLS.values()) | set(build.TWINS.values())
         for path in files(".py"):
             for node in ast.walk(ast.parse(read_text(os.path.join(ROOT, path)))):
                 names = []

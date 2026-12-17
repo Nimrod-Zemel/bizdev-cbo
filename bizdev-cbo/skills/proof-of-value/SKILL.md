@@ -117,6 +117,7 @@ When this skill's part is done, or the founder asks what comes next, go back to 
 
 - The price of the Proof of Value, a discount and the three conditions for free belong to `pricing-pincer`.
 - Who has to say yes in a large organization belongs to `coalition-selling`.
+- A color for every clause of a draft agreement, with the quote it rests on, belongs to `pilot-agreement-traffic-light`.
 - Clauses for hardware and defense ventures, such as equipment, installation, a field trial and safety, are not covered in this version.
 - The engine checks which clauses were marked and which facts were recorded. It does not read the agreement and does not verify what the founder says was agreed.
 

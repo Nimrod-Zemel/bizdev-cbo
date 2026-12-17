@@ -23,6 +23,10 @@ The version is written in these places, and tests check that they agree:
 
 The first entry of `CHANGELOG.md` also holds the lists of what was checked for the version and what was not. The README points to it, and a test reads it.
 
+## A twin
+
+A skill listed in `TWINS` in `tools/build.py` also has a repository of its own, and its folder here is the same folder. Change it in both places, compare the two with `python3 tools/twin.py --against <name> <path to the other copy>`, and then run `python3 tools/twin.py --lock`. A change that is made here only fails the tests.
+
 ## The pictures
 
 `python3 tools/make_assets.py` writes the SVG sources of the README pictures to `assets/src/` and renders them to PNG in `assets/`. Rendering needs `rsvg-convert` and the Inter typeface on the machine. Neither is needed for anything else. A test compares the SVG sources with what the tool draws, so run the tool after any change to a drawing, and look at the pictures before the commit.

@@ -201,3 +201,15 @@ Decimal throughout. Every conversion multiplies first and divides once, so whole
 7. Add the engine to `TESTS` in `tools/mutate.py`, with the tests that are about it.
 8. List it in the `skills` table of the super agent, with its section, and put it on a route or a side route. The self-check of the super agent fails for a listed skill that no route reaches.
 9. End its `SKILL.md` with the section that sends the founder back to the super agent. When one of its findings stands on another skill's ground, name it in a `refers` table, write the `refer` function, and add a row for it to the `referrals` table of the super agent.
+
+## Twins
+
+A twin is a skill that also has a repository of its own. By the author's decision of 17 December 2026 such a skill lives in both places, so that a founder can take that one skill or the whole package, and every change to it is made in both.
+
+- The folder here is the same folder as in the twin's repository, file for file. It is not built on the shared core, the build generates no part of it, and it does not read the venture file.
+- It is a guest: it is listed in `TWINS` in `tools/build.py`, not in `SKILLS`, and the super agent does not route to it.
+- `tools/twins.json` records the repository of every twin and the fingerprint of its folder. A change that is made here only fails `tests/test_twins.py`, and the message says to make it in both places and then run `python3 tools/twin.py --lock`.
+- `python3 tools/twin.py --against <name> <path>` compares the folder with a checkout of the twin's repository, file by file. The twin's repository runs the same comparison in a workflow of its own.
+- The twin's tests, its mutation run and its behavior cases live in its own repository. Here it is checked by its self-check, by the house rules, and by the lock.
+
+The first twin is `pilot-agreement-traffic-light`.

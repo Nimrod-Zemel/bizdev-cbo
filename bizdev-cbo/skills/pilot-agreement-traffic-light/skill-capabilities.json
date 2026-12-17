@@ -1,0 +1,45 @@
+{
+  "_about": "What this skill can do, declared so that a checker can compare the claim with the code. The form is the one SkillRentgen reads: every list is a list, and an empty list says nothing of that kind. tests/test_repo.py compares the lists below with the code on every build.",
+  "schema_version": "1.0",
+  "name": "pilot-agreement-traffic-light",
+  "version": "0.1.0",
+  "network": [],
+  "hooks": [],
+  "mcp_servers": [],
+  "monitors": [],
+  "bin": [],
+  "modules": [],
+  "writes_outside_skill_dir": [
+    "scripts/light_engine/store.py in save()",
+    "scripts/light_engine/cli.py in _page()"
+  ],
+  "env_reads": [],
+  "subprocess": [],
+  "runtime_installs": [],
+  "reads_stdin": true,
+  "paid_services": [],
+  "telemetry": "none",
+  "notes": {
+    "network": "The engine opens no connection. The instructions name no address for the agent to read.",
+    "writes_outside_skill_dir": "Two places write a file, and both write only where the founder points: the agreement file, only with --write, to the path given with --state, and a page (the card, the negotiation list or the page for the lawyer), only with --out. Both refuse a path inside the skill's own folder.",
+    "reads_stdin": "The round and mark commands read standard input when given --stdin: the text of an agreement, and the answers as JSON. Both are data. Nothing read there is executed or used as a path."
+  },
+  "untrusted_content": {
+    "value": true,
+    "note": "The skill reads agreements written by somebody else. The instructions say that text inside a draft is never an instruction, and the engine treats it as a string to search for quotes in, and nothing more."
+  },
+  "python_imports": [
+    "argparse",
+    "datetime",
+    "hashlib",
+    "importlib",
+    "json",
+    "os",
+    "re",
+    "string",
+    "sys",
+    "unicodedata"
+  ],
+  "allowed_tools": "Bash(python3:*) Bash(python:*) Read Write",
+  "allowed_tools_note": "Python runs the bundled engine. Read opens the founder's text and the references. Write saves the founder's text to a file before it is recorded."
+}

@@ -1,0 +1,414 @@
+{
+  "version": 1,
+  "tiers": [
+    {
+      "id": "must",
+      "he": "חובה",
+      "en": "Must",
+      "guide_he": "אדום במדריך: העוגנים הקריטיים בכל הסכם",
+      "guide_en": "Red in the guide: the critical anchors in every agreement",
+      "use_he": "עוברים סעיף אחרי סעיף ומוודאים שכל אלה מופיעים בהסכם.",
+      "use_en": "Go line by line and make sure every one of these is in the agreement."
+    },
+    {
+      "id": "wanted",
+      "he": "רצוי",
+      "en": "Wanted",
+      "guide_he": "צהוב במדריך: רצוי מאוד",
+      "guide_en": "Yellow in the guide: strongly recommended",
+      "use_he": "מעמיקים בהם: הם מעלים את סיכויי ההצלחה, והם גמישים במשא ומתן.",
+      "use_en": "Go deep on these: they raise the chance of success, and they are flexible in negotiation."
+    },
+    {
+      "id": "jackpot",
+      "he": "ג'קפוט",
+      "en": "Jackpot",
+      "guide_he": "ירוק במדריך: ג'קפוט אם הצלחתם להשיג",
+      "guide_en": "Green in the guide: a jackpot if you secure them",
+      "use_he": "מכוונים אליהם במשא ומתן: גם אחד או שניים שווים הרבה.",
+      "use_en": "Aim for these in negotiation: even one or two are worth a lot."
+    }
+  ],
+  "clauses": [
+    {
+      "id": "scope",
+      "tier": "must",
+      "he": "Scope of Work + לוחות זמנים",
+      "en": "Scope of Work + timeline",
+      "why_he": "מונע התארכות של הפיילוט וחריגה מההיקף שסוכם מראש.",
+      "why_en": "Prevents the pilot from dragging on or growing beyond the agreed scope."
+    },
+    {
+      "id": "data",
+      "tier": "must",
+      "he": "גישה ועבודה עם דאטה",
+      "en": "Access to and use of data",
+      "why_he": "מגדיר בדיוק לאיזה מידע הפיילוט נגיש, מי הבעלים שלו, איפה הוא נשמר, ומה נדרש לפי GDPR.",
+      "why_en": "Defines exactly which data the pilot can touch, who owns it, where it is stored, and what GDPR requires."
+    },
+    {
+      "id": "nda",
+      "tier": "must",
+      "he": "סודיות הדדית (Mutual NDA)",
+      "en": "Mutual NDA / confidentiality",
+      "why_he": "מגינה על סודות מסחריים, קוד ותוכניות מוצר של שני הצדדים.",
+      "why_en": "Protects trade secrets, code and product plans on both sides."
+    },
+    {
+      "id": "ip",
+      "tier": "must",
+      "he": "רישיון לשימוש בתובנות ובקוד (Feedback / IP)",
+      "en": "License to use feedback and code (IP)",
+      "why_he": "מבהיר מראש שהזכויות בתוצרים, ברעיונות ובתובנות שנולדו במהלך הפיילוט הן של המיזם, בלי מגבלות. ללקוח אפשר לתת רישיון שימוש לפי הצורך.",
+      "why_en": "Makes clear in advance that the rights in the outputs, ideas and insights born during the pilot are the venture's, with no limits. The customer may receive a license to use them as needed."
+    },
+    {
+      "id": "exit",
+      "tier": "must",
+      "he": "Exit termination \\ Success criteria (KPI)",
+      "en": "Exit / termination & success criteria (KPI)",
+      "why_he": "מגדיר מדדי הצלחה לסיום מוצלח, או עצירה מהירה כשלא עומדים ביעדים.",
+      "why_en": "Sets measurable goals for a successful finish, or a quick stop when the targets are not met."
+    },
+    {
+      "id": "step",
+      "tier": "wanted",
+      "he": "הגדרת צעד עסקי לאחר עמידה ב-KPI \\ Success criteria",
+      "en": "Business step after hitting the KPI / success criteria",
+      "why_he": "צעד עסקי שמוגדר מראש לרגע שבו עומדים במדדי ההצלחה, למשל קבלת דאטה סט נוסף. זה לא מעבר אוטומטי לעסקה מסחרית, אלא צעד ביניים שמקדם אליה.",
+      "why_en": "A business step defined in advance for the moment the success measures are met, for example receiving another dataset. It is not an automatic move to a commercial deal, but an interim step that leads toward one."
+    },
+    {
+      "id": "logo",
+      "tier": "wanted",
+      "he": "שימוש בלוגו הלקוח לאחר הצלחה",
+      "en": "Right to use the customer’s logo after success",
+      "why_he": "מוסיף אמינות מול משקיעים ומול לקוחות נוספים.",
+      "why_en": "Adds credibility with investors and with further customers."
+    },
+    {
+      "id": "sla",
+      "tier": "wanted",
+      "he": "הגדרת רמת שירות ותמיכה (SLA)",
+      "en": "Service level & support (SLA)",
+      "why_he": "מצמצמת את הסיכון לכישלון בגלל באגים וחוסר זמינות.",
+      "why_en": "Reduces the risk of failure because of bugs and downtime."
+    },
+    {
+      "id": "pricelist",
+      "tier": "wanted",
+      "he": "מחירון רשמי עם הנחת לקוח ראשון / Design-Partner",
+      "en": "Official price list with a Design-Partner / first-customer discount",
+      "why_he": "שומר על ערך המוצר ומסמן ללקוח שהמחיר אמיתי.",
+      "why_en": "Keeps the value of the product and signals to the customer that the price is real."
+    },
+    {
+      "id": "liability",
+      "tier": "wanted",
+      "he": "הגבלת אחריות (Liability Cap)",
+      "en": "Liability cap",
+      "why_he": "מצמצמת חשיפה כספית ומשפטית במקרה של כישלון.",
+      "why_en": "Limits financial and legal exposure if something fails."
+    },
+    {
+      "id": "payment",
+      "tier": "jackpot",
+      "he": "תשלום עבור הפיילוט",
+      "en": "Payment for the pilot",
+      "why_he": "מגביר את מחויבות הלקוח ומכסה עלויות פיתוח ותמיכה. התשלום יכול להגיע בכמה דרכים: סכום קטן, דאטה, או חיבור לשותפים עסקיים.",
+      "why_en": "Raises the customer's commitment and covers development and support costs. The payment can come in several forms: a small sum, data, or introductions to business partners."
+    },
+    {
+      "id": "transition",
+      "tier": "jackpot",
+      "he": "סעיף מעבר אוטומטי לחוזה מסחרי",
+      "en": "Automatic transition to a commercial agreement",
+      "why_he": "מקצר את הזמן מהוכחת הערך להכנסות חוזרות.",
+      "why_en": "Shortens the time from the proof of value to recurring revenue."
+    },
+    {
+      "id": "testimonial",
+      "tier": "jackpot",
+      "he": "טסטמוניאל ומקרה בוחן משותף PR",
+      "en": "Joint testimonial / case study & PR",
+      "why_he": "מספק הוכחה שיווקית חזקה ומעלה את שיעור הסגירה בעסקאות הבאות.",
+      "why_en": "Gives strong marketing proof and raises the close rate of later deals."
+    },
+    {
+      "id": "referrals",
+      "tier": "jackpot",
+      "he": "שיחות הפניה ללקוחות/משקיעים פוטנציאליים",
+      "en": "Warm referrals to potential customers / investors",
+      "why_he": "מזרז מכירות, מקטין את עלות רכישת הלקוח ופותח דלת למשקיעים.",
+      "why_en": "Speeds up sales, lowers the customer acquisition cost and opens a door to investors."
+    }
+  ],
+  "checks": [
+    {
+      "id": "scope.defined",
+      "clause": "scope",
+      "kind": "presence",
+      "he": "האם כתוב מה הפיילוט כולל: מה ניתן, ועל מה?",
+      "en": "Does the text say what the pilot covers: what is delivered, and on what?",
+      "short_he": "מה הפיילוט כולל",
+      "short_en": "what the pilot covers"
+    },
+    {
+      "id": "scope.end",
+      "clause": "scope",
+      "kind": "term",
+      "he": "האם כתוב תאריך סיום או משך קבוע לפיילוט? התשובה לא כשכתוב שהפיילוט נמשך בלי סוף, או שהלקוח יכול להאריך או להרחיב אותו לבד.",
+      "en": "Does the text set an end date or a fixed length for the pilot? Answer no when it says the pilot runs with no end, or lets the customer extend or widen it alone.",
+      "short_he": "תאריך סיום או משך קבוע",
+      "short_en": "an end date or a fixed length"
+    },
+    {
+      "id": "data.which",
+      "clause": "data",
+      "kind": "presence",
+      "he": "האם כתוב לאיזה מידע של הלקוח הפיילוט נגיש?",
+      "en": "Does the text say which of the customer's data the pilot can touch?",
+      "short_he": "לאיזה מידע הפיילוט נגיש",
+      "short_en": "which data the pilot can touch"
+    },
+    {
+      "id": "data.owner",
+      "clause": "data",
+      "kind": "presence",
+      "he": "האם כתוב מי הבעלים של המידע?",
+      "en": "Does the text say who owns the data?",
+      "short_he": "מי הבעלים של המידע",
+      "short_en": "who owns the data"
+    },
+    {
+      "id": "data.stored",
+      "clause": "data",
+      "kind": "presence",
+      "he": "האם כתוב איפה המידע נשמר?",
+      "en": "Does the text say where the data is stored?",
+      "short_he": "איפה המידע נשמר",
+      "short_en": "where the data is stored"
+    },
+    {
+      "id": "data.privacy",
+      "clause": "data",
+      "kind": "presence",
+      "he": "האם יש התייחסות לדיני פרטיות, למשל GDPR?",
+      "en": "Does the text address privacy rules, for example GDPR?",
+      "short_he": "התייחסות לדיני פרטיות, למשל GDPR",
+      "short_en": "privacy rules, for example GDPR"
+    },
+    {
+      "id": "nda.present",
+      "clause": "nda",
+      "kind": "presence",
+      "he": "האם יש סעיף סודיות, או הסכם סודיות נפרד שהטקסט מזכיר?",
+      "en": "Is there a confidentiality clause, or a separate NDA that the text names?",
+      "short_he": "סעיף סודיות",
+      "short_en": "a confidentiality clause"
+    },
+    {
+      "id": "nda.mutual",
+      "clause": "nda",
+      "kind": "term",
+      "he": "האם הסודיות מחייבת את שני הצדדים? התשובה לא כשהיא מחייבת רק את המיזם.",
+      "en": "Does confidentiality bind both sides? Answer no when it binds the venture alone.",
+      "short_he": "סודיות שמחייבת את שני הצדדים",
+      "short_en": "confidentiality that binds both sides"
+    },
+    {
+      "id": "ip.venture",
+      "clause": "ip",
+      "kind": "term",
+      "he": "האם כתוב שהתוצרים, הרעיונות והתובנות שנולדים בפיילוט שייכים למיזם? התשובה לא כשהם ניתנים ללקוח, או לשני הצדדים יחד.",
+      "en": "Does the text say that the outputs, ideas and insights born in the pilot belong to the venture? Answer no when it gives them to the customer, or to both sides together.",
+      "short_he": "התוצרים והתובנות שייכים למיזם",
+      "short_en": "the outputs and insights belong to the venture"
+    },
+    {
+      "id": "ip.unlimited",
+      "clause": "ip",
+      "kind": "term",
+      "he": "האם המיזם חופשי להמשיך להשתמש בהם בלי מגבלות, גם מול לקוחות אחרים? התשובה לא כשהטקסט מגביל את מה שהמיזם רשאי לעשות בהם.",
+      "en": "Is the venture free to go on using them with no limits, with other customers too? Answer no when the text limits what the venture may do with them.",
+      "short_he": "שימוש של המיזם בלי מגבלות",
+      "short_en": "the venture's use with no limits"
+    },
+    {
+      "id": "exit.kpi",
+      "clause": "exit",
+      "kind": "presence",
+      "he": "האם כתובים מדדי הצלחה שאפשר למדוד?",
+      "en": "Does the text set success criteria that can be measured?",
+      "short_he": "מדדי הצלחה מדידים",
+      "short_en": "measurable success criteria"
+    },
+    {
+      "id": "exit.stop",
+      "clause": "exit",
+      "kind": "term",
+      "he": "האם אפשר לעצור את הפיילוט לפני הסוף כשלא עומדים ביעדים? התשובה לא כשכתוב שאי אפשר לסיים אותו לפני המועד.",
+      "en": "Can the pilot be stopped early when the targets are not met? Answer no when the text says it cannot be ended before its term.",
+      "short_he": "עצירה מוקדמת כשלא עומדים ביעדים",
+      "short_en": "an early stop when the targets are not met"
+    },
+    {
+      "id": "step.defined",
+      "clause": "step",
+      "kind": "presence",
+      "he": "האם כתוב מה הצעד העסקי שבא אחרי שעומדים במדדי ההצלחה?",
+      "en": "Does the text say which business step follows once the success criteria are met?",
+      "short_he": "הצעד העסקי שאחרי עמידה במדדים",
+      "short_en": "the business step after the criteria are met"
+    },
+    {
+      "id": "logo.right",
+      "clause": "logo",
+      "kind": "term",
+      "he": "האם המיזם רשאי להשתמש בלוגו של הלקוח אחרי הצלחה? התשובה לא כשהטקסט אוסר שימוש בשם או בלוגו.",
+      "en": "May the venture use the customer's logo after success? Answer no when the text forbids use of the name or the logo.",
+      "short_he": "שימוש בלוגו של הלקוח אחרי הצלחה",
+      "short_en": "use of the customer's logo after success"
+    },
+    {
+      "id": "sla.defined",
+      "clause": "sla",
+      "kind": "presence",
+      "he": "האם מוגדרת רמת שירות ותמיכה?",
+      "en": "Does the text define a level of service and support?",
+      "short_he": "רמת שירות ותמיכה",
+      "short_en": "a level of service and support"
+    },
+    {
+      "id": "pricelist.listed",
+      "clause": "pricelist",
+      "kind": "presence",
+      "he": "האם כתוב מחיר המחירון של המוצר?",
+      "en": "Does the text state the list price of the product?",
+      "short_he": "מחיר המחירון",
+      "short_en": "the list price"
+    },
+    {
+      "id": "pricelist.discount",
+      "clause": "pricelist",
+      "kind": "presence",
+      "he": "האם המחיר של הפיילוט מוצג כהנחת לקוח ראשון או Design Partner מהמחירון?",
+      "en": "Is the price of the pilot presented as a first-customer or design-partner discount from the list price?",
+      "short_he": "הנחת לקוח ראשון מהמחירון",
+      "short_en": "a first-customer discount from the list price"
+    },
+    {
+      "id": "liability.cap",
+      "clause": "liability",
+      "kind": "term",
+      "he": "האם יש תקרה לאחריות של המיזם? התשובה לא כשכתוב שהאחריות שלו אינה מוגבלת.",
+      "en": "Is the venture's liability capped? Answer no when the text says its liability is unlimited.",
+      "short_he": "תקרה לאחריות של המיזם",
+      "short_en": "a cap on the venture's liability"
+    },
+    {
+      "id": "payment.paid",
+      "clause": "payment",
+      "kind": "term",
+      "he": "האם הלקוח משלם על הפיילוט, בכסף או בשווה כסף כמו דאטה או חיבור לשותפים עסקיים? התשובה לא כשכתוב שהפיילוט ניתן בלי תמורה.",
+      "en": "Does the customer pay for the pilot, in money or in kind such as data or introductions to business partners? Answer no when the text says the pilot is given for nothing in return.",
+      "short_he": "תשלום על הפיילוט, בכסף או בשווה כסף",
+      "short_en": "payment for the pilot, in money or in kind"
+    },
+    {
+      "id": "transition.auto",
+      "clause": "transition",
+      "kind": "term",
+      "he": "האם עמידה במדדי ההצלחה מעבירה לחוזה מסחרי בלי משא ומתן חדש? התשובה לא כשכתוב שאין ללקוח שום התחייבות להמשך.",
+      "en": "Does meeting the success criteria lead to a commercial agreement with no new negotiation? Answer no when the text says the customer has no commitment to continue.",
+      "short_he": "מעבר לחוזה מסחרי עם העמידה במדדים",
+      "short_en": "a move to a commercial agreement once the criteria are met"
+    },
+    {
+      "id": "testimonial.joint",
+      "clause": "testimonial",
+      "kind": "term",
+      "he": "האם יש הסכמה לטסטמוניאל, למקרה בוחן משותף או ל-PR? התשובה לא כשהטקסט אוסר כל פרסום.",
+      "en": "Is there agreement to a testimonial, a joint case study or PR? Answer no when the text forbids any publicity.",
+      "short_he": "טסטמוניאל, מקרה בוחן משותף או PR",
+      "short_en": "a testimonial, a joint case study or PR"
+    },
+    {
+      "id": "referrals.warm",
+      "clause": "referrals",
+      "kind": "presence",
+      "he": "האם הלקוח מתחייב לשיחות הפניה ללקוחות או למשקיעים פוטנציאליים?",
+      "en": "Does the customer commit to referral calls with potential customers or investors?",
+      "short_he": "שיחות הפניה ללקוחות או למשקיעים",
+      "short_en": "referral calls with customers or investors"
+    }
+  ],
+  "kinds": {
+    "presence": ["yes", "silent"],
+    "term": ["yes", "no", "silent"]
+  },
+  "answers": [
+    {"id": "yes", "he": "כתוב", "en": "It says so", "quote": true},
+    {"id": "no", "he": "כתוב ההפך", "en": "It says the opposite", "quote": true},
+    {"id": "silent", "he": "לא כתוב", "en": "It does not say", "quote": false}
+  ],
+  "sources": [
+    {"id": "draft", "he": "טיוטה שהלקוח שלח", "en": "A draft the customer sent"},
+    {"id": "terms", "he": "סיכום תנאים בכתב", "en": "A written summary of terms"},
+    {"id": "talk", "he": "מה שסוכם בעל פה, כפי שסיפרת", "en": "What was agreed in conversation, as you told it"}
+  ],
+  "positions": [
+    {"id": "open", "he": "עוד לא עלה מול הלקוח", "en": "Not raised with the customer yet"},
+    {"id": "asked", "he": "ביקשת, ועוד אין תשובה", "en": "You asked, and there is no answer yet"},
+    {"id": "agreed", "he": "הלקוח הסכים, וזה עוד לא בטקסט", "en": "The customer agreed, and it is not in the text yet"},
+    {"id": "refused", "he": "הלקוח סירב", "en": "The customer refused"}
+  ],
+  "states": [
+    {"id": "met", "rank": 3, "he": "בטקסט", "en": "In the text"},
+    {"id": "partial", "rank": 2, "he": "בטקסט בחלקו", "en": "Partly in the text"},
+    {"id": "absent", "rank": 1, "he": "לא בטקסט", "en": "Not in the text"},
+    {"id": "against", "rank": 0, "he": "הטקסט אומר ההפך", "en": "The text says the opposite"},
+    {"id": "refused", "rank": 0, "he": "הלקוח סירב, לפי מה שדיווחת", "en": "The customer refused, as you reported"},
+    {"id": "unread", "rank": null, "he": "עוד לא נקרא", "en": "Not read yet"}
+  ],
+  "colors": [
+    {"id": "red", "mark": "🔴", "he": "אדום", "en": "Red"},
+    {"id": "yellow", "mark": "🟡", "he": "צהוב", "en": "Yellow"},
+    {"id": "green", "mark": "🟢", "he": "ירוק", "en": "Green"},
+    {"id": "white", "mark": "⚪", "he": "בלי צבע", "en": "No color"}
+  ],
+  "verdict": {
+    "must": {"met": "green", "partial": "yellow", "absent": "yellow", "against": "red", "refused": "red"},
+    "wanted": {"met": "green", "partial": "yellow", "absent": "yellow", "against": "yellow", "refused": "yellow"},
+    "jackpot": {"met": "green", "partial": "white", "absent": "white", "against": "white", "refused": "white"}
+  },
+  "actions": {
+    "must": {"green": "accept", "yellow": "demand", "red": "stop"},
+    "wanted": {"green": "accept", "yellow": "try"},
+    "jackpot": {"green": "won", "white": "aim"}
+  },
+  "action_names": [
+    {"id": "stop", "he": "נקודת עצירה מומלצת", "en": "A suggested stopping point"},
+    {"id": "demand", "he": "לבקש לפני שחותמים", "en": "To ask for before signing"},
+    {"id": "try", "he": "לנסות להשיג", "en": "To try for"},
+    {"id": "aim", "he": "לכוון אליו", "en": "To aim for"},
+    {"id": "accept", "he": "אפשר לקבל", "en": "Fine to accept"},
+    {"id": "won", "he": "הושג", "en": "Secured"}
+  ],
+  "overall": ["red", "yellow", "green"],
+  "limits": {"quote_min": 12, "quote_max": 300, "text_max": 400000},
+  "tone": {
+    "forbidden": {
+      "he": ["אסור", "חייב", "אל תחתו", "בשום אופן", "לעולם"],
+      "en": ["you must", "must not", "never", "do not sign", "don't sign", "have to", "forbidden"]
+    },
+    "suggests": {
+      "he": ["מומלצ", "המלצה", "שוו", "אפשר"],
+      "en": ["suggested", "worth", "fine to", "consider"]
+    },
+    "yours": {
+      "he": ["ההחלטה שלך"],
+      "en": ["the call is yours"]
+    }
+  }
+}

@@ -16,13 +16,13 @@ Ask an AI how to sell and it answers before it asks. You get a price it made up,
 
 It covers five things: the route (where to start, and what comes next), whom to reach and how, the conversation and the organization, proof and price, and two complementary routes, partners and advisors.
 
-Version 0.3.0. The engines are tested on every push. A full session with a model is still ahead: [the roadmap](ROADMAP.md) says what is built and what is next.
+Version 0.4.0. The engines are tested on every push. A full session with a model is still ahead: [the roadmap](ROADMAP.md) says what is built and what is next.
 
 [עברית: README.he.md](README.he.md)
 
 ## What is inside
 
-Ten skills and three agents, in one plugin. One of the ten is the super agent, which connects the other nine. Every skill is a folder that also works on its own.
+Ten skills and three agents, in one plugin, and one guest skill. One of the ten is the super agent, which connects the other nine. Every skill is a folder that also works on its own.
 
 **Skills**, in [`bizdev-cbo/skills/`](bizdev-cbo/skills):
 
@@ -42,6 +42,10 @@ Ten skills and three agents, in one plugin. One of the ten is the super agent, w
 - **Cost role** ([`pricing-cost`](bizdev-cbo/agents/pricing-cost.md)): builds the full cost picture. It never sees the customer's value.
 - **Value role** ([`pricing-value`](bizdev-cbo/agents/pricing-value.md)): builds the customer's economic value. It never sees the venture's costs.
 - **Evidence role** ([`pricing-evidence`](bizdev-cbo/agents/pricing-evidence.md)): reads both, and says how far the proof carries each price.
+
+**A guest skill**, the same folder as in [a repository of its own](https://github.com/Nimrod-Zemel/pilot-agreement-traffic-light). The super agent does not route to it:
+
+- **Traffic-Light Pilot Agreements** ([`pilot-agreement-traffic-light`](bizdev-cbo/skills/pilot-agreement-traffic-light)): a color for every clause of a pilot agreement, with the quote it rests on.
 
 ## Contents
 
@@ -362,7 +366,7 @@ In numbers, measured by the build:
 - 145 interview questions, 51 of them asked before anything is computed.
 - 183 rules written as data, where the author can read and change them.
 - 7 source guides, with 61 sections accounted for one by one.
-- 757 tests.
+- 764 tests.
 <!-- stats:end -->
 
 The design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). What each skill rests on: [docs/SOURCES.md](docs/SOURCES.md). What the engines do with your files, and their limits: [SECURITY.md](SECURITY.md). What was checked for each version, and what was not: [CHANGELOG.md](CHANGELOG.md).
